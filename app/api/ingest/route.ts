@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { hashToken } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { signedUrl, storageReady } from "@/lib/r2";
@@ -20,8 +21,8 @@ export async function POST(req: Request) {
 
   if (b.action === "complete") {
     const [m] = await sql`select id from matches where id = ${int("id")}`;
-    const path = text("key"), bytes = int("bytes") ?? Number(b.bytes);
-    if (!m || !path?.endsWith(`-${m.id}.mp4`) || !Number.isSafeInteger(bytes)) return bad("Unknown match or file");
+    const path = text("key") ?? "", bytes = int("bytes") ?? Number(b.bytes);
+    if (!m || !/^\d{4}\/[a-z0-9/-]+\.mp4$/.test(path) || !Number.isSafeInteger(bytes)) return bad("Unknown match or file");
     const head = await fetch(await signedUrl("HEAD", path, 60), { method: "HEAD", cache: "no-store" });
     if (!head.ok || Number(head.headers.get("content-length")) !== bytes) return bad("The stored file is missing or incomplete", 409);
     await sql`update matches set video_key = ${path}, video_bytes = ${bytes}, video_seconds = ${Number(b.seconds) || null}, video_at = now() where id = ${m.id}`;
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
       returning id, video_key`;
     return { id: row.id as number, video_key: row.video_key as string | null, event: e.slug as string };
   });
-  const path = m.video_key ?? `${year}/${m.event}/${weight.slice(1)}kg${weight[0] === "+" ? "-plus" : ""}/${slug(`${athlete} ${text("state") ?? ""}`)}/${slug(round)}-${m.id}.mp4`;
+  // Every upload gets a new name. Files are never overwritten, because staging and live share the bucket.
+  const path = `${year}/${m.event}/${weight.slice(1)}kg${weight[0] === "+" ? "-plus" : ""}/${slug(`${athlete} ${text("state") ?? ""}`)}/${slug(round)}-${randomBytes(4).toString("hex")}.mp4`;
   return Response.json({ id: m.id, key: path, has_video: !!m.video_key, storage: storageReady, put_url: storageReady ? await signedUrl("PUT", path, 21600) : null });
 }

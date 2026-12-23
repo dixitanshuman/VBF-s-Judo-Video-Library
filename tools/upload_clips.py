@@ -3,6 +3,7 @@
 Put this file, clips.csv and "Upload clips.bat" in the folder that holds the clips.
 Each clip becomes a 720p H.264 MP4 that starts playing at once. Clips already in the
 library are skipped, so it is safe to run again after a failure. Originals are never changed.
+Clips go to the staging site first; they reach the live site at the next go-live.
 
   --replace      upload again even if the library already has the clip
   --details      save the match details only, without uploading any video
@@ -23,7 +24,7 @@ from imageio_ffmpeg import get_ffmpeg_exe
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".config")) / "vbf-judo-clips"
 CONFIG = DATA / "upload.json"
-DEFAULT_SITE = "https://vbf-judo-library.vercel.app"
+DEFAULT_SITE = "https://vbf-judo-library-staging.vercel.app"
 MAX_KBPS = 3000            # about 1.35 GB per hour at most
 MAX_BYTES = 5 * 1000**3    # R2's limit for a single upload is just under 5 GiB
 REQUIRED = {"file", "event", "year", "athlete", "weight", "round", "opponent"}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { clock, sql, type Match } from "@/lib/db";
+import { storageReady } from "@/lib/r2";
 import { Filters } from "./filters";
 
 type Query = Record<string, string | string[] | undefined>;
@@ -50,7 +51,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
               <td>{m.weight_class} kg</td><td>{m.round}</td><td>{m.opponent}</td>
               <td className={m.result === "Lost" ? "lost" : ""}>{m.result}</td>
               <td className="num">{clock(m.contest_seconds)}</td>
-              <td className="muted">{m.video_key ? "Saved clip" : m.youtube_id ? "YouTube" : "No video yet"}</td>
+              <td className="muted">{m.video_key && storageReady ? <a href={`/api/play/${m.id}?download=1`} aria-label={`Download ${name(m)}, ${m.round}`}>Download</a> : m.video_key ? "Saved clip" : m.youtube_id ? "YouTube" : "No video yet"}</td>
             </tr>
           ))}</tbody>
         </table></div>

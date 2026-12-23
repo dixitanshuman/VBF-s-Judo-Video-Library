@@ -28,7 +28,10 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         <iframe title="Match on YouTube" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen
           src={`https://www.youtube-nocookie.com/embed/${m.youtube_id}?start=${m.youtube_start ?? 0}${m.youtube_end ? `&end=${m.youtube_end}` : ""}&rel=0`} />
       ) : <p>No video has been added for this match yet.</p>}
-      {youtube && <p><a href={youtube} target="_blank" rel="noreferrer">Open this match on YouTube</a></p>}
+      <p className="row links">
+        {m.video_key && storageReady && <a className="button" href={`/api/play/${m.id}?download=1`}>Download clip</a>}
+        {youtube && <a href={youtube} target="_blank" rel="noreferrer">Open this match on YouTube</a>}
+      </p>
       <dl>{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"}>{v}</dd>])}</dl>
       <h2>{m.athlete}&apos;s matches at this event</h2>
       <ul>{others.map((o) => (
