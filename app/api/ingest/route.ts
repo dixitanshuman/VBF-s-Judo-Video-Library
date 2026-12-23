@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       returning id, video_key`;
     return { id: row.id as number, video_key: row.video_key as string | null, event: e.slug as string };
   });
-  // Every upload gets a new name. Files are never overwritten, because staging and live share the bucket.
+  // Every upload gets a new name. Files are never overwritten, so a bad replacement cannot destroy a good clip.
   const path = `${year}/${m.event}/${weight.slice(1)}kg${weight[0] === "+" ? "-plus" : ""}/${slug(`${athlete} ${text("state") ?? ""}`)}/${slug(round)}-${randomBytes(4).toString("hex")}.mp4`;
   return Response.json({ id: m.id, key: path, has_video: !!m.video_key, storage: storageReady, put_url: storageReady ? await signedUrl("PUT", path, 21600) : null });
 }

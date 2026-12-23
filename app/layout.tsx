@@ -17,7 +17,6 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        {process.env.SITE_NOTICE && <div className="notice">{process.env.SITE_NOTICE}</div>}
         <header>
           <Link href="/" className="brand">VBF Judo Library</Link>
           {user && (

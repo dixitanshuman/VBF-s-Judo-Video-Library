@@ -32,7 +32,6 @@ td.num { font-variant-numeric: tabular-nums; }
 video, iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; margin: 16px 0; }
 .links { margin: 16px 0; }
 .button { padding: 8px 14px; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
-.notice { padding: 6px 24px; background: #ffe9a8; font-size: 14px; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
