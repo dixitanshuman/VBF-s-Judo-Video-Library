@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { clock, sql, type Match } from "@/lib/db";
+import { storageReady } from "@/lib/r2";
+import { Player } from "./player";
+
+export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireUser();
+  const { id } = await params;
+  if (!/^\d{1,9}$/.test(id)) notFound();
+  const [m] = await sql<Match[]>`
+    select m.*, e.name as event, a.name as athlete, a.state
+    from matches m join events e on e.id = m.event_id join athletes a on a.id = m.athlete_id where m.id = ${id}`;
+  if (!m) notFound();
+  const others = await sql<Match[]>`select id, round, opponent, result from matches
+    where athlete_id = ${m.athlete_id} and event_id = ${m.event_id} order by contest_no nulls last, id`;
+  const youtube = m.youtube_id && `https://www.youtube.com/watch?v=${m.youtube_id}&t=${m.youtube_start ?? 0}s`;
+  const facts: [string, string | number | null][] = [
+    ["Event", m.event], ["Result", m.result], ["Contest time", clock(m.contest_seconds)],
+    ["Contest", m.contest_no], ["Mat", m.mat], ["Note", m.note],
+  ];
+  return (
+    <>
+      <h1>{m.athlete} against {m.opponent}</h1>
+      <p className="muted">{m.round}, {m.weight_class} kg</p>
+      {m.video_key && storageReady ? <Player id={m.id} /> : m.youtube_id ? (
+        <iframe title="Match on YouTube" allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen
+          src={`https://www.youtube-nocookie.com/embed/${m.youtube_id}?start=${m.youtube_start ?? 0}${m.youtube_end ? `&end=${m.youtube_end}` : ""}&rel=0`} />
+      ) : <p>No video has been added for this match yet.</p>}
+      {youtube && <p><a href={youtube} target="_blank" rel="noreferrer">Open this match on YouTube</a></p>}
+      <dl>{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"}>{v}</dd>])}</dl>
+      <h2>{m.athlete}&apos;s matches at this event</h2>
+      <ul>{others.map((o) => (
+        <li key={o.id}>{o.id === m.id ? <strong>{o.round}: {o.opponent}</strong> : <Link href={`/match/${o.id}`}>{o.round}: {o.opponent}</Link>} {o.result}</li>
+      ))}</ul>
+    </>
+  );
+}

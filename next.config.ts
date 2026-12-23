@@ -1,0 +1,8 @@
+const headers = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  // YouTube's player needs the site's origin as referrer; invite tokens in paths must not leak.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+export default { poweredByHeader: false, headers: async () => [{ source: "/:path*", headers }] };
