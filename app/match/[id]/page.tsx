@@ -22,6 +22,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   ];
   return (
     <>
+      <p><Link href={`/athlete/${m.athlete_id}`}>All matches for {m.athlete}</Link></p>
       <h1>{m.athlete} against {m.opponent}</h1>
       <p className="muted">{m.round}, {m.weight_class} kg</p>
       {m.video_key && storageReady ? <Player id={m.id} /> : m.youtube_id ? (

@@ -8,7 +8,14 @@ create table athletes (
   id int generated always as identity primary key,
   name text not null,
   state text not null default '',
-  unique (name, state)
+  -- Filled from the sportswise roster. "current" athletes get a tile on the opening page.
+  roster_id text unique,
+  gender text check (gender in ('Female', 'Male')),
+  level text check (level in ('Sub-Junior', 'Cadet', 'Junior', 'Senior')),
+  weight_class text check (weight_class ~ '^[+-][0-9]{2,3}$'),
+  current boolean not null default false,
+  unique (name, state),
+  check (not current or (gender is not null and level is not null and weight_class is not null))
 );
 create table matches (
   id int generated always as identity primary key,
