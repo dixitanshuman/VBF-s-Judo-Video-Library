@@ -213,9 +213,8 @@ main:has(.career) { max-width: 1240px; }
 .shelf li { position: relative; padding-top: 62px; }
 .shelf a { position: relative; display: block; width: var(--size); height: var(--size); perspective: 900px; color: #fff; text-decoration: none; }
 .shelf a:focus-visible { outline: none; } .shelf a:focus-visible .sleeve { outline: 3px solid var(--ink); outline-offset: 4px; }
-/* The sleeve's colours: the theme for a win, slate for a loss, and gold, silver or bronze for a bout that decided a medal. */
+/* Every sleeve has the same design in the theme's colour. A bout that decided a medal is gold, silver or bronze. */
 .shelf li { --a: var(--main); --b: color-mix(in oklab, var(--main) 55%, #000); --c: var(--bright); }
-.shelf li[data-won="false"] { --a: #4b5468; --b: #252b39; --c: #8d99b3; }
 .shelf li[data-medal="gold"] { --a: #a87400; --b: #5d3c00; --c: #ffd257; }
 .shelf li[data-medal="silver"] { --a: #66707f; --b: #343b47; --c: #dfe6f0; }
 .shelf li[data-medal="bronze"] { --a: #a2562a; --b: #572809; --c: #f0a578; }
@@ -223,17 +222,17 @@ main:has(.career) { max-width: 1240px; }
 .front, .back { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 16px; border-radius: 4px; backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), inset 7px 0 8px -6px rgb(255 255 255 / .4), 0 10px 20px rgb(0 0 0 / .35); }
 .front { background: linear-gradient(112deg, rgb(255 255 255 / .2), #0000 30% 62%, rgb(255 255 255 / .1)), linear-gradient(#0000 35%, var(--b) 78%), var(--art), linear-gradient(150deg, var(--a), var(--b)); }
 .shelf li { --line-c: color-mix(in srgb, var(--c) 62%, #0000); --art: repeating-radial-gradient(circle at 84% 22%, var(--line-c) 0 3px, #0000 3px 15px); }
-.shelf li[data-art="1"] { --art: repeating-linear-gradient(118deg, var(--line-c) 0 14px, #0000 14px 40px); }
-.shelf li[data-art="2"] { --art: radial-gradient(circle at 74% 34%, var(--c) 0 50px, #0000 51px), repeating-linear-gradient(#0000 0 9px, var(--line-c) 9px 11px); }
-.shelf li[data-art="3"] { --art: repeating-conic-gradient(from 8deg at 82% 30%, var(--line-c) 0 8deg, #0000 8deg 20deg); }
-.shelf li[data-art="4"] { --art: conic-gradient(from 45deg at 50% 50%, var(--line-c) 25%, #0000 0 50%, var(--line-c) 0 75%, #0000 0) 0 0 / 52px 52px; }
-.front small { align-self: start; padding: 3px 10px; border-radius: 3px; background: var(--b); font-size: 14px; font-weight: 700; line-height: 1.4; }
+/* Won and lost: green and red, with a tick or a cross for people who don't see the difference. */
+.result { align-self: start; display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 4px; background: #e8ecf5; color: #10131c; font: italic 900 19px/1.15 var(--display); font-stretch: 108%; box-shadow: 0 4px 12px rgb(0 0 0 / .35); }
+.result.won { background: #2fe39a; color: #00301d; } .result.lost { background: #ff5b4a; color: #2b0400; }
+.result.won::before { content: "\2713" / ""; } .result.lost::before { content: "\2715" / ""; }
 .front strong { margin-top: auto; font: italic 900 29px/1.02 var(--display); font-stretch: 112%; text-wrap: balance; } .shelf:lang(ka) .front strong { font-size: 17.500px; line-height: 1.2; } .shelf:is(:lang(hi), :lang(gu)) .front strong { line-height: 1.2; }
 .front > span { margin-top: 6px; font-size: 14px; line-height: 1.25; }
 .back { transform: rotateY(180deg); padding: 10px 13px 9px; background: linear-gradient(250deg, rgb(255 255 255 / .12), #0000 40%), linear-gradient(150deg, var(--a), var(--b) 60%); font-size: 14px; line-height: 1.3; }
 .back small { font-size: 13px; font-weight: 600; } .back strong { margin: 0 0 5px; font-size: 16px; line-height: 1.12; }
-.back > span { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-top: 1px solid rgb(255 255 255 / .22); } .back b { font-weight: 700; text-align: right; }
-.back em { margin-top: auto; font: italic 800 15px var(--display); } .back em::after { content: " \25B8" / ""; font-style: normal; }
+.score { display: grid; gap: 9px; margin-top: auto; padding-top: 9px; border-top: 1px solid rgb(255 255 255 / .3); } .score .result { justify-self: start; }
+.score > span { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .score > span b { font: italic 900 30px/1 var(--display); }
+.back em { margin-top: 9px; font: italic 800 15px var(--display); } .back em::after { content: " \25B8" / ""; font-style: normal; }
 /* The record: grooves, a sweep of light and a paper label. */
 .disc { position: absolute; inset: 5px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; transform: translateX(26px); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
 .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, #0000 0 8%, rgb(255 255 255 / .3) 13%, #0000 19% 57%, rgb(255 255 255 / .24) 63%, #0000 69%), repeating-radial-gradient(circle, #0b0c10 0 1.5px, #23252c 1.5px 3px); }

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { clock, sql, type Match } from "@/lib/db";
 import { words } from "@/lib/prefs";
-import { storageReady } from "@/lib/r2";
 import { count, fill, term } from "@/lib/text";
 import { Portrait } from "../../roster";
 import { Shelf, type Bout } from "./shelf";
@@ -20,11 +19,10 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
     where m.athlete_id = ${id} order by e.year desc, e.name, m.contest_no nulls last, m.youtube_start, m.id`;
   const events = [...new Set(matches.map((m) => m.event))];
   const bout = (m: Match): Bout => ({
-    id: m.id, round: term(w, m.round), opponent: m.opponent, result: term(w, m.result), won: m.result === "Won", weight: m.weight_class,
+    id: m.id, round: term(w, m.round), opponent: m.opponent, result: term(w, m.result), weight: m.weight_class, time: clock(m.contest_seconds),
+    outcome: m.result === "Won" ? "won" : m.result === "Lost" ? "lost" : "",
     // The sleeve takes the colour of the medal that the bout decided.
     medal: m.round === "Final" ? (m.result === "Won" ? "gold" : m.result === "Lost" ? "silver" : "") : m.round === "Bronze" && m.result === "Won" ? "bronze" : "",
-    facts: ([[w.result, term(w, m.result)], [w.time, clock(m.contest_seconds)], [w.mat, m.mat], [w.video, m.video_key && storageReady ? w.savedClip : m.youtube_id ? "YouTube" : w.noVideo]] as [string, string | null][])
-      .filter((f): f is [string, string] => !!f[1]),
   });
   const tally = (of: Match[]) => [count(w.nMatches, of.length), ...(["Won", "Lost"] as const).map((r) => count(r === "Won" ? w.nWon : w.nLost, of.filter((m) => m.result === r).length))].join(", ");
   return (
