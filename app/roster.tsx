@@ -21,8 +21,9 @@ function lean(e: PointerEvent<HTMLElement>) {
   const box = e.currentTarget.getBoundingClientRect();
   const [x, y] = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
   const tile = e.currentTarget.firstElementChild as HTMLElement;
-  tile.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
-  tile.style.setProperty("--rx", `${(0.5 - y) * 9}deg`);
+  tile.style.setProperty("--ry", `${(x - 0.5) * 44}deg`);
+  tile.style.setProperty("--rx", `${(0.5 - y) * 26}deg`);
+  tile.style.setProperty("--dx", `${(0.5 - x) * 26}px`);
   tile.style.setProperty("--mx", `${x * 100}%`);
   tile.style.setProperty("--my", `${y * 100}%`);
 }
