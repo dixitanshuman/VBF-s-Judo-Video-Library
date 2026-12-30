@@ -3,16 +3,14 @@
   --ink: light-dark(#14202e, #eef3ff); --muted: light-dark(#51606f, #a9b9dc); --line: light-dark(#d9dfe6, #2b4377);
   --blue: light-dark(#1b4f9c, #9cc0ff); --bg: light-dark(#f7f8fa, #0c1836); --card: light-dark(#fff, #14244c);
   --field: light-dark(#b4bec9, #5570ab); --lost: light-dark(#a3341f, #ffab94);
-  /* The mat, and the judogi lying on it: white by day, blue by night. */
-  --mat: light-dark(#eeb04e, #0c1836); --mat-seam: light-dark(#c98a2c, #1b2f60);
-  --gi: light-dark(#fff, #2a62c9); --gi-shade: light-dark(#e3e8ee, #1f4da3); --gi-line: light-dark(#aeb9c5, #14387e);
-  --tile: light-dark(#fff8ea, #14244c); --veil: light-dark(transparent, rgb(12 24 54 / .42));
+  /* Each level has its own colour, on its filter and on its athletes' tiles. */
+  --hall: light-dark(#e6ebf4, #060a16); --plate: light-dark(#fff, #0f1730); --floor: light-dark(#9fb0cc, #34508f); --edge: light-dark(#e8431f, #ff5a33);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--plate); border-bottom: 1px solid var(--line); }
 nav, .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--display), sans-serif; color: var(--ink); text-decoration: none; }
 main { max-width: 1040px; margin: 0 auto; padding: 24px; }
@@ -63,46 +61,84 @@ nav a:hover { text-decoration: underline; }
   :root:not([data-theme]) .on-light { display: none; }
 }
 main:has(.home) { max-width: none; padding: 0; }
-.hero { display: grid; align-items: center; justify-items: end; height: clamp(250px, 36vw, 560px); padding: 0 6vw 8vw; background: linear-gradient(var(--veil), var(--veil)), url(/hero.jpg) 50% 73% / cover; }
-.hero div { width: 40vw; color: #fff; }
-.hero h1 { font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -.02em; margin-bottom: 12px; }
-.hero p { margin: 0; font-size: clamp(16px, 1.6vw, 21px); }
-.mat { background: var(--mat); padding: 24px max(24px, calc((100vw - 1320px) / 2)) 64px; min-height: 60vh; }
-.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 3px solid var(--mat-seam); }
-.picker div, .picker label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; }
-.picker strong { margin-right: 4px; }
-.picker p { margin: 0 0 0 auto; display: flex; gap: 14px; align-items: center; font-weight: 600; }
-.picker button.link { color: var(--ink); min-height: 44px; }
-.chip { display: flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 9px 14px; border: 0; background: var(--tile); }
-.chip small { font-size: 13px; font-weight: 400; color: var(--muted); }
-.chip[aria-pressed="true"] small { color: inherit; }
+.home { min-height: 90vh; background: var(--hall); }
+.hero { position: relative; overflow: hidden; padding: 44px max(24px, calc((100vw - 1320px) / 2)) 40px; }
+.hero h1 { position: relative; margin: 0 0 10px; font-size: clamp(38px, 7vw, 104px); font-stretch: 125%; line-height: .95; letter-spacing: -.035em; }
+.hero p { position: relative; margin: 0; font-size: clamp(16px, 1.5vw, 20px); }
+/* A competition mat seen from the side of the hall: tatami joints, with the red edge of the contest area. */
+.floor { position: absolute; inset: 0; perspective: 340px; perspective-origin: 72% 0; mask-image: linear-gradient(100deg, transparent 30%, #000 75%); }
+.floor::before, .floor::after { content: ""; position: absolute; top: 18%; left: 72%; width: 1600px; height: 800px; margin-left: -800px; transform: rotateX(64deg); transform-origin: 50% 0; }
+.floor::before { background: var(--floor); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M0 1H160M80 0V80M0 81H160M1 80V160' stroke='%23000' stroke-width='2.500' fill='none'/%3E%3C/svg%3E"); }
+.floor::after { left: 72%; width: 800px; height: 480px; margin-left: -400px; top: 18%; border: 10px solid var(--edge); }
+.mat { padding: 0 max(24px, calc((100vw - 1320px) / 2)) 64px; }
+[data-level="Sub-Junior"] { --hue: #00b37a; --deep: #007a5c; --on: #04140f; }
+[data-level="Cadet"] { --hue: #f4481e; --deep: #b32408; --on: #fff; }
+[data-level="Junior"] { --hue: #ffb700; --deep: #e88600; --on: #1b1200; }
+[data-level="Senior"] { --hue: #2b5bff; --deep: #1534b8; --on: #fff; }
+.picker { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 22px 40px; align-items: end; padding: 22px 28px; margin-bottom: 28px; background: var(--plate); clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.picker legend, .picker label { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.picker label { margin: 0; gap: 8px; }
+.sides, .levels { display: flex; gap: 6px; }
+.sides button, .levels button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: 0; background: var(--hall); font: 800 16px var(--display), sans-serif; font-stretch: 112%; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transition: background .2s, color .2s; }
+.sides button[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
+.levels button { flex: 1; box-shadow: inset 0 -5px var(--hue); }
+.levels button:hover { background: color-mix(in srgb, var(--hue) 28%, var(--hall)); }
+.levels button[aria-pressed="true"] { background: var(--hue); color: var(--on); }
+.levels small { font: 600 14px system-ui, sans-serif; opacity: .8; }
+/* The weight filter is also a chart: each bar is the number of judoka in that class. */
+.weights { grid-column: 1 / -1; }
+.weights > div { display: flex; gap: 6px; }
+.weights button { position: relative; flex: 1 1 0; min-width: 62px; max-width: 150px; height: 116px; padding: 0 0 9px; border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: end; align-items: center; background: var(--hall); font: 800 30px/1 var(--display), sans-serif; font-stretch: 75%; overflow: hidden; }
+.weights i { position: absolute; inset: auto 0 44px; height: calc(var(--share) * 48px); background: light-dark(#b9c9ea, #243a78); transition: height .35s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.weights button:hover i { background: light-dark(#9db4e4, #31509f); }
+.weights small { position: absolute; bottom: calc(49px + var(--share) * 48px); font: 600 13px/1 system-ui, sans-serif; transition: bottom .35s cubic-bezier(.2, .8, .2, 1); }
+.weights button[aria-pressed="true"] { background: light-dark(#ffd9ce, #5a1e10); color: var(--ink); }
+.weights button[aria-pressed="true"] i { background: var(--edge); }
+.weights button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--edge); }
+.weights button[data-empty="true"]:not([aria-pressed="true"]) { color: var(--muted); }
+.find { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; }
+.find label { flex: 0 1 340px; }
+.find input { min-height: 48px; border-radius: 0; background: var(--hall); font-size: 16px; }
+.find p { margin: 0 0 0 auto; min-height: 48px; display: flex; gap: 16px; align-items: center; font-weight: 600; }
+.find b { font: 800 30px var(--display), sans-serif; font-stretch: 112%; }
+.find button.link { min-height: 44px; }
 .none { font-size: 18px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.tile { display: block; height: 100%; padding-bottom: 14px; border-radius: 6px; overflow: hidden; background: var(--tile); color: var(--ink); text-decoration: none; transition: transform .15s; }
-.tile:hover { transform: translateY(-4px); }
-.tile .judogi { background: light-dark(#c94a12, #0a1330); padding-top: 14px; }
-.tile.quiet .judogi { background: light-dark(#d9853b, #101d40); }
-.tile h2 { font: 800 20px/1.15 var(--display), sans-serif; margin: 14px 16px 4px; overflow-wrap: anywhere; }
-.tile p { margin: 0 16px; }
-.tile .record { margin-top: 8px; }
-.tile .record b { display: block; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 22px; list-style: none; margin: 0; padding: 0; }
+.tiles li { perspective: 900px; transition: filter .25s; }
+.tiles li:hover { filter: drop-shadow(0 14px 26px color-mix(in srgb, var(--hue) 60%, transparent)); }
+.tile { position: relative; display: flex; flex-direction: column; height: 100%; color: var(--ink); background: var(--plate); text-decoration: none; clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; }
+.tile:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
+.art { position: relative; height: 236px; overflow: hidden; color: var(--on); background: linear-gradient(112deg, var(--hue) 46%, var(--deep) 46.300%); }
+.art strong { position: absolute; left: 16px; top: 18px; font: 800 92px/.8 var(--display), sans-serif; font-stretch: 62%; letter-spacing: -.03em; }
+.art strong small { display: block; margin-top: 10px; font: 700 15px/1 system-ui, sans-serif; letter-spacing: 0; }
+.art > span { position: absolute; right: 14px; top: 14px; font: 800 17px/1 var(--display), sans-serif; font-stretch: 112%; color: #fff; }
+.art .figure { position: absolute; right: -26px; bottom: 0; height: 190px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.tile:hover .figure { transform: scale(1.07); transform-origin: 50% 100%; }
+/* A strip of light that crosses the tile once when it is pointed at. */
+.art::after { content: ""; position: absolute; inset: -20% auto -20% -80%; width: 34%; background: rgb(255 255 255 / .38); transform: skewX(-22deg); }
+.tile:hover .art::after { left: 130%; transition: left .6s ease-out; }
+.plate { flex: 1; display: flex; flex-direction: column; padding: 14px 18px 18px; border-top: 5px solid var(--hue); }
+.plate h2 { margin: 0 0 2px; font: 800 21px/1.12 var(--display), sans-serif; font-stretch: 108%; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.plate p { margin: 0; color: var(--muted); }
+.plate .record { margin-top: auto; padding-top: 12px; color: var(--ink); }
 .quiet .record { color: var(--muted); }
-.judogi { display: block; width: 100%; }
-.judogi .cloth { fill: var(--gi); }
-.judogi .shade { fill: var(--gi-shade); }
-.judogi .collar { fill: var(--gi-shade); stroke: var(--gi-line); }
-.judogi .seam { fill: none; stroke: var(--gi-line); stroke-width: 1.5; }
-.judogi .patch { fill: light-dark(#1b4f9c, #fff); }
-.judogi .stitch { fill: none; stroke: light-dark(#a9c6f5, #8fa3c4); stroke-dasharray: 4 3; }
-.judogi text { font: 800 33px var(--display), sans-serif; fill: light-dark(#fff, #14202e); }
+/* One block per match: filled for a win, outlined for a loss. */
+.bar { display: flex; gap: 4px; margin-bottom: 6px; }
+.bar i { flex: 0 1 34px; height: 10px; transform: skewX(-22deg); border: 2px solid var(--hue); }
+.bar .win { background: var(--hue); }
+.figure { display: block; }
+.figure .head { fill: #26304f; } .figure .head-dark { fill: #10162a; }
+.figure .gi { fill: #fff; } .figure .gi-mid { fill: #dde5f2; } .figure .gi-dark { fill: #b7c4db; } .figure .belt { fill: #10162a; }
 .athlete { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
-.athlete .judogi { width: 150px; flex: none; border-radius: 6px; background: light-dark(#c94a12, #0a1330); padding-top: 10px; }
+.athlete .figure { width: 130px; height: 130px; flex: none; background: linear-gradient(112deg, var(--hue, #2b5bff) 46%, var(--deep, #1534b8) 46.300%); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
 .athlete p { margin: 0; }
+::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 .bouts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .bouts a { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 2px 16px; align-items: center; min-height: 52px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); text-decoration: none; }
 .bouts a:hover { border-color: var(--blue); }
 .bouts small { font-size: 14px; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .tile *, .tile .art::after, .tiles li, .picker * { transition: none !important; } .tile:hover .figure { transform: none; } .art::after { display: none; } }
 /* The sign-in page fills the window and carries its own title, so the site header is hidden there. */
 body:has(.login) > header { display: none; }
 main:has(.login) { max-width: none; padding: 0; }
@@ -133,6 +169,7 @@ main:has(.login) { max-width: none; padding: 0; }
   .login .logo { width: 72px; height: 72px; margin-bottom: 14px; }
   .login h1 { font-size: 30px; }
 }
+@media (max-width: 960px) { .picker { grid-template-columns: minmax(0, 1fr); } .weights button { min-width: 48px; } .levels button, .sides button { padding-inline: 14px; } }
 @media (max-width: 640px) {
   main { padding: 20px 16px; } header { padding: 12px 16px; }
   .filters { grid-template-columns: 1fr 1fr; }
@@ -140,18 +177,19 @@ main:has(.login) { max-width: none; padding: 0; }
   tr { display: grid; grid-template-columns: 2fr 3fr; gap: 0 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
   tr:last-child { border-bottom: 0; }
   td { padding: 1px 0; border: 0; }
-  .hero { align-items: start; justify-items: start; height: 320px; padding: 16px; background-position: 22% 100%; }
-  .hero p { display: none; }
-  .hero div { width: auto; }
-  .mat { padding: 20px 16px 48px; }
-  .picker { gap: 14px; }
-  .picker div { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin: 0 -16px; padding: 3px 16px; }
-  .picker div > * { flex: none; }
-  .picker label, .picker p { width: 100%; }
-  .picker input { flex: 1; }
-  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tile h2 { font-size: 17px; margin: 10px 10px 4px; }
-  .tile p { margin-inline: 10px; }
+  .floor { mask-image: linear-gradient(100deg, transparent 58%, #000 95%); }
+  .hero { padding: 26px 16px 24px; }
+  .mat { padding: 0 0 48px; }
+  .picker { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px 16px; margin-bottom: 18px; clip-path: none; }
+  .sides button { flex: 1; padding: 8px 12px; }
+  .levels { gap: 2px; } .levels button { flex: 1 1 auto; flex-direction: column; gap: 2px; min-height: 58px; padding: 6px 8px 10px; font-size: 14px; font-stretch: 88%; line-height: 1.1; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+  .weights > div { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+  .weights button { flex: 1 0 58px; min-width: 58px; font-size: 26px; }
+  .find { flex-wrap: nowrap; gap: 14px; } .find label { flex: 1 1 0; min-width: 0; } .find input { width: 100%; } .find p { margin: 0; gap: 0; flex-direction: column; align-items: end; justify-content: center; line-height: 1.2; } .find b { font-size: 22px; } .find button.link { min-height: 32px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px; }
+  .tile { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+  .art { height: 168px; } .art strong { font-size: 64px; left: 12px; top: 16px; } .art > span { right: 10px; top: 10px; font-size: 14px; } .art .figure { height: 128px; right: -24px; }
+  .plate { padding: 10px 12px 14px; } .plate h2 { font-size: 17px; font-stretch: 100%; } .plate p { font-size: 15px; }
   nav { gap: 6px 14px; width: 100%; } .theme { margin-left: auto; } nav a, nav button.link { min-height: 44px; display: flex; align-items: center; }
   .theme { padding: 4px 6px; } .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bouts a { grid-template-columns: 7.5em 1fr; }

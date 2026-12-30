@@ -10,7 +10,7 @@ import { ThemeButton } from "./theme-button";
 import "./globals.css";
 
 export const metadata = { title: "VBF Judo Library" };
-const display = Archivo({ subsets: ["latin"], weight: ["600", "800"], variable: "--display" });
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--display" });
 
 async function signOut() {
   "use server";

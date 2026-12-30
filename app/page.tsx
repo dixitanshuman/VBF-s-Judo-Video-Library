@@ -12,7 +12,8 @@ export default async function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <div><h1>VBF judoka</h1><p>Pick an athlete to watch their matches.</p></div>
+        <div className="floor" aria-hidden="true" />
+        <h1>VBF judoka</h1><p>Pick an athlete to watch their matches.</p>
       </section>
       <Roster judoka={[...judoka]} />
     </div>
