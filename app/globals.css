@@ -68,10 +68,10 @@ main:has(.home) { max-width: none; padding: 0; }
 .hero p { margin: 0; font-size: 17px; }
 .mat { padding: 0 var(--side) 64px; }
 
-[data-level="Sub-Junior"] { --hue: light-dark(#1d9a6c, #35c08c); }
-[data-level="Cadet"] { --hue: light-dark(#e0562f, #ff7d57); }
-[data-level="Junior"] { --hue: light-dark(#dba11c, #f2c14a); }
-[data-level="Senior"] { --hue: light-dark(#3a6be0, #7aa2ff); }
+[data-level="Sub-Junior"] { --hue: light-dark(#1d9a6c, #35c08c); --art: #14a071; --art-2: #0b7551; --base: #0a6345; --on: #fff; }
+[data-level="Cadet"] { --hue: light-dark(#e0562f, #ff7d57); --art: #e6552d; --art-2: #bd3a13; --base: #a5300d; --on: #fff; }
+[data-level="Junior"] { --hue: light-dark(#dba11c, #f2c14a); --art: #f8c444; --art-2: #eba51c; --base: #e2990f; --on: #271800; }
+[data-level="Senior"] { --hue: light-dark(#3a6be0, #7aa2ff); --art: #326be8; --art-2: #1d4abb; --base: #173f9f; --on: #fff; }
 /* Three gender and five level choices make eight equal columns, so every edge below lines up. */
 .picker { display: grid; grid-template-columns: 3fr 5fr; gap: 20px 24px; padding: 24px; margin-bottom: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -101,27 +101,26 @@ main:has(.home) { max-width: none; padding: 0; }
 .none { font-size: 18px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); grid-auto-rows: 1fr; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .tiles li { perspective: 1000px; }
-.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, box-shadow .25s, border-color .25s; }
-.tile:hover { border-color: var(--accent); box-shadow: 0 16px 34px rgb(0 0 0 / .24); }
-.art { position: relative; height: 208px; overflow: hidden; color: #fff; background: linear-gradient(160deg, var(--art), var(--art-2)); }
+.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--on); background: var(--base); border-radius: 8px; text-decoration: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, box-shadow .25s; }
+.tile:hover { box-shadow: 0 16px 34px color-mix(in srgb, var(--base) 60%, transparent); }
+.art { position: relative; height: 208px; overflow: hidden; background: linear-gradient(160deg, var(--art), var(--art-2)); }
 .art strong { position: absolute; left: 18px; top: 16px; font: 700 54px/1 var(--display), sans-serif; font-stretch: 75%; letter-spacing: -.02em; }
 .art strong small { font: 500 16px/1 system-ui, sans-serif; letter-spacing: 0; }
-.art > span { position: absolute; left: 18px; bottom: 16px; font: 600 16px/1 var(--display), sans-serif; color: #fff; }
+.art > span { position: absolute; left: 18px; bottom: 16px; font: 600 16px/1 var(--display), sans-serif; }
 .art .figure { position: absolute; right: -14px; bottom: 0; height: 172px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 100%; }
 .tile:hover .figure { transform: scale(1.05); }
 /* A strip of light that crosses the tile once when it is pointed at. */
 .art::after { content: ""; position: absolute; inset: -20% auto -20% -80%; width: 30%; background: rgb(255 255 255 / .2); transform: skewX(-18deg); }
 .tile:hover .art::after { left: 130%; transition: left .7s ease-out; }
-.plate { flex: 1; display: flex; flex-direction: column; padding: 14px 18px 16px; border-top: 3px solid var(--hue); }
+.plate { flex: 1; display: flex; flex-direction: column; padding: 14px 18px 16px; }
 .plate h2 { margin: 0; font: 700 19px/1.2 var(--display), sans-serif; letter-spacing: -.005em; overflow-wrap: anywhere; }
-.plate p { margin: 0 0 2px; font-size: 14px; color: var(--muted); }
+.plate p { margin: 0 0 2px; font-size: 14px; }
 .plate .record { margin-top: auto; padding-top: 14px; font-size: 15px; }
-.quiet .record { color: var(--muted); }
 /* One block per match: filled for a win, outlined for a loss. */
 .bar { display: flex; gap: 4px; height: 8px; margin-bottom: 8px; }
-.bar i { flex: 0 1 32px; border: 1.5px solid var(--hue); border-radius: 2px; }
-.bar .win { background: var(--hue); }
-.quiet .bar { height: 1px; margin: 7px 0 8px; background: var(--line); }
+.bar i { flex: 0 1 32px; border: 1.5px solid var(--on); border-radius: 2px; }
+.bar .win { background: var(--on); }
+.quiet .bar { height: 1px; margin: 7px 0 8px; background: var(--on); opacity: .35; }
 .figure { display: block; }
 .figure .head { fill: #26304f; } .figure .head-dark { fill: #10162a; }
 .figure .gi { fill: #fff; } .figure .gi-mid { fill: #dde5f2; } .figure .gi-dark { fill: #b7c4db; } .figure .belt { fill: #10162a; }
