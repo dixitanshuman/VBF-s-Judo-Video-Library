@@ -48,7 +48,7 @@ export default async function Library({ searchParams }: { searchParams: Promise<
         <label>{w.opponent}<input name="opponent" type="search" defaultValue={get("opponent")} placeholder={w.nameOrState} /></label>
       </Filters>
       {shown.length === 0 ? <p>{w.noMatchFits} <Link href="/matches">{w.clear}</Link></p> : (
-        <div className="table"><table>
+        <div className="table rows"><table>
           <thead><tr>{[w.athlete, w.weight, w.round, w.opponent, w.result, w.time, w.video].map((t) => <th key={t}>{t}</th>)}</tr></thead>
           <tbody>{shown.map((m) => (
             <tr key={m.id}>

@@ -9,6 +9,8 @@ import { ThemeButton } from "./theme-button";
 import { WordsProvider } from "./words-context";
 import "./globals.css";
 
+// "cover" lets the bottom menu sit clear of the bar that phones draw at the foot of the screen.
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 export const generateMetadata = async () => ({ title: (await words()).site });
 // Saira draws the Latin letters and numbers. The others each cover one more script, and a browser downloads one only when the page uses it.
 const latin = Saira({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--latin", adjustFontFallback: false });
@@ -30,12 +32,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <a href="#main" className="skip">{w.skip}</a>
         <header>
           <Link href="/" className="brand"><img src={logo.src} width={40} height={40} alt="" />{w.site}</Link>
-          <nav>
-            {user && <NavLink href="/" paths={["/", "/athlete", "/match", "/matches"]}>{w.judoka}</NavLink>}
-            {user?.role === "admin" && <NavLink href="/staff" paths={["/staff"]}>{w.staff}</NavLink>}
-            {user && <NavLink href="/settings" paths={["/settings"]}>{w.settings}</NavLink>}
-            <ThemeButton />
-          </nav>
+          {user && <nav>
+            <NavLink href="/" paths={["/", "/athlete", "/match", "/matches"]} icon="judoka">{w.judoka}</NavLink>
+            {user.role === "admin" && <NavLink href="/staff" paths={["/staff"]} icon="staff">{w.staff}</NavLink>}
+            <NavLink href="/settings" paths={["/settings"]} icon="settings">{w.settings}</NavLink>
+          </nav>}
+          <ThemeButton />
         </header>
         <main id="main">{children}</main>
       </WordsProvider></body>

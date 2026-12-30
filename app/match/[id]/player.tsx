@@ -37,7 +37,7 @@ export function Player({ id }: { id: number }) {
     <>
       <video ref={video} controls playsInline preload="metadata" onError={onError} />
       {error && <p className="error" role="alert">{error}</p>}
-      <div className="row" role="group" aria-label={w.controls}>
+      <div className="row controls" role="group" aria-label={w.controls}>
         <button onClick={() => jump(-5)}>{w.back5}</button>
         <button onClick={() => jump(-0.04)}>{w.previousFrame}</button>
         <button onClick={() => jump(0.04)}>{w.nextFrame}</button>

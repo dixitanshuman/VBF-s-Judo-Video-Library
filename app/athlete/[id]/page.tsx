@@ -27,7 +27,7 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
   const tally = (of: Match[]) => [count(w.nMatches, of.length), ...(["Won", "Lost"] as const).map((r) => count(r === "Won" ? w.nWon : w.nLost, of.filter((m) => m.result === r).length))].join(", ");
   return (
     <div className="career">
-      <p><Link href="/">{w.allJudoka}</Link></p>
+      <p className="up"><Link href="/">{w.allJudoka}</Link></p>
       <div className="athlete" data-level={a.level}>
         <span className="pic"><Portrait id={a.id} photo={a.photo_key} /></span>
         <div>
@@ -37,6 +37,7 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
         </div>
       </div>
       {matches.length === 0 && <div className="cabinet"><p className="empty">{fill(w.noneAdded, { name: a.name })}</p></div>}
+      {matches.length > 0 && <p className="touch-only">{w.shelfHint}</p>}
       {events.map((event, i) => {
         const bouts = matches.filter((m) => m.event === event);
         return (

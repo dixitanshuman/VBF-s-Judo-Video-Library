@@ -25,7 +25,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   ];
   return (
     <>
-      <p><Link href={`/athlete/${m.athlete_id}`}>{fill(w.allFor, { name: m.athlete })}</Link></p>
+      <p className="up"><Link href={`/athlete/${m.athlete_id}`}>{fill(w.allFor, { name: m.athlete })}</Link></p>
       <h1>{fill(w.versus, { a: m.athlete, b: m.opponent })}</h1>
       <p className="muted">{term(w, m.round)}, {m.weight_class} {w.kg}</p>
       {m.video_key && storageReady ? <Player id={m.id} /> : m.youtube_id ? (
@@ -34,12 +34,15 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
       ) : <p>{w.noVideoYet}</p>}
       <p className="row links">
         {m.video_key && storageReady && <a className="button" href={`/api/play/${m.id}?download=1`}>{w.downloadClip}</a>}
-        {youtube && <a href={youtube} target="_blank" rel="noreferrer">{w.openYoutube}</a>}
+        {youtube && <a className="button plain" href={youtube} target="_blank" rel="noreferrer">{w.openYoutube}</a>}
       </p>
       <dl>{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"}>{v}</dd>])}</dl>
       <h2>{fill(w.atEvent, { name: m.athlete })}</h2>
-      <ul>{others.map((o) => (
-        <li key={o.id}>{o.id === m.id ? <strong>{term(w, o.round)}: {o.opponent}</strong> : <Link href={`/match/${o.id}`}>{term(w, o.round)}: {o.opponent}</Link>} {term(w, o.result)}</li>
+      <ul className="others">{others.map((o) => (
+        <li key={o.id}><Link href={`/match/${o.id}`} aria-current={o.id === m.id ? "true" : undefined}>
+          <span><b>{term(w, o.round)}</b> {o.opponent}</span>
+          {o.result && <b className={`result ${o.result === "Won" ? "won" : "lost"}`}>{term(w, o.result)}</b>}
+        </Link></li>
       ))}</ul>
     </>
   );

@@ -51,7 +51,7 @@ export default async function Staff() {
   return (
     <>
       <h1>{w.staff}</h1>
-      <div className="table"><table>
+      <div className="table people"><table>
         <thead><tr>{[w.name, w.email, w.access, w.password, w.status].map((t) => <th key={t}>{t}</th>)}</tr></thead>
         <tbody>{users.map((u) => (
           <tr key={u.id}>
