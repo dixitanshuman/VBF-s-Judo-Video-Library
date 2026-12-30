@@ -27,6 +27,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme={theme} className={display.variable} suppressHydrationWarning>
       <body>
+        <div className="hall" aria-hidden="true"><i /></div>
         <a href="#main" className="skip">Skip to the page</a>
         <header>
           <Link href="/" className="brand"><img src={logo.src} width={40} height={40} alt="" />VBF x Judo Video Library</Link>

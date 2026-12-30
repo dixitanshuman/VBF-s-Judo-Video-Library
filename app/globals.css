@@ -2,16 +2,26 @@
   color-scheme: light dark;
   /* Judogi blue, under the lights of a competition hall. */
   --bg: light-dark(#eaf0fa, #081433); --card: light-dark(#fff, #10204a); --line: light-dark(#d3deef, #29407d);
-  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#465680, #a8b9e2); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#1c4fb5, #a5c4ff); --lost: light-dark(#a3341f, #ffab94);
+  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#33426b, #c9d6f5); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#143f99, #bcd3ff); --lost: light-dark(#94290f, #ffc0ae);
   --accent: light-dark(#1747a6, #f2f6ff); --on-accent: light-dark(#fff, #0d1f47);
-  --glass: light-dark(rgb(255 255 255 / .55), rgb(28 54 120 / .38)); --rim: light-dark(rgb(255 255 255 / .95), rgb(160 195 255 / .34)); --well: light-dark(rgb(38 88 190 / .09), rgb(120 160 255 / .13));
-  --beam: light-dark(rgb(255 255 255 / .95), rgb(120 165 255 / .2));
+  --glass: light-dark(rgb(255 255 255 / .6), rgb(14 34 90 / .68)); --rim: light-dark(rgb(255 255 255 / .95), rgb(160 195 255 / .34)); --well: light-dark(rgb(38 88 190 / .09), rgb(120 160 255 / .13));
+  --sky: light-dark(#a9c6f7, #0b1c55); --beam: light-dark(rgb(255 255 255 / .85), rgb(130 185 255 / .24));
+  --glow-1: light-dark(rgb(64 140 255 / .4), rgb(20 120 255 / .45)); --glow-2: light-dark(rgb(255 140 104 / .34), rgb(255 74 32 / .3)); --glow-3: light-dark(rgb(96 190 255 / .5), rgb(40 90 255 / .42));
+  --joint: light-dark(rgb(40 88 190 / .42), rgb(120 175 255 / .42)); --pool: light-dark(rgb(255 255 255 / .8), rgb(110 165 255 / .2));
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
-html { min-height: 100%; }
-body { margin: 0; background: linear-gradient(#0000 320px, var(--bg) 900px), conic-gradient(from 158deg at 18% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), conic-gradient(from 160deg at 50% -60px, #0000, var(--beam) 13deg 27deg, #0000 40deg), conic-gradient(from 164deg at 82% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), light-dark(#c9d9f3, #0a1a42); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+/* The competition hall behind every page: coloured lights above a tatami floor. It stays still while the page scrolls. */
+.hall { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 420px; perspective-origin: 50% 20%; background:
+  conic-gradient(from 152deg at 14% -8%, #0000, var(--beam) 15deg, #0000 34deg), conic-gradient(from 163deg at 50% -10%, #0000, var(--beam) 17deg, #0000 34deg), conic-gradient(from 174deg at 86% -8%, #0000, var(--beam) 19deg, #0000 34deg),
+  radial-gradient(60% 55% at 4% 30%, var(--glow-1), #0000), radial-gradient(55% 60% at 100% 62%, var(--glow-2), #0000), radial-gradient(70% 45% at 50% 104%, var(--glow-3), #0000),
+  linear-gradient(var(--sky), var(--bg)); }
+.hall::before, .hall i { content: ""; position: absolute; left: 50%; top: 52%; transform: rotateX(68deg); transform-origin: 50% 0; }
+.hall::before { width: 3600px; height: 1500px; margin-left: -1800px; background: linear-gradient(#0000, var(--joint) 24%); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 1.500H240M120 0V120M0 121.500H240M1.500 120V240' stroke='%23000' stroke-width='4' fill='none'/%3E%3Cpath d='M0 0H120V120H0zM0 120H240V240H0z' fill-opacity='.22'/%3E%3C/svg%3E"); }
+.hall i { width: 1648px; height: 928px; margin: 136px 0 0 -824px; transform-origin: 50% -136px; background: radial-gradient(closest-side, var(--pool), #0000); }
+body:has(.login) .hall { display: none; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
 nav, .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--display), sans-serif; color: var(--ink); text-decoration: none; }
@@ -69,15 +79,17 @@ nav a[aria-current] { box-shadow: 0 3px var(--accent); }
 main:has(.home) { max-width: none; padding: 0; }
 .home { min-height: 90vh; --side: max(24px, calc((100vw - 1320px) / 2)); }
 .hero { position: relative; padding: 40px var(--side) 32px; }
+/* "Judo" in brush strokes, drawn from the Yuji Boku typeface (SIL Open Font License). */
+.brush { position: absolute; right: var(--side); top: 14px; height: calc(100% - 22px); aspect-ratio: 1871 / 899; background: linear-gradient(100deg, light-dark(#1747a6, #fff), light-dark(#3f86ff, #6fb0ff) 55%, light-dark(#e6552d, #ff7a4d)); mask: url(/judo-brush.svg) 50% / contain no-repeat; }
 .hero h1 { margin: 0 0 6px; font-size: clamp(34px, 4.4vw, 64px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin: 0; font-size: 17px; }
 .mat { padding: 0 var(--side) 64px; }
 
 /* Each level is a colour of glass: --tint above, the denser --base behind the text, --hue for its edge and glow. */
-[data-level="Sub-Junior"] { --hue: light-dark(#14a071, #3df0ac); --tint: light-dark(rgb(6 118 80 / .94), rgb(18 190 130 / .55)); --base: light-dark(rgb(8 98 68 / .92), rgb(6 92 66 / .72)); --on: #fff; }
-[data-level="Cadet"] { --hue: light-dark(#e6552d, #ff7a4d); --tint: light-dark(rgb(196 55 16 / .96), rgb(255 88 38 / .66)); --base: light-dark(rgb(166 46 12 / .92), rgb(150 40 12 / .74)); --on: #fff; }
-[data-level="Junior"] { --hue: light-dark(#e09a10, #ffd257); --tint: light-dark(rgb(250 190 48 / .88), rgb(178 118 6 / .66)); --base: light-dark(rgb(236 164 24 / .9), rgb(140 92 4 / .74)); --on: light-dark(#271800, #fff); }
-[data-level="Senior"] { --hue: light-dark(#326be8, #6ea0ff); --tint: light-dark(rgb(36 90 220 / .92), rgb(56 118 255 / .62)); --base: light-dark(rgb(20 60 160 / .92), rgb(22 62 170 / .72)); --on: #fff; }
+[data-level="Sub-Junior"] { --hue: light-dark(#14a071, #3df0ac); --tint: light-dark(rgb(6 118 80 / .94), rgb(8 122 82 / .84)); --base: light-dark(rgb(8 98 68 / .92), rgb(6 84 60 / .84)); --on: #fff; }
+[data-level="Cadet"] { --hue: light-dark(#e6552d, #ff7a4d); --tint: light-dark(rgb(196 55 16 / .96), rgb(206 66 24 / .82)); --base: light-dark(rgb(166 46 12 / .92), rgb(138 36 10 / .86)); --on: #fff; }
+[data-level="Junior"] { --hue: light-dark(#e09a10, #ffd257); --tint: light-dark(rgb(250 190 48 / .88), rgb(154 100 4 / .82)); --base: light-dark(rgb(236 164 24 / .9), rgb(122 80 4 / .86)); --on: light-dark(#271800, #fff); }
+[data-level="Senior"] { --hue: light-dark(#326be8, #6ea0ff); --tint: light-dark(rgb(36 90 220 / .92), rgb(44 98 226 / .8)); --base: light-dark(rgb(20 60 160 / .92), rgb(20 56 156 / .84)); --on: #fff; }
 /* Three gender and five level choices make eight equal columns, so every edge below lines up. */
 .picker { display: grid; grid-template-columns: 3fr 5fr; gap: 20px 24px; padding: 24px; margin-bottom: 28px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--rim); border-radius: 14px; box-shadow: 0 18px 44px light-dark(rgb(30 66 140 / .14), rgb(0 0 0 / .35)), inset 0 1px 0 var(--rim); }
 .picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -197,6 +209,10 @@ main:has(.login) { max-width: none; padding: 0; }
   tr:last-child { border-bottom: 0; }
   td { padding: 1px 0; border: 0; }
   .home { --side: 16px; }
+  /* The three beams overlap on a narrow screen, so each is fainter. */
+  .hall { --beam: light-dark(rgb(255 255 255 / .75), rgb(130 185 255 / .1)); }
+  .hall::before, .hall i { top: 62%; }
+  .brush { top: 18px; height: 46px; }
   .hero { padding-block: 24px 22px; }
   .picker { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 16px; }
   .picker .levels button { font-size: 13px; }
