@@ -9,7 +9,7 @@ import logo from "./login/vbf-logo.png";
 import { ThemeButton } from "./theme-button";
 import "./globals.css";
 
-export const metadata = { title: "VBF Judo Library" };
+export const metadata = { title: "VBF x Judo Video Library" };
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--display" });
 
 async function signOut() {
@@ -27,7 +27,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme={theme} className={display.variable} suppressHydrationWarning>
       <body>
         <header>
-          <Link href="/" className="brand"><img src={logo.src} width={40} height={40} alt="" />VBF Judo Library</Link>
+          <Link href="/" className="brand"><img src={logo.src} width={40} height={40} alt="" />VBF x Judo Video Library</Link>
           <nav>
             {user && <Link href="/">Judoka</Link>}
             {user && <Link href="/matches">Matches</Link>}

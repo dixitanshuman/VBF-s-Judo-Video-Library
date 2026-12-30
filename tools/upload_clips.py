@@ -1,4 +1,4 @@
-"""Compress the clips listed in clips.csv and upload them to the VBF Judo Library.
+"""Compress the clips listed in clips.csv and upload them to the VBF x Judo Video Library.
 
 Put this file, clips.csv and "Upload clips.bat" in the folder that holds the clips.
 Each clip becomes a 720p H.264 MP4 that starts playing at once. Clips already in the

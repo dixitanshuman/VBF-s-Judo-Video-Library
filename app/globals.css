@@ -1,16 +1,17 @@
 :root {
   color-scheme: light dark;
-  --ink: light-dark(#14202e, #eef3ff); --muted: light-dark(#51606f, #a9b9dc); --line: light-dark(#d9dfe6, #2b4377);
-  --blue: light-dark(#1b4f9c, #9cc0ff); --bg: light-dark(#f7f8fa, #0c1836); --card: light-dark(#fff, #14244c);
-  --field: light-dark(#b4bec9, #5570ab); --lost: light-dark(#a3341f, #ffab94);
-  --hall: var(--bg); --plate: var(--card); --well: light-dark(#f0f2f5, #0f1a38); --accent: var(--blue); --on-accent: light-dark(#fff, #0c1836);
-  --art: light-dark(#23272f, #23272f); --art-2: light-dark(#15181d, #15181d);
+  /* Judogi blue, under the lights of a competition hall. */
+  --bg: light-dark(#eaf0fa, #081433); --card: light-dark(#fff, #10204a); --well: light-dark(#edf2fb, #1a2d61); --line: light-dark(#d3deef, #29407d);
+  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#506088, #a8b9e2); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#1c4fb5, #a5c4ff); --lost: light-dark(#a3341f, #ffab94);
+  --accent: light-dark(#1747a6, #f2f6ff); --on-accent: light-dark(#fff, #0d1f47); --art: #2459c4; --art-2: #173f95;
+  --beam: light-dark(rgb(255 255 255 / .95), rgb(120 165 255 / .2));
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--plate); border-bottom: 1px solid var(--line); }
+html { min-height: 100%; }
+body { margin: 0; background: linear-gradient(#0000 180px, var(--bg) 560px), conic-gradient(from 158deg at 18% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), conic-gradient(from 160deg at 50% -60px, #0000, var(--beam) 13deg 27deg, #0000 40deg), conic-gradient(from 164deg at 82% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), light-dark(#c9d9f3, #0a1a42); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
 nav, .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--display), sans-serif; color: var(--ink); text-decoration: none; }
 main { max-width: 1040px; margin: 0 auto; padding: 24px; }
@@ -24,9 +25,9 @@ form { margin: 0; }
 label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 input, select, button { font: inherit; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 6px; background: var(--card); color: var(--ink); }
 button { cursor: pointer; font-weight: 600; }
-button.main { background: light-dark(#1b4f9c, #2a62c9); border-color: transparent; color: #fff; }
+button.main { background: light-dark(#1747a6, #2459c4); border-color: transparent; color: #fff; }
 button.link { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 400; text-decoration: underline; }
-button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 3px solid #7aa7e8; outline-offset: 2px; }
 .stack { display: grid; gap: 16px; max-width: 380px; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
@@ -40,14 +41,14 @@ td button.main { background: var(--card); border-color: var(--field); color: var
 td.num { font-variant-numeric: tabular-nums; }
 video, iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; margin: 16px 0; }
 .links { margin: 16px 0; }
-.button { padding: 8px 14px; border-radius: 6px; background: light-dark(#1b4f9c, #2a62c9); color: #fff; font-weight: 600; text-decoration: none; }
+.button { padding: 8px 14px; border-radius: 6px; background: light-dark(#1747a6, #2459c4); color: #fff; font-weight: 600; text-decoration: none; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 .secret { margin-top: 12px; padding: 14px; background: var(--card); border: 1px solid var(--blue); border-radius: 8px; overflow-wrap: anywhere; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; }
-.theme { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 12px 4px 8px; background: var(--plate); font-size: 14px; line-height: 1.2; text-align: left; }
+.theme { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 12px 4px 8px; background: var(--card); font-size: 14px; line-height: 1.2; text-align: left; }
 .theme small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 /* The button wears the colour you would change into. */
 .theme .gi { fill: light-dark(#2a62c9, #fff); stroke: light-dark(#14387e, #8fa3c4); stroke-width: 1.5; stroke-linejoin: round; }
@@ -61,51 +62,18 @@ nav a:hover { text-decoration: underline; }
   :root:not([data-theme]) .on-light { display: none; }
 }
 main:has(.home) { max-width: none; padding: 0; }
-.home { min-height: 90vh; background: var(--hall); --side: max(24px, calc((100vw - 1320px) / 2)); }
+.home { min-height: 90vh; --side: max(24px, calc((100vw - 1320px) / 2)); }
 .hero { position: relative; padding: 40px var(--side) 32px; }
 .hero h1 { margin: 0 0 6px; font-size: clamp(34px, 4.4vw, 64px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin: 0; font-size: 17px; }
 .mat { padding: 0 var(--side) 64px; }
-
-/* Black belt: charcoal and white, with the title sewn in gold on a belt. */
-:root:has([data-look="belt"]) {
-  --hall: light-dark(#f4f4f3, #0e0f11); --plate: light-dark(#fff, #18191c); --well: light-dark(#f0f0ee, #232529); --line: light-dark(#dededb, #303338);
-  --ink: light-dark(#17181a, #f3f2ee); --muted: light-dark(#5f6165, #a6a8ad); --field: light-dark(#b9babc, #55585f); --blue: light-dark(#7a5a10, #e0bb62);
-  --accent: light-dark(#17181a, #d9b050); --on-accent: light-dark(#f0cf80, #17181a); --art: #34373d; --art-2: #202226; --num: #e8c36a; --head: #6a6e78; --head-2: #4d5059;
-}
-[data-look="belt"] .hero { padding-block: 34px 30px; margin-bottom: 28px; color: #d9d6cc; background: linear-gradient(90deg, #17181a 34%, #0000 78%), repeating-linear-gradient(#0000 0 9px, #484a50 9px 10px) 0 5px, #17181a; border-block: 1px solid #3a3c41; }
-[data-look="belt"] .hero h1 { color: #e8c36a; }
-/* Tatami: rush green, with the woven surface and cloth borders of the mats. */
-:root:has([data-look="tatami"]) {
-  --hall: light-dark(#dfe5cf, #14211b); --plate: light-dark(#fbfcf6, #1c2d25); --well: light-dark(#eef1e2, #263a30); --line: light-dark(#cfd7bb, #35503f);
-  --ink: light-dark(#1b2a20, #edf3e6); --muted: light-dark(#53634f, #a7bba8); --field: light-dark(#a3b08e, #587562); --blue: light-dark(#2a6041, #a9d3a0);
-  --accent: light-dark(#23513a, #b9d89a); --on-accent: light-dark(#fff, #14211b); --art: #3c7355; --art-2: #28543c; --num: #f4f8e6;
-  --rush: light-dark(rgb(98 120 62 / .13), rgb(190 220 160 / .05)); --hem: light-dark(#23513a, #0b1410);
-}
-[data-look="tatami"] { background: linear-gradient(90deg, var(--hem) 14px, #0000 14px calc(100% - 14px), var(--hem) calc(100% - 14px)), repeating-linear-gradient(var(--rush) 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, var(--rush) 0 1px, #0000 1px 34px), var(--hall); }
-/* Arena: contest blue under the lights of a competition hall. */
-:root:has([data-look="arena"]) {
-  --hall: light-dark(#eaf0fa, #081433); --plate: light-dark(#fff, #10204a); --well: light-dark(#edf2fb, #1a2d61); --line: light-dark(#d3deef, #29407d);
-  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#506088, #a8b9e2); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#1c4fb5, #a5c4ff);
-  --accent: light-dark(#1747a6, #f2f6ff); --on-accent: light-dark(#fff, #0d1f47); --art: #2459c4; --art-2: #173f95; --num: #fff;
-  --beam: light-dark(rgb(255 255 255 / .95), rgb(120 165 255 / .2));
-}
-[data-look="arena"] { background: linear-gradient(#0000 180px, var(--hall) 560px), conic-gradient(from 158deg at 18% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), conic-gradient(from 160deg at 50% -60px, #0000, var(--beam) 13deg 27deg, #0000 40deg), conic-gradient(from 164deg at 82% -60px, #0000, var(--beam) 12deg 26deg, #0000 38deg), light-dark(#c9d9f3, #0a1a42); }
-/* Crest: the vermilion of the VBF badge, and its rings behind the title. */
-:root:has([data-look="crest"]) {
-  --hall: light-dark(#fff, #1f0e0b); --plate: light-dark(#fff, #2c1511); --well: light-dark(#f7f1ef, #3d201a); --line: light-dark(#eaddd9, #573027);
-  --ink: light-dark(#2a1511, #fff2ee); --muted: light-dark(#7a5b54, #d2aca2); --field: light-dark(#cbb0a9, #87564a); --blue: light-dark(#b2330f, #ffa58a);
-  --accent: light-dark(#d9401a, #ff7a52); --on-accent: light-dark(#fff, #1f0e0b); --art: #dd4a22; --art-2: #b03210; --num: #fff;
-  --ring: light-dark(#f6d3c8, #4a2219);
-}
-[data-look="crest"] { background: radial-gradient(circle at calc(100% - 200px) 60px, #0000 150px, var(--ring) 151px 153px, #0000 154px 186px, var(--ring) 187px 205px, #0000 206px 252px, var(--ring) 253px 255px, #0000 256px), var(--hall); }
 
 [data-level="Sub-Junior"] { --hue: light-dark(#1d9a6c, #35c08c); }
 [data-level="Cadet"] { --hue: light-dark(#e0562f, #ff7d57); }
 [data-level="Junior"] { --hue: light-dark(#dba11c, #f2c14a); }
 [data-level="Senior"] { --hue: light-dark(#3a6be0, #7aa2ff); }
 /* Three gender and five level choices make eight equal columns, so every edge below lines up. */
-.picker { display: grid; grid-template-columns: 3fr 5fr; gap: 20px 24px; padding: 24px; margin-bottom: 24px; background: var(--plate); border: 1px solid var(--line); border-radius: 8px; }
+.picker { display: grid; grid-template-columns: 3fr 5fr; gap: 20px 24px; padding: 24px; margin-bottom: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .picker legend, .picker label { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .picker label { margin: 0; gap: 8px; }
@@ -133,9 +101,9 @@ main:has(.home) { max-width: none; padding: 0; }
 .none { font-size: 18px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); grid-auto-rows: 1fr; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .tiles li { perspective: 1000px; }
-.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--ink); background: var(--plate); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, box-shadow .25s, border-color .25s; }
+.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out, box-shadow .25s, border-color .25s; }
 .tile:hover { border-color: var(--accent); box-shadow: 0 16px 34px rgb(0 0 0 / .24); }
-.art { position: relative; height: 208px; overflow: hidden; color: var(--num); background: linear-gradient(160deg, var(--art), var(--art-2)); }
+.art { position: relative; height: 208px; overflow: hidden; color: #fff; background: linear-gradient(160deg, var(--art), var(--art-2)); }
 .art strong { position: absolute; left: 18px; top: 16px; font: 700 54px/1 var(--display), sans-serif; font-stretch: 75%; letter-spacing: -.02em; }
 .art strong small { font: 500 16px/1 system-ui, sans-serif; letter-spacing: 0; }
 .art > span { position: absolute; left: 18px; bottom: 16px; font: 600 16px/1 var(--display), sans-serif; color: #fff; }
@@ -155,7 +123,7 @@ main:has(.home) { max-width: none; padding: 0; }
 .bar .win { background: var(--hue); }
 .quiet .bar { height: 1px; margin: 7px 0 8px; background: var(--line); }
 .figure { display: block; }
-.figure .head { fill: var(--head, #26304f); } .figure .head-dark { fill: var(--head-2, #10162a); }
+.figure .head { fill: #26304f; } .figure .head-dark { fill: #10162a; }
 .figure .gi { fill: #fff; } .figure .gi-mid { fill: #dde5f2; } .figure .gi-dark { fill: #b7c4db; } .figure .belt { fill: #10162a; }
 .athlete { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
 .athlete .figure { width: 130px; height: 130px; flex: none; background: linear-gradient(160deg, var(--art), var(--art-2)); border-radius: 8px; }
@@ -175,7 +143,7 @@ main:has(.login) { max-width: none; padding: 0; }
 .login .scene { position: absolute; left: -3vw; bottom: 0; width: 103vw; max-width: none; height: min(58vw, 100%); aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 70%; background: none; mask-image: linear-gradient(transparent, #000 7%); }
 .login section { position: relative; width: 100%; max-width: 420px; padding: 32px; border: 1px solid rgb(255 255 255 / .7); border-radius: 20px; background: rgb(255 255 255 / .74); backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgb(90 25 5 / .35); }
 .login .logo { display: block; margin-bottom: 20px; }
-.login h1 { font-size: 36px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
+.login h1 { text-wrap: balance; font-size: 36px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
 .login section p { margin: 0; }
 .login .muted { color: #3b4552; font-size: 15px; }
 .login form { max-width: none; margin: 22px 0 18px; }
@@ -205,9 +173,7 @@ main:has(.login) { max-width: none; padding: 0; }
   tr:last-child { border-bottom: 0; }
   td { padding: 1px 0; border: 0; }
   .home { --side: 16px; }
-  .hero, [data-look="belt"] .hero { padding-block: 24px 22px; }
-  [data-look="belt"] .hero { margin-bottom: 16px; }
-  [data-look="tatami"] { background: repeating-linear-gradient(var(--rush) 0 1px, #0000 1px 4px), repeating-linear-gradient(90deg, var(--rush) 0 1px, #0000 1px 34px), var(--hall); }
+  .hero { padding-block: 24px 22px; }
   .picker { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 16px; }
   .picker .levels button { font-size: 13px; }
   .picker .weights > div { grid-auto-columns: minmax(52px, 1fr); overflow-x: auto; margin-right: -16px; padding-right: 16px; }

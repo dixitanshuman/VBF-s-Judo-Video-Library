@@ -35,7 +35,7 @@ export default async function Login() {
       <Scene />
       <section>
         <img className="logo" src={logo.src} width={104} height={104} alt="Vijayi Bharat Gujarat" />
-        <h1 className={display.className}>VBF Judo Library</h1>
+        <h1 className={display.className}>VBF x Judo Video Library</h1>
         <p>Sign in to watch and download match clips.</p>
         <ActionForm action={signIn} button="Sign in" className="stack"><Fields /></ActionForm>
         <p className="muted">Need an account or forgot your password? Ask a library admin for a link.</p>

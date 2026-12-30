@@ -44,8 +44,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
     // Tiles slide to their new places, except while typing a name, where it would get in the way.
     if (document.startViewTransition && change.name === undefined && !calm()) document.startViewTransition(() => flushSync(() => setPicked(next)));
     else setPicked(next);
-    const look = query.get("look");
-    const address = new URLSearchParams(Object.entries({ ...next, look }).filter((e): e is [string, string] => !!e[1])).toString();
+    const address = new URLSearchParams(Object.entries(next).filter(([, v]) => v)).toString();
     history.replaceState(null, "", address ? `/?${address}` : "/");
   }
 
