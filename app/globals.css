@@ -162,6 +162,9 @@ main:has(.home) { max-width: none; padding: 0; }
 .picker fieldset button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .picker small { font: 500 14px var(--display); opacity: .8; }
 .levels button[data-level]:not([data-level=""])::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); flex: none; }
+.picker legend small { position: static; font: inherit; font-weight: 400; color: var(--muted); } .picker legend small::before { content: "· "; }
+/* A tick marks each picked level and class, so it is clear that several can be on together. */
+.picker :is(.levels, .weights) button:not(:first-child)[aria-pressed="true"]::after { content: ""; position: absolute; right: 9px; top: 7px; width: 5px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
 .levels button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--on-accent); }
 /* The weight filter is also a chart: each bar is the number of judoka in that class. */
 .weights { grid-column: 1 / -1; }

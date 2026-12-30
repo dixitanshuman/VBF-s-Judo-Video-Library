@@ -10,9 +10,10 @@ export type Judoka = {
   id: number; name: string; state: string; gender: "Female" | "Male"; level: string; weight: string; photo: string | null;
   matches: number; won: number; lost: number;
 };
-type Picked = { gender: string; level: string; weight: string; name: string };
-const NOTHING: Picked = { gender: "", level: "", weight: "", name: "" };
-const LEVELS = ["", "Sub-Junior", "Cadet", "Junior", "Senior"];
+/** Several levels and weight classes can be picked together. An empty list means all of them. */
+type Picked = { gender: string; level: string[]; weight: string[]; name: string };
+const NOTHING: Picked = { gender: "", level: [], weight: [], name: "" };
+const LEVELS = ["Sub-Junior", "Cadet", "Junior", "Senior"];
 const GENDERS = [["", "all"], ["Female", "women"], ["Male", "men"]] as const;
 const heaviest = (w: string) => Math.abs(Number(w)) + (w.startsWith("+") ? 0.5 : 0);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -42,20 +43,28 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
     .sort((a, b) => heaviest(a) - heaviest(b));
   const [picked, setPicked] = useState<Picked>(() => {
     const read = (key: keyof Picked) => query.get(key) ?? "";
+    const list = (key: "level" | "weight", known: string[]) => known.filter((v) => read(key).split(",").includes(v));
     const gender = read("gender");
-    return { gender, level: read("level"), weight: classes(gender).includes(read("weight")) ? read("weight") : "", name: read("name") };
+    return { gender, level: list("level", LEVELS), weight: list("weight", classes(gender)), name: read("name") };
   });
 
   // The choice is kept in the address, so going back from an athlete returns to the same tiles.
   function pick(change: Partial<Picked>) {
     const next = { ...picked, ...change };
-    if (!classes(next.gender).includes(next.weight)) next.weight = "";
+    next.weight = classes(next.gender).filter((kg) => next.weight.includes(kg));
+    // Picking every one of them is the same as "All".
+    if (next.weight.length === classes(next.gender).length) next.weight = [];
+    if (next.level.length === LEVELS.length) next.level = [];
     // Tiles slide to their new places, except while typing a name, where it would get in the way.
     if (document.startViewTransition && change.name === undefined && !calm() && !phone()) document.startViewTransition(() => flushSync(() => setPicked(next)));
     else setPicked(next);
-    const address = new URLSearchParams(Object.entries(next).filter(([, v]) => v)).toString();
+    const address = new URLSearchParams(Object.entries(next).map(([k, v]) => [k, String(v)]).filter(([, v]) => v)).toString();
     history.replaceState(null, "", address ? `/?${address}` : "/");
   }
+
+  /** Adds the choice, or takes it away if it was already picked. */
+  const toggle = (key: "level" | "weight", value: string) =>
+    pick({ [key]: picked[key].includes(value) ? picked[key].filter((v) => v !== value) : [...picked[key], value] });
 
   // On a phone the filters are a panel that slides up from the bottom. On wider screens they are always in the page.
   const [open, setOpen] = useState(false);
@@ -84,13 +93,13 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
   const search = picked.name.trim().toLowerCase();
   const fits = (j: Judoka, skip?: keyof Picked) =>
     (!picked.gender || j.gender === picked.gender) &&
-    (skip === "level" || !picked.level || j.level === picked.level) &&
-    (skip === "weight" || !picked.weight || j.weight === picked.weight) &&
+    (skip === "level" || !picked.level.length || picked.level.includes(j.level)) &&
+    (skip === "weight" || !picked.weight.length || picked.weight.includes(j.weight)) &&
     j.name.toLowerCase().includes(search);
   const shown = judoka.filter((j) => fits(j));
   const count = (key: "level" | "weight", value: string) => judoka.filter((j) => fits(j, key) && (!value || j[key] === value)).length;
   const weights = classes(picked.gender).map((kg) => ({ kg, n: count("weight", kg) }));
-  const chosen = [picked.gender, picked.level, picked.weight].filter(Boolean).length;
+  const chosen = (picked.gender ? 1 : 0) + picked.level.length + picked.weight.length;
   const most = Math.max(1, ...weights.map(({ n }) => n));
 
   return (
@@ -102,22 +111,22 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
           <fieldset className="sides"><legend>{w.gender}</legend><div>{GENDERS.map(([value, label]) => (
             <button key={value} type="button" aria-pressed={picked.gender === value} onClick={() => pick({ gender: value })}>{w[label]}</button>
           ))}</div></fieldset>
-          <fieldset className="levels"><legend>{w.level}</legend><div>{LEVELS.map((l) => (
-            <button key={l} type="button" data-level={l} aria-pressed={picked.level === l} onClick={() => pick({ level: l })}>
+          <fieldset className="levels"><legend>{w.level} <small>{w.several}</small></legend><div>{["", ...LEVELS].map((l) => (
+            <button key={l} type="button" data-level={l} aria-pressed={l ? picked.level.includes(l) : !picked.level.length} onClick={() => (l ? toggle("level", l) : pick({ level: [] }))}>
               {term(w, l) || w.all}<small aria-label={fill(w.nJudoka, { n: count("level", l) })}>{count("level", l)}</small>
             </button>
           ))}</div></fieldset>
-          <fieldset className="weights"><legend>{w.weightKg}</legend><div>
-            <button type="button" aria-pressed={!picked.weight} onClick={() => pick({ weight: "" })}><span>{w.all}</span></button>
+          <fieldset className="weights"><legend>{w.weightKg} <small>{w.several}</small></legend><div>
+            <button type="button" aria-pressed={!picked.weight.length} onClick={() => pick({ weight: [] })}><span>{w.all}</span></button>
             {weights.map(({ kg, n }) => (
-              <button key={kg} type="button" data-empty={n === 0} aria-pressed={picked.weight === kg} style={{ "--share": n / most } as CSSProperties}
-                onClick={() => pick({ weight: kg })}>
+              <button key={kg} type="button" data-empty={n === 0} aria-pressed={picked.weight.includes(kg)} style={{ "--share": n / most } as CSSProperties}
+                onClick={() => toggle("weight", kg)}>
                 <i /><small aria-label={fill(w.nJudoka, { n })}>{n}</small><span>{kg}</span>
               </button>
             ))}
           </div></fieldset>
           <div className="sheet-end">
-            <button type="button" onClick={() => pick(NOTHING)} disabled={!Object.values(picked).some(Boolean)}>{w.clear}</button>
+            <button type="button" onClick={() => pick(NOTHING)} disabled={!chosen && !picked.name}>{w.clear}</button>
             <button type="button" className="main" onClick={closeFilters}>{fill(w.showN, { n: shown.length })}</button>
           </div>
         </div>
@@ -125,7 +134,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
           <label><span>{w.name}</span><input id="judoka-name" type="search" enterKeyHint="search" autoComplete="off" placeholder={w.searchName} value={picked.name} onChange={(e) => pick({ name: e.target.value })} /></label>
           <button type="button" className="opener" ref={opener} onClick={openFilters} aria-expanded={open}>{w.filters}{chosen > 0 && <b>{chosen}</b>}</button>
           <p role="status"><span>{w.ofAll.split(/(\{\w+\})/).map((t) => (t === "{n}" ? <b key={t}>{shown.length}</b> : t === "{all}" ? judoka.length : t))}</span>
-            {Object.values(picked).some(Boolean) && <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.clear}</button>}</p>
+            {(chosen > 0 || picked.name) && <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.clear}</button>}</p>
         </div>
       </div>
       {shown.length === 0 ? <p className="none">{w.noJudoka} <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.everyone}</button></p> : (
