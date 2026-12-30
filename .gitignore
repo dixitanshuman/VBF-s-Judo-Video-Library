@@ -5,3 +5,4 @@ next-env.d.ts
 *.tsbuildinfo
 # Match lists name real athletes, so they stay out of the repository.
 tools/clips.csv
+tools/photos/

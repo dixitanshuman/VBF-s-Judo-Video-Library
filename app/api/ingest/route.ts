@@ -19,6 +19,20 @@ export async function POST(req: Request) {
   const text = (k: string) => (b[k] == null ? "" : String(b[k]).trim().slice(0, 500)) || null;
   const int = (k: string) => { const v = text(k); return v && /^\d{1,9}$/.test(v) ? Number(v) : null; };
 
+  // Athlete photos are named by roster ID and a fingerprint of the file, so an unchanged photo is not sent twice.
+  if (b.action === "photo" || b.action === "photo-complete") {
+    const rosterId = text("roster_id") ?? "", print = text("fingerprint") ?? "";
+    if (!/^JD\d{3}$/.test(rosterId) || !/^[0-9a-f]{16}$/.test(print)) return bad("A photo must be named by roster ID, such as JD001.webp");
+    const [a] = await sql`select id, photo_key from athletes where roster_id = ${rosterId}`;
+    if (!a) return bad(`${rosterId} is not in the library's roster`);
+    const path = `photos/${rosterId.toLowerCase()}-${print}.webp`;
+    if (b.action === "photo") return Response.json({ has_photo: a.photo_key === path, storage: storageReady, put_url: storageReady ? await signedUrl("PUT", path, 900) : null });
+    const head = await fetch(await signedUrl("HEAD", path, 60), { method: "HEAD", cache: "no-store" });
+    if (!head.ok || Number(head.headers.get("content-length")) !== int("bytes")) return bad("The stored photo is missing or incomplete", 409);
+    await sql`update athletes set photo_key = ${path} where id = ${a.id}`;
+    return Response.json({ ok: true });
+  }
+
   if (b.action === "complete") {
     const [m] = await sql`select id from matches where id = ${int("id")}`;
     const path = text("key") ?? "", bytes = int("bytes") ?? Number(b.bytes);

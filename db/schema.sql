@@ -14,6 +14,7 @@ create table athletes (
   level text check (level in ('Sub-Junior', 'Cadet', 'Junior', 'Senior')),
   weight_class text check (weight_class ~ '^[+-][0-9]{2,3}$'),
   current boolean not null default false,
+  photo_key text unique,
   unique (name, state),
   check (not current or (gender is not null and level is not null and weight_class is not null))
 );

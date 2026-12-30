@@ -5,7 +5,7 @@ import { useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 
 export type Judoka = {
-  id: number; name: string; state: string; gender: "Female" | "Male"; level: string; weight: string;
+  id: number; name: string; state: string; gender: "Female" | "Male"; level: string; weight: string; photo: string | null;
   matches: number; won: number; lost: number;
 };
 type Picked = { gender: string; level: string; weight: string; name: string };
@@ -92,7 +92,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
         <ul className="tiles">{shown.map((j) => (
           <li key={j.id} data-level={j.level} style={{ viewTransitionName: `judoka-${j.id}` }} onPointerMove={lean} onPointerLeave={settle}>
             <Link href={`/athlete/${j.id}`} className={j.matches ? "tile" : "tile quiet"}>
-              <div className="art"><strong>{j.weight}<small> kg</small></strong><span>{j.state}</span><Figure /></div>
+              <div className="art"><strong>{j.weight}<small> kg</small></strong><span>{j.state}</span><Portrait id={j.id} photo={j.photo} /></div>
               <div className="plate">
                 <p>{j.level}</p>
                 <h2>{j.name}</h2>
@@ -109,8 +109,13 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
   );
 }
 
-/** A judoka in a white judogi, with no face or skin, so it stands for anyone. It stands where the athlete's photo will go. */
-export function Figure() {
+/** The athlete's photo, or the drawn figure for those without one. */
+export function Portrait({ id, photo }: { id: number; photo: string | null }) {
+  return photo ? <img className="figure photo" src={`/api/photo/${id}?v=${photo.slice(-21, -5)}`} width={480} height={480} alt="" loading="lazy" /> : <Figure />;
+}
+
+/** A judoka in a white judogi, with no face or skin, so it stands for anyone. It is used until an athlete has a photo. */
+function Figure() {
   return (
     <svg className="figure" viewBox="0 0 200 200" aria-hidden="true">
       <path className="head-dark" d="M82 78H118V112L100 130 82 112Z" />

@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { clock, sql, type Match } from "@/lib/db";
 import { storageReady } from "@/lib/r2";
-import { Figure } from "../../roster";
+import { Portrait } from "../../roster";
 
 export default async function Athlete({ params }: { params: Promise<{ id: string }> }) {
   await requireUser();
   const { id } = await params;
   if (!/^\d{1,9}$/.test(id)) notFound();
-  const [a] = await sql`select id, name, state, level, weight_class from athletes where id = ${id}`;
+  const [a] = await sql`select id, name, state, level, weight_class, photo_key from athletes where id = ${id}`;
   if (!a) notFound();
   const matches = await sql<Match[]>`
     select m.*, e.name as event from matches m join events e on e.id = m.event_id
@@ -19,7 +19,7 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
     <>
       <p><Link href="/">All judoka</Link></p>
       <div className="athlete" data-level={a.level}>
-        <Figure />
+        <Portrait id={a.id} photo={a.photo_key} />
         <div><h1>{a.name}</h1><p className="muted">{[a.weight_class && `${a.weight_class} kg`, a.level, a.state].filter(Boolean).join(", ")}</p></div>
       </div>
       {matches.length === 0 && <p>No matches have been added for {a.name} yet.</p>}

@@ -3,12 +3,14 @@
 Put this file, clips.csv and "Upload clips.bat" in the folder that holds the clips.
 Each clip becomes a 720p H.264 MP4 that starts playing at once. Clips already in the
 library are skipped, so it is safe to run again after a failure. Originals are never changed.
+Athlete photos in a "photos" folder beside this file, named by roster ID (JD001.webp), go up too.
 
   --replace      upload again even if the library already has the clip
   --details      save the match details only, without uploading any video
 """
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -126,6 +128,42 @@ def send(row, path):
     raise Problem(f"the upload failed four times ({error})")
 
 
+def send_photos(folder):
+    """Upload new and changed athlete photos. Returns the names of those that failed."""
+    photos = sorted(folder.glob("*.webp"))
+    if not photos:
+        return []
+    print(f"\nAthlete photos: {len(photos)}", flush=True)
+    failed, sent = [], 0
+    for path in photos:
+        try:
+            data = path.read_bytes()
+            photo = {"roster_id": path.stem.upper(), "fingerprint": hashlib.sha256(data).hexdigest()[:16]}
+            target = library.call(action="photo", **photo)
+            if target["has_photo"]:
+                continue
+            if not target["storage"]:
+                raise Problem("photo storage is not connected to the site yet")
+            for wait in (2, 5, None):
+                try:
+                    res = requests.put(target["put_url"], data=data, headers={"Content-Type": "image/webp"}, timeout=60)
+                    if res.ok:
+                        break
+                    error = f"storage error {res.status_code}"
+                except requests.RequestException as e:
+                    error = type(e).__name__
+                if wait is None:
+                    raise Problem(error)
+                time.sleep(wait)
+            library.call(action="photo-complete", bytes=len(data), **photo)
+            sent += 1
+        except Problem as e:
+            print(f"  {path.name} FAILED: {e}")
+            failed.append(path.name)
+    print(f"  {sent} uploaded, {len(photos) - sent - len(failed)} already there, {len(failed)} failed")
+    return failed
+
+
 def read_list(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
@@ -161,7 +199,8 @@ def main():
     library = Library(*settings())
     DATA.mkdir(parents=True, exist_ok=True)
     out = DATA / "upload.mp4"
-    failed, done, skipped = [], 0, 0
+    failed, done, skipped = send_photos(HERE / "photos"), 0, 0
+    photos_failed = len(failed)
     for i, row in enumerate(rows, 1):
         name = row.pop("file")
         print(f"\n{i} of {len(rows)}: {name or row['athlete'] + ', ' + row['round']}", flush=True)
@@ -193,7 +232,7 @@ def main():
             out.unlink(missing_ok=True)
     listed = {r["file"].lower() for r in read_list(args.list)}
     extra = sorted(p.name for p in HERE.glob("*.mp4") if p.name.lower() not in listed)
-    print(f"\nFinished: {done} saved, {skipped} already there, {len(failed)} failed.")
+    print(f"\nFinished clips: {done} saved, {skipped} already there, {len(failed) - photos_failed} failed.")
     if failed:
         print("Failed: " + ", ".join(failed) + "\nRun this again to retry only what is missing.")
     if extra:

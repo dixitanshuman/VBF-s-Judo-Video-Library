@@ -5,7 +5,7 @@ import { Roster, type Judoka } from "./roster";
 export default async function Home() {
   await requireUser();
   const judoka = await sql<Judoka[]>`
-    select a.id, a.name, a.state, a.gender, a.level, a.weight_class as weight, count(m.id)::int as matches,
+    select a.id, a.name, a.state, a.gender, a.level, a.weight_class as weight, a.photo_key as photo, count(m.id)::int as matches,
       (count(*) filter (where m.result = 'Won'))::int as won, (count(*) filter (where m.result = 'Lost'))::int as lost
     from athletes a left join matches m on m.athlete_id = a.id
     where a.current group by a.id order by count(m.id) desc, a.name`;
