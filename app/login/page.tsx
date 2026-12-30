@@ -1,8 +1,14 @@
+import { Archivo } from "next/font/google";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkPassword, currentUser, startSession } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { ActionForm, type State } from "../form";
+import { Fields } from "./fields";
+import { Scene } from "./scene";
+import logo from "./vbf-logo.png";
+
+const display = Archivo({ subsets: ["latin"], weight: "800" });
 
 async function signIn(_: State, form: FormData): Promise<State> {
   "use server";
@@ -25,13 +31,15 @@ async function signIn(_: State, form: FormData): Promise<State> {
 export default async function Login() {
   if (await currentUser()) redirect("/");
   return (
-    <>
-      <h1>Sign in</h1>
-      <p className="muted">Ask a library admin for an invitation if you don&apos;t have an account.</p>
-      <ActionForm action={signIn} button="Sign in" className="stack">
-        <label>Email<input name="email" type="email" autoComplete="username" required /></label>
-        <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
-      </ActionForm>
-    </>
+    <div className="login">
+      <Scene />
+      <section>
+        <img className="logo" src={logo.src} width={104} height={104} alt="Vijayi Bharat Gujarat" />
+        <h1 className={display.className}>VBF Judo Library</h1>
+        <p>Sign in to watch and download match clips.</p>
+        <ActionForm action={signIn} button="Sign in" className="stack"><Fields /></ActionForm>
+        <p className="muted">Need an account or forgot your password? Ask a library admin for a link.</p>
+      </section>
+    </div>
   );
 }
