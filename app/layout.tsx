@@ -21,7 +21,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           <Link href="/" className="brand">VBF Judo Library</Link>
           {user && (
             <nav>
-              {user.role === "admin" && <Link href="/people">People</Link>}
+              {user.role === "admin" && <Link href="/staff">Staff</Link>}
               <form action={signOut}><button className="link">Sign out</button></form>
             </nav>
           )}

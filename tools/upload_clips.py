@@ -95,7 +95,7 @@ class Library:
             time.sleep(wait)
         if res.status_code == 401:
             CONFIG.unlink(missing_ok=True)
-            sys.exit("The upload key was not accepted. Create a new one on the People page and run this again.")
+            sys.exit("The upload key was not accepted. Create a new one on the Staff page and run this again.")
         try:
             data = res.json()
         except ValueError:
@@ -141,7 +141,7 @@ def settings():
         saved = json.loads(CONFIG.read_text())
         return saved["site"], saved["key"]
     site = os.environ.get("VBF_SITE", DEFAULT_SITE).rstrip("/")
-    print(f"First run. Sign in at {site}/people, press 'Create upload key' and paste the key here.")
+    print(f"First run. Sign in at {site}/staff, press 'Create upload key' and paste the key here.")
     key = input("Upload key: ").strip()
     DATA.mkdir(parents=True, exist_ok=True)
     CONFIG.write_text(json.dumps({"site": site, "key": key}))

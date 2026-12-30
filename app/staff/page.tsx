@@ -4,24 +4,25 @@ import { hashToken, newToken, requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { ActionForm, type State } from "../form";
 
-async function link(role: string, userId: number | null): Promise<State> {
+async function link(userId: number | null): Promise<State> {
   const token = newToken();
   await sql`delete from invites where expires_at < now() or user_id = ${userId}`;
-  await sql`insert into invites values (${hashToken(token)}, ${role}, ${userId}, now() + interval '7 days')`;
+  await sql`insert into invites values (${hashToken(token)}, 'viewer', ${userId}, now() + interval '7 days')`;
   const host = (await headers()).get("host");
   return { label: "Send this link privately. It works once, for 7 days.", secret: `https://${host}/invite/${token}` };
 }
 
-async function invite(_: State, form: FormData): Promise<State> {
+// There is one admin. Everyone invited can only watch and download.
+async function invite(_: State): Promise<State> {
   "use server";
   await requireAdmin();
-  return link(form.get("role") === "admin" ? "admin" : "viewer", null);
+  return link(null);
 }
 
 async function reset(userId: number, _: State): Promise<State> {
   "use server";
   await requireAdmin();
-  return link("viewer", userId);
+  return link(userId);
 }
 
 async function setActive(userId: number, active: boolean) {
@@ -30,7 +31,7 @@ async function setActive(userId: number, active: boolean) {
   if (me.id === userId) return;
   await sql`update users set active = ${active} where id = ${userId}`;
   if (!active) await sql`delete from sessions where user_id = ${userId}`;
-  revalidatePath("/people");
+  revalidatePath("/staff");
 }
 
 async function uploadKey(): Promise<State> {
@@ -42,12 +43,12 @@ async function uploadKey(): Promise<State> {
   return { label: "Paste this into the upload window. It is shown only once.", secret: token };
 }
 
-export default async function People() {
+export default async function Staff() {
   const me = await requireAdmin();
   const users = await sql`select id, name, email, role, active from users order by active desc, name`;
   return (
     <>
-      <h1>People</h1>
+      <h1>Staff</h1>
       <div className="table"><table>
         <thead><tr><th>Name</th><th>Email</th><th>Access</th><th>Password</th><th>Status</th></tr></thead>
         <tbody>{users.map((u) => (
@@ -60,11 +61,9 @@ export default async function People() {
           </tr>
         ))}</tbody>
       </table></div>
-      <h2>Invite someone</h2>
-      <p className="muted">Viewers can watch matches. Admins can also invite people and upload clips.</p>
-      <ActionForm action={invite} button="Create invitation link" className="row">
-        <select name="role" aria-label="Access"><option value="viewer">Viewer</option><option value="admin">Admin</option></select>
-      </ActionForm>
+      <h2>Invite staff</h2>
+      <p className="muted">They can watch and download matches. Only you can see this page.</p>
+      <ActionForm action={invite} button="Create invitation link" />
       <h2>Upload key</h2>
       <p className="muted">The upload script asks for this key once. A new key replaces your old one.</p>
       <ActionForm action={uploadKey} button="Create upload key" />

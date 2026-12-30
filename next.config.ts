@@ -5,4 +5,6 @@ const headers = [
   // YouTube's player needs the site's origin as referrer; invite tokens in paths must not leak.
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
 ];
-export default { poweredByHeader: false, headers: async () => [{ source: "/:path*", headers }] };
+export default {
+  redirects: async () => [{ source: "/people", destination: "/staff", permanent: false }],
+  poweredByHeader: false, headers: async () => [{ source: "/:path*", headers }] };

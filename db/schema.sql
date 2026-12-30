@@ -42,6 +42,8 @@ create table users (
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
+-- The library has exactly one admin; everyone else is a viewer.
+create unique index one_admin on users (role) where role = 'admin';
 -- user_id null: invitation for a new person. user_id set: password reset for that person.
 create table invites (
   token_hash text primary key,
