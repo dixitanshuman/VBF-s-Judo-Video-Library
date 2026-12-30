@@ -210,10 +210,11 @@ main:has(.home) { max-width: none; padding: 0; }
 body:has(.login) > header { display: none; }
 main:has(.login) { max-width: none; padding: 0; }
 /* The sign-in card stays light over the picture in both themes. */
-.login { color-scheme: light; --main: #14202e; --ink: #14202e; --bg: #fff; --card: #fff; --field: #b4bec9; color: var(--ink); position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #9e2800; }
+.login { color-scheme: light; --main: #14202e; --ink: #14202e; --bg: #fff; --card: #fff; --field: #b4bec9; color: var(--ink); position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #f4eddf; }
 /* Sized by width, so the judoka stay clear of the card in tall windows; the wall colour fills any gap above. */
-.login .scene { position: absolute; left: -3vw; bottom: 0; width: 103vw; max-width: none; height: min(58vw, 100%); aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 70%; background: none; mask-image: linear-gradient(transparent, #000 7%); }
-.login section { position: relative; width: 100%; max-width: 420px; padding: 32px; border: 1px solid rgb(255 255 255 / .7); border-radius: 20px; background: rgb(255 255 255 / .74); backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgb(90 25 5 / .35); }
+/* The throw fills the left 58% of the film, so the film is only as wide as keeps that clear of the sign-in card. */
+.login .scene { --w: min(100vw, (93vw - 432px) / .585, 213vh); position: absolute; left: 0; bottom: 0; width: var(--w); max-width: none; height: min(var(--w) * .5625, 100%); aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 85%; background: url(/ink.jpg) 50% 85% / cover; mask-image: linear-gradient(transparent, #000 12%), linear-gradient(90deg, #000 84%, transparent); mask-composite: intersect; }
+.login section { position: relative; width: 100%; max-width: 420px; padding: 32px; border: 1px solid rgb(255 255 255 / .7); border-radius: 20px; background: rgb(255 255 255 / .74); backdrop-filter: blur(12px); box-shadow: 0 20px 50px rgb(40 30 20 / .18); }
 .login .logo { display: block; margin-bottom: 20px; }
 .login h1 { text-wrap: balance; font-size: 36px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
 .login section p { margin: 0; }
@@ -230,8 +231,8 @@ main:has(.login) { max-width: none; padding: 0; }
 .password input { padding-right: 104px; }
 .password button.link { position: absolute; right: 0; bottom: 0; min-width: 64px; padding: 0 12px; min-height: 50px; }
 @media (max-width: 1100px), (max-aspect-ratio: 4/3) {
-  .login { --band: clamp(262px, 50vw, 55vh); align-items: start; justify-items: center; padding: calc(var(--band) - 14px) 16px 72px; background: #d99a3a; }
-  .login .scene { left: 0; top: 0; bottom: auto; width: 100%; height: var(--band); object-position: 12% 60%; mask-image: none; }
+  .login { --band: clamp(262px, 50vw, 55vh); align-items: start; justify-items: center; padding: calc(var(--band) - 2px) 16px 72px; background: #f4eddf; }
+  .login .scene { left: 50%; top: 0; bottom: auto; translate: -50%; width: min(100%, var(--band) * 1.49); height: var(--band); object-position: 50% 100%; background: url(/ink-small.jpg) 50% 100% / cover; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 90%, transparent); }
   .login section { padding: 22px 20px; backdrop-filter: none; background: rgb(255 255 255 / .84); }
   .login .logo { width: 72px; height: 72px; margin-bottom: 14px; }
   .login h1 { font-size: 30px; }
