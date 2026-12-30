@@ -39,8 +39,9 @@ dd { margin: 0; }
 /* The sign-in page fills the window and carries its own title, so the site header is hidden there. */
 body:has(.login) > header { display: none; }
 main:has(.login) { max-width: none; padding: 0; }
-.login { position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #b02c00; }
-.login .scene { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 30% 50%; background: none; }
+.login { position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #9e2800; }
+/* Sized by width, so the judoka stay clear of the card in tall windows; the wall colour fills any gap above. */
+.login .scene { position: absolute; left: -3vw; bottom: 0; width: 103vw; max-width: none; height: min(58vw, 100%); aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 70%; background: none; mask-image: linear-gradient(transparent, #000 7%); }
 .login section { position: relative; width: 100%; max-width: 420px; padding: 32px; border: 1px solid rgb(255 255 255 / .7); border-radius: 20px; background: rgb(255 255 255 / .74); backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgb(90 25 5 / .35); }
 .login .logo { display: block; margin-bottom: 20px; }
 .login h1 { font-size: 36px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
@@ -59,7 +60,7 @@ main:has(.login) { max-width: none; padding: 0; }
 .password button.link { position: absolute; right: 0; bottom: 0; min-width: 64px; min-height: 50px; }
 @media (max-width: 1100px), (max-aspect-ratio: 4/3) {
   .login { --band: clamp(262px, 50vw, 55vh); align-items: start; justify-items: center; padding: calc(var(--band) - 14px) 16px 72px; background: #d99a3a; }
-  .login .scene { height: var(--band); object-position: 12% 60%; }
+  .login .scene { left: 0; top: 0; bottom: auto; width: 100%; height: var(--band); object-position: 12% 60%; mask-image: none; }
   .login section { padding: 22px 20px; backdrop-filter: none; background: rgb(255 255 255 / .84); }
   .login .logo { width: 72px; height: 72px; margin-bottom: 14px; }
   .login h1 { font-size: 30px; }
