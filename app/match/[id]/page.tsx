@@ -5,7 +5,7 @@ import { clock, sql, type Match } from "@/lib/db";
 import { words } from "@/lib/prefs";
 import { storageReady } from "@/lib/r2";
 import { fill, term } from "@/lib/text";
-import { Player } from "./player";
+import { Theatre } from "./player";
 
 export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {
   await requireUser();
@@ -20,30 +20,36 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
     where athlete_id = ${m.athlete_id} and event_id = ${m.event_id} order by contest_no nulls last, id`;
   const youtube = m.youtube_id && `https://www.youtube.com/watch?v=${m.youtube_id}&t=${m.youtube_start ?? 0}s`;
   const facts: [string, string | number | null][] = [
-    [w.event, term(w, m.event)], [w.result, term(w, m.result)], [w.time, clock(m.contest_seconds)],
+    [w.event, term(w, m.event)], [w.time, clock(m.contest_seconds)],
     [w.contest, m.contest_no], [w.mat, m.mat], [w.note, m.note],
   ];
-  return (
+  const clip = Boolean(m.video_key && storageReady);
+  const title = (
     <>
       <p className="up"><Link href={`/athlete/${m.athlete_id}`}>{fill(w.allFor, { name: m.athlete })}</Link></p>
       <h1>{fill(w.versus, { a: m.athlete, b: m.opponent })}</h1>
-      <p className="muted">{term(w, m.round)}, {m.weight_class} {w.kg}</p>
-      {m.video_key && storageReady ? <Player id={m.id} /> : m.youtube_id ? (
-        <iframe title={w.onYoutube} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen
-          src={`https://www.youtube-nocookie.com/embed/${m.youtube_id}?start=${m.youtube_start ?? 0}${m.youtube_end ? `&end=${m.youtube_end}` : ""}&rel=0`} />
-      ) : <p>{w.noVideoYet}</p>}
-      <p className="row links">
-        {m.video_key && storageReady && <a className="button" href={`/api/play/${m.id}?download=1`}>{w.downloadClip}</a>}
-        {youtube && <a className="button plain" href={youtube} target="_blank" rel="noreferrer">{w.openYoutube}</a>}
-      </p>
-      <dl>{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"}>{v}</dd>])}</dl>
-      <h2>{fill(w.atEvent, { name: m.athlete })}</h2>
-      <ul className="others">{others.map((o) => (
-        <li key={o.id}><Link href={`/match/${o.id}`} aria-current={o.id === m.id ? "true" : undefined}>
-          <span><b>{term(w, o.round)}</b> {o.opponent}</span>
-          {o.result && <b className={`result ${o.result === "Won" ? "won" : "lost"}`}>{term(w, o.result)}</b>}
-        </Link></li>
-      ))}</ul>
+      <p className="muted">{term(w, m.round)}, {m.weight_class} {w.kg} {m.result && <b className={`result ${m.result === "Won" ? "won" : "lost"}`}>{term(w, m.result)}</b>}</p>
+    </>
+  );
+  return (
+    <>
+      {clip || m.youtube_id
+        ? <Theatre key={m.id} id={m.id} clip={clip} youtube={m.youtube_id ? { id: m.youtube_id, start: m.youtube_start ?? 0, end: m.youtube_end } : null}>{title}</Theatre>
+        : <div className="programme">{title}<p>{w.noVideoYet}</p></div>}
+      <div className="programme">
+        <p className="row links">
+          {clip && <a className="button" href={`/api/play/${m.id}?download=1`}>{w.downloadClip}</a>}
+          {youtube && <a className="button plain" href={youtube} target="_blank" rel="noreferrer">{w.openYoutube}</a>}
+        </p>
+        <dl className="facts">{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <h2>{fill(w.atEvent, { name: m.athlete })}</h2>
+        <ul className="others">{others.map((o) => (
+          <li key={o.id}><Link href={`/match/${o.id}`} aria-current={o.id === m.id ? "true" : undefined}>
+            <span><b>{term(w, o.round)}</b> {o.opponent}</span>
+            {o.result && <b className={`result ${o.result === "Won" ? "won" : "lost"}`}>{term(w, o.result)}</b>}
+          </Link></li>
+        ))}</ul>
+      </div>
     </>
   );
 }

@@ -75,7 +75,6 @@ th { font-size: 14px; font-weight: 600; color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
 td button.main { background: var(--card); border-color: var(--field); color: var(--ink); }
 td.num { font-variant-numeric: tabular-nums; }
-video, iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; margin: 16px 0; }
 .links { margin: 16px 0; }
 .up a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .up a::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2px 2px; rotate: 45deg; }
 .up { margin: -8px 0 8px; }
@@ -87,7 +86,6 @@ video, iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; bo
 .others a > span > b { display: block; } .others .result { align-self: center; flex: none; font-size: 16px; box-shadow: none; }
 .touch-only { display: none; } @media (hover: none) { .touch-only { display: block; color: var(--muted); } }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 6px; background: var(--main); color: #fff; font-weight: 600; text-decoration: none; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 .secret { margin-top: 12px; padding: 14px; background: var(--card); border: 1px solid var(--blue); border-radius: 8px; overflow-wrap: anywhere; }
@@ -346,8 +344,6 @@ main:has(.login) { max-width: none; padding: 0; }
   .plate { padding: 10px 10px 0; } .plate h2 { font-size: 16px; } .plate .record { padding: 8px 8px 0; line-height: 1.35; } .record b { display: block; } .record b::after { content: none; }
   /* The match page: large controls, then links as full buttons. */
   h1 { font-size: 26px; line-height: 1.15; } .up { margin: -8px 0 2px; }
-  main > iframe, main > video { width: 100vw; margin-inline: -16px; border-radius: 0; }
-  .controls { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .controls button { grid-column: span 3; min-height: 54px; padding: 6px; } .controls button:nth-child(n+5) { grid-column: span 2; }
   .links { display: grid; gap: 10px; } .links .button { min-height: 52px; }
   main > form .main, .account button { min-height: 50px; } main > form:not(.stack) .main { width: 100%; }
   /* Tables become cards. */
@@ -391,3 +387,71 @@ main:has(.login) { max-width: none; padding: 0; }
 @media (max-width: 640px) { .choices fieldset { padding: 16px; } .choices fieldset > div { grid-template-columns: 1fr 1fr; } .choices b { min-height: 56px; font-size: 16px; padding: 8px 10px; } .preview { height: 92px; } .preview i { width: 34px; height: 42px; } .preview i:nth-child(2) { height: 50px; } }
 /* Solid colours for people who ask their device for less transparency. */
 @media (prefers-reduced-transparency: reduce) { header::before, .others a, .picker, .table, .choices fieldset, .account { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
+
+/* The match page is a small theatre. The stage is dark in every theme; the lights-off button darkens the rest of the page as well. */
+main:has(.theatre) { max-width: none; padding: 0; }
+.programme { max-width: 1040px; margin: 0 auto; padding: 24px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 24px; margin: 24px 0 32px; } .facts dt { font-size: 14px; } .facts dd { font-size: 20px; font-weight: 700; }
+.programme .others { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.veil { position: fixed; z-index: 20; inset: 0; background: #020203; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s 1.1s; }
+[data-dark="true"] .veil { opacity: 1; visibility: visible; transition: opacity 1.1s ease; }
+.stage { --screen: max(min(100% - 32px, 460px), min(100% - 32px, 1180px, (100svh - 338px) * 16 / 9)); --cloth: color-mix(in oklab, var(--main) 78%, #000); --ink: #f4f6fb; --muted: #c0c8da; --main: oklch(.494 calc(.177 * var(--ak)) var(--ah)); --bright: oklch(.78 calc(.133 * var(--ak)) var(--ah)); position: relative; z-index: 21; isolation: isolate; overflow: hidden; display: grid; justify-items: center; gap: 14px; padding: 8px 0 26px; color: var(--ink); background: #020203; scroll-margin: 0; }
+/* The house lights: two lamps wash the wall, and the floor in front of the screen shines a little. */
+.stage::before { content: ""; position: absolute; z-index: -2; inset: 0; background:
+  conic-gradient(from 158deg at 28% -60px, #0000, rgb(255 236 200 / .2) 22deg, #0000 44deg), conic-gradient(from 158deg at 72% -60px, #0000, rgb(255 236 200 / .2) 22deg, #0000 44deg),
+  radial-gradient(60% 34% at 50% 100%, color-mix(in oklab, var(--bright) 26%, #0000), #0000), linear-gradient(color-mix(in oklab, var(--main) 34%, #050609), color-mix(in oklab, var(--main) 12%, #050609)); transition: opacity 1s; }
+[data-dark="true"] .stage::before { opacity: 0; animation: lamps .55s steps(1); }
+@keyframes lamps { 0% { opacity: 1; } 18% { opacity: .25; } 30% { opacity: .85; } 46% { opacity: .15; } 60% { opacity: .5; } 100% { opacity: 0; } }
+/* Curtains fill the space beside the screen. They open when one of our own clips arrives, and never cover a YouTube player. */
+.curtain { position: absolute; z-index: -1; inset: 0 auto 0 0; width: max(0px, (100% - var(--screen)) / 2 - 30px); background: linear-gradient(#0000 60%, rgb(0 0 0 / .55)), linear-gradient(90deg, #0000 70%, rgb(0 0 0 / .5)), repeating-linear-gradient(90deg, color-mix(in oklab, var(--cloth) 45%, #000) 0, var(--cloth) 16px, color-mix(in oklab, var(--cloth) 84%, #fff) 23px, var(--cloth) 30px, color-mix(in oklab, var(--cloth) 45%, #000) 46px); box-shadow: 6px 0 26px rgb(0 0 0 / .6); transition: opacity 1.1s; }
+.curtain.right { inset: 0 0 0 auto; scale: -1 1; }
+[data-clip="true"] .curtain { animation: open 1.5s .15s cubic-bezier(.6, 0, .2, 1) backwards; }
+@keyframes open { from { width: 50.500%; z-index: 3; } 99% { z-index: 3; } }
+[data-dark="true"] .curtain { opacity: 0; }
+.bill { width: var(--screen); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 20px; transition: opacity 1s; }
+.bill > * { margin: 0; } .bill .up { grid-column: 1 / -1; } .bill .up a { color: var(--ink); } .bill h1 { font-size: 25px; line-height: 1.15; text-wrap: balance; }
+.bill .muted { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .bill .result { align-self: center; font-size: 16px; box-shadow: none; }
+[data-dark="true"] .bill { opacity: 0; pointer-events: none; }
+.screen { position: relative; width: var(--screen); aspect-ratio: 16 / 9; }
+.screen :is(video, iframe) { position: relative; display: block; width: 100%; height: 100%; border: 0; border-radius: 6px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px rgb(0 0 0 / .6); }
+.screen video { object-fit: contain; cursor: pointer; }
+/* Light from the picture falls on the wall: the clip's own colours, or the theme's colour for YouTube. */
+.glow { position: absolute; inset: -3%; width: 106%; height: 106%; border-radius: 30px; background: var(--bright); filter: blur(44px) saturate(1.5); opacity: .22; transition: opacity 1.2s; }
+.screen[data-playing="true"] .glow { opacity: .42; } [data-dark="true"] .screen[data-playing="true"] .glow { opacity: .62; } [data-clip="true"] .glow { background: none; }
+.begin { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: rgb(0 0 0 / .55); backdrop-filter: blur(6px); color: #fff; transition: scale .2s, background .2s; } .begin:hover { scale: 1.08; background: var(--main); }
+.stage button svg { width: 24px; height: 24px; fill: currentColor; } .begin svg { width: 44px !important; height: 44px !important; margin-left: 3px; }
+.stage .error { margin: 0; padding: 8px 14px; }
+/* The remote lies flat below the screen. */
+.remote { --key: rgb(255 255 255 / .1); position: relative; width: min(100% - 32px, 860px); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: center; padding: 10px 22px 14px; border-radius: 26px; background: linear-gradient(#363a45, #1b1d24 46%, #121318); box-shadow: inset 0 1px rgb(255 255 255 / .28), inset 0 -2px 4px rgb(0 0 0 / .6), 0 14px 34px rgb(0 0 0 / .55); color: #f4f6fb; transition: opacity .4s, translate .4s; }
+.remote button { position: relative; display: grid; place-items: center; min-width: 0; min-height: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--key); color: inherit; font: 600 15px var(--display); box-shadow: inset 0 1px rgb(255 255 255 / .14), 0 2px 3px rgb(0 0 0 / .45); transition: background .15s, translate .08s, box-shadow .08s; }
+@media (hover: hover) { .remote button:hover:not(:disabled) { background: rgb(255 255 255 / .2); } }
+.remote button:active:not(:disabled) { translate: 0 2px; box-shadow: inset 0 2px 4px rgb(0 0 0 / .5); } .remote button:disabled { opacity: .45; }
+.remote :focus-visible, .begin:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.keys { display: flex; align-items: center; gap: 8px; } .keys button { width: 46px; } .keys b { position: absolute; top: 19px; font-size: 11px; line-height: 1; } .keys svg { translate: 0 0; }
+.keys button.go, .keys button.go:hover:not(:disabled) { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 50% 25%, color-mix(in oklab, var(--main) 70%, #fff), var(--main) 60%); color: #fff; } .keys .go svg { width: 32px; height: 32px; }
+.speeds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; } .remote .speeds button { border-radius: 10px; font-variant-numeric: tabular-nums; } .remote .speeds button[aria-pressed="true"] { background: #f4f6fb; color: #14161d; }
+.house { display: flex; gap: 8px; } .house button { width: 46px; } .remote .bulb { width: auto; display: flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; }
+.bulb svg { color: #ffd76a; filter: drop-shadow(0 0 7px #ffc93c); transition: color .6s, filter .6s; } [data-dark="true"] .bulb svg { color: #9aa0ad; filter: none; }
+.reel { grid-column: 1 / -1; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; } .reel span:last-child { text-align: right; }
+.reel input { appearance: none; width: 100%; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: linear-gradient(var(--bright), var(--bright)) 0 50% / var(--at) 6px no-repeat, linear-gradient(rgb(255 255 255 / .24), rgb(255 255 255 / .24)) 0 50% / 100% 6px no-repeat; cursor: pointer; }
+.reel input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .6); } .reel input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
+.led { position: absolute; left: 50%; top: 5px; width: 22px; height: 4px; margin-left: -11px; border-radius: 2px; background: #5a1512; animation: led .45s; } @keyframes led { from, 40% { background: #ff4a3a; box-shadow: 0 0 12px 2px #ff4a3a; } }
+/* Without YouTube's controls the remote keeps only the lights and full screen. */
+.remote:not(:has(.reel)) { width: auto; grid-template-columns: auto; padding: 14px 22px; }
+/* Full screen. Our own clips fill it and the remote floats above; a YouTube player is never covered, so the remote stays below. */
+.stage:fullscreen { align-content: center; padding: 0; gap: 8px; width: 100%; height: 100%; background: #000; --screen: min(100vw, (100vh - 146px) * 16 / 9); }
+.stage:fullscreen :is(.bill, .curtain), .stage:fullscreen::before { display: none; }
+[data-clip="true"] .stage:fullscreen { --screen: 100vw; } [data-clip="true"] .stage:fullscreen .screen { height: 100vh; aspect-ratio: auto; } [data-clip="true"] .stage:fullscreen .glow { display: none; } .stage:fullscreen video { border-radius: 0; }
+[data-clip="true"] .stage:fullscreen .remote { position: absolute; bottom: 18px; } [data-idle="true"] .remote { opacity: 0; translate: 0 30px; pointer-events: none; } [data-idle="true"] .stage { cursor: none; }
+[data-idle="true"] .remote:focus-within:has(:focus-visible) { opacity: 1; translate: none; }
+@media (max-width: 860px), (max-height: 480px) { .remote .bulb { width: 46px; padding: 0; display: grid; } .bulb span { display: none; } .remote { gap: 6px 12px; padding-inline: 16px; } .speeds { gap: 4px; } .remote .speeds button { font-size: 14px; } }
+@media (max-width: 640px) {
+  .stage { --screen: 100%; gap: 12px; padding: 0 0 20px; } .bill { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 4px; } .bill h1 { font-size: 22px; }
+  .screen :is(video, iframe) { border-radius: 0; } .programme { padding: 16px; } .facts { grid-template-columns: 1fr 1fr; }
+  /* Two rows of keys: moving through the match, then the speeds. */
+  .remote { width: calc(100% - 16px); grid-template-columns: minmax(0, 1fr) auto; gap: 8px 4px; padding: 10px 8px 12px; border-radius: 24px; }
+  .keys { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; gap: 4px; } .keys button { width: 100%; max-width: 64px; } .keys button.go, .keys button.go:hover:not(:disabled) { width: 54px; height: 54px; }
+  .house { gap: 4px; } .house button, .remote .bulb { width: 43px; } .speeds { grid-column: 1 / -1; grid-row: 3; } .remote .speeds button { height: 46px; }
+}
+@media (max-height: 480px) { .stage { --screen: min(100% - 32px, (100svh - 24px) * 16 / 9); } .bill { grid-template-columns: 1fr; } .remote { padding: 2px 14px 8px; } .reel input { height: 36px; min-height: 36px; } .keys button.go, .keys button.go:hover:not(:disabled) { width: 50px; height: 46px; border-radius: 23px; } .keys button { width: 42px; } .keys { gap: 5px; } .stage:fullscreen { --screen: min(100vw, (100vh - 108px) * 16 / 9); } [data-clip="true"] .stage:fullscreen .remote { bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { .curtain, .led, .stage::before { animation: none !important; } .veil, .stage::before, .curtain, .bill, .glow, .remote { transition: none !important; } }
