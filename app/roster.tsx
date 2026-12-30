@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
+import { count as number, fill, term } from "@/lib/text";
+import { useWords } from "./words-context";
 
 export type Judoka = {
   id: number; name: string; state: string; gender: "Female" | "Male"; level: string; weight: string; photo: string | null;
@@ -11,7 +13,7 @@ export type Judoka = {
 type Picked = { gender: string; level: string; weight: string; name: string };
 const NOTHING: Picked = { gender: "", level: "", weight: "", name: "" };
 const LEVELS = ["", "Sub-Junior", "Cadet", "Junior", "Senior"];
-const GENDERS = [["", "All"], ["Female", "Women"], ["Male", "Men"]];
+const GENDERS = [["", "all"], ["Female", "women"], ["Male", "men"]] as const;
 const heaviest = (w: string) => Math.abs(Number(w)) + (w.startsWith("+") ? 0.5 : 0);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,6 +34,7 @@ function settle(e: PointerEvent<HTMLElement>) {
 }
 
 export function Roster({ judoka }: { judoka: Judoka[] }) {
+  const w = useWords();
   const query = useSearchParams();
   const classes = (gender: string) => [...new Set(judoka.filter((j) => !gender || j.gender === gender).map((j) => j.weight))]
     .sort((a, b) => heaviest(a) - heaviest(b));
@@ -60,46 +63,46 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
     j.name.toLowerCase().includes(search);
   const shown = judoka.filter((j) => fits(j));
   const count = (key: "level" | "weight", value: string) => judoka.filter((j) => fits(j, key) && (!value || j[key] === value)).length;
-  const weights = classes(picked.gender).map((w) => ({ w, n: count("weight", w) }));
+  const weights = classes(picked.gender).map((kg) => ({ kg, n: count("weight", kg) }));
   const most = Math.max(1, ...weights.map(({ n }) => n));
 
   return (
     <div className="mat">
       <div className="picker">
-        <fieldset className="sides"><legend>Gender</legend><div>{GENDERS.map(([value, label]) => (
-          <button key={value} type="button" aria-pressed={picked.gender === value} onClick={() => pick({ gender: value })}>{label}</button>
+        <fieldset className="sides"><legend>{w.gender}</legend><div>{GENDERS.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={picked.gender === value} onClick={() => pick({ gender: value })}>{w[label]}</button>
         ))}</div></fieldset>
-        <fieldset className="levels"><legend>Level</legend><div>{LEVELS.map((l) => (
+        <fieldset className="levels"><legend>{w.level}</legend><div>{LEVELS.map((l) => (
           <button key={l} type="button" data-level={l} aria-pressed={picked.level === l} onClick={() => pick({ level: l })}>
-            {l || "All"}<small aria-label={`${count("level", l)} judoka`}>{count("level", l)}</small>
+            {term(w, l) || w.all}<small aria-label={fill(w.nJudoka, { n: count("level", l) })}>{count("level", l)}</small>
           </button>
         ))}</div></fieldset>
-        <fieldset className="weights"><legend>Weight class, kg</legend><div>
-          <button type="button" aria-pressed={!picked.weight} onClick={() => pick({ weight: "" })}><span>All</span></button>
-          {weights.map(({ w, n }) => (
-            <button key={w} type="button" data-empty={n === 0} aria-pressed={picked.weight === w} style={{ "--share": n / most } as CSSProperties}
-              onClick={() => pick({ weight: w })}>
-              <i /><small aria-label={`${n} judoka`}>{n}</small><span>{w}</span>
+        <fieldset className="weights"><legend>{w.weightKg}</legend><div>
+          <button type="button" aria-pressed={!picked.weight} onClick={() => pick({ weight: "" })}><span>{w.all}</span></button>
+          {weights.map(({ kg, n }) => (
+            <button key={kg} type="button" data-empty={n === 0} aria-pressed={picked.weight === kg} style={{ "--share": n / most } as CSSProperties}
+              onClick={() => pick({ weight: kg })}>
+              <i /><small aria-label={fill(w.nJudoka, { n })}>{n}</small><span>{kg}</span>
             </button>
           ))}
         </div></fieldset>
         <div className="find">
-          <label>Name<input id="judoka-name" type="search" value={picked.name} onChange={(e) => pick({ name: e.target.value })} /></label>
-          <p role="status"><span><b>{shown.length}</b> of {judoka.length} judoka</span>
-            {Object.values(picked).some(Boolean) && <button type="button" className="link" onClick={() => pick(NOTHING)}>Clear filters</button>}</p>
+          <label>{w.name}<input id="judoka-name" type="search" value={picked.name} onChange={(e) => pick({ name: e.target.value })} /></label>
+          <p role="status"><span>{w.ofAll.split(/(\{\w+\})/).map((t) => (t === "{n}" ? <b key={t}>{shown.length}</b> : t === "{all}" ? judoka.length : t))}</span>
+            {Object.values(picked).some(Boolean) && <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.clear}</button>}</p>
         </div>
       </div>
-      {shown.length === 0 ? <p className="none">No judoka fit these filters. Try another weight class or level, or <button type="button" className="link" onClick={() => pick(NOTHING)}>show everyone</button>.</p> : (
+      {shown.length === 0 ? <p className="none">{w.noJudoka} <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.everyone}</button></p> : (
         <ul className="tiles">{shown.map((j) => (
           <li key={j.id} data-level={j.level} style={{ viewTransitionName: `judoka-${j.id}` }} onPointerMove={lean} onPointerLeave={settle}>
             <Link href={`/athlete/${j.id}`} className={j.matches ? "tile" : "tile quiet"}>
-              <div className="art"><strong>{j.weight}<small> kg</small></strong><span>{j.state}</span><Portrait id={j.id} photo={j.photo} /></div>
+              <div className="art"><strong>{j.weight}<small> {w.kg}</small></strong><span>{j.state}</span><Portrait id={j.id} photo={j.photo} /></div>
               <div className="plate">
-                <p>{j.level}</p>
+                <p>{term(w, j.level)}</p>
                 <h2>{j.name}</h2>
                 <div className="record">
                   <div className="bar" aria-hidden="true">{Array.from({ length: j.won + j.lost }, (_, i) => <i key={i} className={i < j.won ? "win" : ""} />)}</div>
-                  {j.matches === 0 ? "No matches yet" : <><b>{j.matches} {j.matches === 1 ? "match" : "matches"}</b> <span>{j.won} won, {j.lost} lost</span></>}
+                  {j.matches === 0 ? w.noMatches : <><b>{number(w.nMatches, j.matches)}</b> <span>{number(w.nWon, j.won)}, {number(w.nLost, j.lost)}</span></>}
                 </div>
               </div>
             </Link>

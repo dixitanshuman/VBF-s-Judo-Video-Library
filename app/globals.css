@@ -1,22 +1,44 @@
-:root {
-  color-scheme: light dark;
-  /* Judogi blue, under the lights of a competition hall. */
-  --bg: light-dark(#eaf0fa, #081433); --card: light-dark(#fff, #10204a); --line: light-dark(#d3deef, #29407d);
-  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#33426b, #c9d6f5); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#143f99, #bcd3ff); --lost: light-dark(#94290f, #ffc0ae);
-  --accent: light-dark(#1747a6, #f2f6ff); --on-accent: light-dark(#fff, #0d1f47);
-  --glass: light-dark(rgb(255 255 255 / .6), rgb(14 34 90 / .68)); --rim: light-dark(rgb(255 255 255 / .95), rgb(160 195 255 / .34)); --well: light-dark(rgb(38 88 190 / .09), rgb(120 160 255 / .13));
-  --sky: light-dark(#a9c6f7, #0b1c55); --beam: light-dark(rgb(255 255 255 / .85), rgb(130 185 255 / .24));
-  --glow-1: light-dark(rgb(64 140 255 / .4), rgb(20 120 255 / .45)); --glow-2: light-dark(rgb(255 140 104 / .34), rgb(255 74 32 / .3)); --glow-3: light-dark(rgb(96 190 255 / .5), rgb(40 90 255 / .42));
-  --joint: light-dark(rgb(40 88 190 / .42), rgb(120 175 255 / .42)); --pool: light-dark(rgb(255 255 255 / .8), rgb(110 165 255 / .2));
+:root { color-scheme: light dark; --display: var(--latin), var(--hindi), var(--gujarati), var(--georgian), var(--japanese), sans-serif; }
+/* Each theme is two colours: --h and --k give the hall its hue and strength, --ah and --ak the buttons, links and title. --warm and --spark are the light from the other side. */
+[data-palette="arena"] { --h: 264; --k: 1; --ah: 262; --ak: 1; --warm: light-dark(rgb(255 140 104 / .34), rgb(255 74 32 / .3)); --spark: light-dark(#d9481f, #ff7a4d); }
+[data-palette="tatami"] { --h: 165; --k: .62; --ah: 158; --ak: .72; --warm: light-dark(rgb(255 214 92 / .4), rgb(214 190 30 / .22)); --spark: light-dark(#a86a00, #ffd257); }
+[data-palette="sun"] { --h: 22; --k: .72; --ah: 25; --ak: 1; --warm: light-dark(rgb(255 190 84 / .45), rgb(255 150 30 / .3)); --spark: light-dark(#b35c00, #ffb347); }
+[data-palette="belt"] { --h: 85; --k: .06; --ah: 82; --ak: .55; --warm: light-dark(rgb(255 200 80 / .4), rgb(230 160 30 / .2)); --spark: light-dark(#9a6500, #ffc84a); }
+[data-palette="sakura"] { --h: 350; --k: .75; --ah: 354; --ak: 1; --warm: light-dark(rgb(178 140 255 / .4), rgb(140 80 255 / .34)); --spark: light-dark(#7a3fd1, #c9a4ff); }
+[data-palette="neon"] { --h: 298; --k: 1; --ah: 300; --ak: 1.1; --warm: light-dark(rgb(40 214 220 / .4), rgb(0 220 230 / .3)); --spark: light-dark(#00758a, #2ef0f0); }
+[data-palette] {
+  --bg: light-dark(oklch(0.954 calc(0.015 * var(--k)) var(--h)), oklch(0.202 calc(0.064 * var(--k)) var(--h)));
+  --card: light-dark(#fff, oklch(0.258 calc(0.081 * var(--k)) var(--h)));
+  --line: light-dark(oklch(0.897 calc(0.026 * var(--k)) var(--h)), oklch(0.387 calc(0.107 * var(--k)) var(--h)));
+  --ink: light-dark(oklch(0.251 calc(0.079 * var(--k)) var(--h)), oklch(0.969 calc(0.014 * var(--k)) var(--h)));
+  --muted: light-dark(oklch(0.386 calc(0.073 * var(--k)) var(--h)), oklch(0.876 calc(0.045 * var(--k)) var(--h)));
+  --field: light-dark(oklch(0.774 calc(0.045 * var(--k)) var(--h)), oklch(0.522 calc(0.109 * var(--k)) var(--h)));
+  --blue: light-dark(oklch(0.38 calc(0.155 * var(--ak)) var(--ah)), oklch(0.864 calc(0.066 * var(--ak)) var(--ah)));
+  --lost: light-dark(#94290f, #ffc0ae);
+  --accent: light-dark(oklch(0.428 calc(0.162 * var(--ak)) var(--ah)), oklch(0.973 calc(0.013 * var(--ak)) var(--ah)));
+  --on-accent: light-dark(#fff, oklch(0.251 calc(0.079 * var(--k)) var(--h)));
+  --main: light-dark(oklch(0.428 calc(0.162 * var(--ak)) var(--ah)), oklch(0.494 calc(0.177 * var(--ak)) var(--ah)));
+  --bright: light-dark(oklch(0.6 calc(0.194 * var(--ak)) var(--ah)), oklch(0.78 calc(0.133 * var(--ak)) var(--ah)));
+  --glass: light-dark(rgb(255 255 255 / .6), oklch(0.276 calc(0.104 * var(--k)) var(--h) / .68));
+  --rim: light-dark(rgb(255 255 255 / .95), oklch(0.814 calc(0.093 * var(--k)) var(--h) / .34));
+  --well: light-dark(oklch(0.488 calc(0.17 * var(--k)) var(--h) / .09), oklch(0.718 calc(0.146 * var(--k)) var(--h) / .13));
+  --sky: light-dark(oklch(0.822 calc(0.076 * var(--k)) var(--h)), oklch(0.256 calc(0.106 * var(--k)) var(--h)));
+  --beam: light-dark(rgb(255 255 255 / .85), oklch(0.775 calc(0.116 * var(--k)) var(--h) / .24));
+  --glow-1: light-dark(oklch(0.651 calc(0.187 * var(--ak)) var(--ah) / .4), oklch(0.6 calc(0.218 * var(--ak)) var(--ah) / .45));
+  --glow-3: light-dark(oklch(0.771 calc(0.129 * var(--k)) var(--h) / .5), oklch(0.548 calc(0.249 * var(--k)) var(--h) / .42));
+  --joint: light-dark(oklch(0.489 calc(0.169 * var(--k)) var(--h) / .42), oklch(0.749 calc(0.13 * var(--k)) var(--h) / .42));
+  --pool: light-dark(rgb(255 255 255 / .8), oklch(0.723 calc(0.144 * var(--k)) var(--h) / .2));
 }
+/* The black belt theme stays charcoal, with gold only as an accent. */
+[data-palette="belt"] { --glow-1: light-dark(oklch(.7 .03 82 / .4), oklch(.5 .02 82 / .35)); }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--display); }
 /* The competition hall behind every page: coloured lights above a tatami floor. It stays still while the page scrolls. */
 .hall { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 420px; perspective-origin: 50% 20%; background:
   conic-gradient(from 152deg at 14% -8%, #0000, var(--beam) 15deg, #0000 34deg), conic-gradient(from 163deg at 50% -10%, #0000, var(--beam) 17deg, #0000 34deg), conic-gradient(from 174deg at 86% -8%, #0000, var(--beam) 19deg, #0000 34deg),
-  radial-gradient(60% 55% at 4% 30%, var(--glow-1), #0000), radial-gradient(55% 60% at 100% 62%, var(--glow-2), #0000), radial-gradient(70% 45% at 50% 104%, var(--glow-3), #0000),
+  radial-gradient(60% 55% at 4% 30%, var(--glow-1), #0000), radial-gradient(55% 60% at 100% 62%, var(--warm), #0000), radial-gradient(70% 45% at 50% 104%, var(--glow-3), #0000),
   linear-gradient(var(--sky), var(--bg)); }
 .hall::before, .hall i { content: ""; position: absolute; left: 50%; top: 52%; transform: rotateX(68deg); transform-origin: 50% 0; }
 .hall::before { width: 3600px; height: 1500px; margin-left: -1800px; background: linear-gradient(#0000, var(--joint) 24%); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 1.500H240M120 0V120M0 121.500H240M1.500 120V240' stroke='%23000' stroke-width='4' fill='none'/%3E%3Cpath d='M0 0H120V120H0zM0 120H240V240H0z' fill-opacity='.22'/%3E%3C/svg%3E"); }
@@ -24,10 +46,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 syste
 body:has(.login) .hall { display: none; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
 nav, .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--display), sans-serif; color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font: italic 800 18px var(--display); font-stretch: 108%; color: var(--ink); text-decoration: none; }
 main { max-width: 1040px; margin: 0 auto; padding: 24px; }
-h1 { font: 800 30px var(--display), sans-serif; line-height: 1.25; margin: 0 0 4px; }
-h2 { font-size: 18px; margin: 32px 0 8px; }
+h1 { font: italic 800 32px var(--display); font-stretch: 112%; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 19px; font-weight: 700; margin: 32px 0 8px; }
 p { margin: 0 0 16px; }
 a { color: var(--blue); }
 .muted { color: var(--muted); }
@@ -36,7 +58,7 @@ form { margin: 0; }
 label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 input, select, button { font: inherit; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 6px; background: var(--card); color: var(--ink); }
 button { cursor: pointer; font-weight: 600; }
-button.main { background: light-dark(#1747a6, #2459c4); border-color: transparent; color: #fff; }
+button.main { background: var(--main); border-color: transparent; color: #fff; }
 button.link { border: 0; background: none; padding: 0; color: var(--blue); font-weight: 400; text-decoration: underline; }
 button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 3px solid #7aa7e8; outline-offset: 2px; }
@@ -53,7 +75,7 @@ td button.main { background: var(--card); border-color: var(--field); color: var
 td.num { font-variant-numeric: tabular-nums; }
 video, iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; margin: 16px 0; }
 .links { margin: 16px 0; }
-.button { padding: 8px 14px; border-radius: 6px; background: light-dark(#1747a6, #2459c4); color: #fff; font-weight: 600; text-decoration: none; }
+.button { padding: 8px 14px; border-radius: 6px; background: var(--main); color: #fff; font-weight: 600; text-decoration: none; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
@@ -78,10 +100,21 @@ nav a[aria-current] { box-shadow: 0 3px var(--accent); }
 }
 main:has(.home) { max-width: none; padding: 0; }
 .home { min-height: 90vh; --side: max(24px, calc((100vw - 1320px) / 2)); }
-.hero { position: relative; padding: 40px var(--side) 32px; }
+.hero { position: relative; padding: 32px var(--side) 28px; }
 /* "Judo" in brush strokes, drawn from the Yuji Boku typeface (SIL Open Font License). */
-.brush { position: absolute; right: var(--side); top: 14px; height: calc(100% - 22px); aspect-ratio: 1871 / 899; background: linear-gradient(100deg, light-dark(#1747a6, #fff), light-dark(#3f86ff, #6fb0ff) 55%, light-dark(#e6552d, #ff7a4d)); mask: url(/judo-brush.svg) 50% / contain no-repeat; }
-.hero h1 { margin: 0 0 6px; font-size: clamp(34px, 4.4vw, 64px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.025em; }
+.brush { position: absolute; right: var(--side); top: 14px; height: calc(100% - 22px); aspect-ratio: 1871 / 899; background: linear-gradient(100deg, var(--accent), var(--bright) 55%, var(--spark)); mask: url(/judo-brush.svg) 50% / contain no-repeat; }
+/* The title: "VBF" on a slanted plate, then the word in polished metal, cut by one stroke, with outlined echoes trailing behind it. */
+.title { position: relative; display: flex; align-items: center; gap: .34em; margin: 0 0 12px; font-size: clamp(38px, 7vw, 104px); font-weight: 900; font-stretch: 125%; line-height: 1.12; }
+.title:lang(ka) { font-size: clamp(27px, 4.6vw, 68px); }
+.title:lang(en), .title:lang(es) { text-transform: uppercase; }
+.title span { padding: .02em .24em .02em .2em; background: linear-gradient(100deg, var(--main) 40%, color-mix(in oklab, var(--main) 72%, var(--bright))); color: #fff; font-size: .62em; clip-path: polygon(.3em 0, 100% 0, calc(100% - .3em) 100%, 0 100%); padding-inline: .5em .55em; }
+/* The word itself is the first outline. ::before is the second one, further back, and ::after is the metal on top. */
+.title b { position: relative; padding: .04em .3em .1em .2em; font-weight: inherit; color: #0000; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--bright) 70%, #0000); }
+.title b::before, .title b::after { content: attr(data-text) / ""; position: absolute; top: .04em; }
+.title b::before { left: .33em; -webkit-text-stroke-color: color-mix(in oklab, var(--spark) 55%, #0000); }
+.title b::after { left: 0; padding: 0 .12em .12em .07em; -webkit-text-stroke: 0; background: linear-gradient(105deg, #0000 42%, rgb(255 255 255 / .85) 50%, #0000 58%) 130% 0 / 260% 100% no-repeat, linear-gradient(var(--accent) 22%, var(--bright) 58%, var(--spark) 86%); background-clip: text; mask: linear-gradient(-7deg, #000 42%, #0000 42.500% 44.500%, #000 45%); animation: gleam 7s ease-in-out infinite; }
+.title:is(:lang(ja), :lang(ka)) b::before { content: none; }
+@keyframes gleam { 0%, 55% { background-position: 130% 0, 0 0; } 85%, 100% { background-position: -60% 0, 0 0; } }
 .hero p { margin: 0; font-size: 17px; }
 .mat { padding: 0 var(--side) 64px; }
 
@@ -96,11 +129,11 @@ main:has(.home) { max-width: none; padding: 0; }
 .picker legend, .picker label { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .picker label { margin: 0; gap: 8px; }
 .picker fieldset > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-.picker fieldset button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px; border: 0; border-radius: 4px; background: var(--well); color: var(--ink); font: 600 16px var(--display), sans-serif; transition: background .2s, color .2s; }
+.picker fieldset button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px; border: 0; border-radius: 4px; background: var(--well); color: var(--ink); font: 600 16px var(--display); transition: background .2s, color .2s; }
 .picker fieldset button:active { scale: .96; }
 .picker fieldset button:hover { background: var(--line); }
 .picker fieldset button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.picker small { font: 500 14px system-ui, sans-serif; opacity: .8; }
+.picker small { font: 500 14px var(--display); opacity: .8; }
 .levels button[data-level]:not([data-level=""])::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); flex: none; }
 .levels button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--on-accent); }
 /* The weight filter is also a chart: each bar is the number of judoka in that class. */
@@ -115,7 +148,7 @@ main:has(.home) { max-width: none; padding: 0; }
 .find { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
 .find input { width: 100%; min-height: 48px; border-radius: 4px; background: var(--well); font-size: 16px; }
 .find p { margin: 0; min-height: 48px; display: flex; gap: 20px; align-items: center; justify-content: end; font-weight: 500; }
-.find b { font: 700 24px var(--display), sans-serif; }
+.find b { font: 700 24px var(--display); }
 .find button.link { min-height: 44px; }
 .none { font-size: 18px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 28px 20px; list-style: none; margin: 0; padding: 0; }
@@ -137,15 +170,16 @@ main:has(.home) { max-width: none; padding: 0; }
 .tile:focus-visible { outline: none; }
 .tiles li:active .tile { scale: .97; }
 .art { position: relative; flex: none; height: 216px; }
-.art strong { position: absolute; left: 18px; top: 46px; font: 700 54px/1 var(--display), sans-serif; font-stretch: 75%; letter-spacing: -.02em; text-shadow: 0 0 22px color-mix(in srgb, var(--hue) 90%, transparent); }
-.art strong small { font: 500 16px/1 system-ui, sans-serif; letter-spacing: 0; }
-.art > span { position: absolute; left: 18px; bottom: 16px; font: 600 16px/1 var(--display), sans-serif; }
+.art strong { position: absolute; left: 18px; top: 46px; font: 700 54px/1 var(--display); font-stretch: 75%; letter-spacing: -.02em; text-shadow: 0 0 22px color-mix(in srgb, var(--hue) 90%, transparent); }
+.art strong small { font: 500 16px/1 var(--display); letter-spacing: 0; }
+:is(:lang(hi), :lang(gu), :lang(ka)) .art strong small { display: block; margin: 5px 0 0 3px; }
+.art > span { position: absolute; left: 18px; bottom: 16px; font: 600 16px/1 var(--display); }
 .art .figure { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--hue) 60%, transparent)); position: absolute; right: -14px; bottom: 0; height: 172px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 100%; }
 .tile:hover .figure { transform: translateX(calc(var(--dx, 0px) * -1)) scale(1.1); transition: transform .14s ease-out; }
 .art strong { transition: transform .3s; }
 .tile:hover .art strong { transform: translateX(var(--dx, 0px)) scale(1.06); transition: transform .14s ease-out; }
 .plate { display: flex; flex-direction: column; padding: 12px 16px 0; text-align: center; }
-.plate h2 { margin: 0; font: 700 19px/1.2 var(--display), sans-serif; letter-spacing: -.005em; overflow-wrap: anywhere; }
+.plate h2 { margin: 0; font: 700 19px/1.2 var(--display); letter-spacing: -.005em; overflow-wrap: anywhere; }
 .plate p { margin: 0 0 2px; font-size: 14px; }
 .plate .record { padding: 12px 16px 0; font-size: 14px; }
 .record b::after { content: ","; }
@@ -169,12 +203,12 @@ main:has(.home) { max-width: none; padding: 0; }
 .bouts a { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 2px 16px; align-items: center; min-height: 52px; padding: 10px 16px; border: 1px solid var(--rim); border-radius: 10px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); color: var(--ink); text-decoration: none; }
 .bouts a:hover { border-color: var(--blue); }
 .bouts small { font-size: 14px; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .tile, .tile *, .tiles li, .picker * { transition: none !important; } .tile:hover, .tile:hover .figure, .tile:hover .art strong { transform: none; } .tile:hover::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile, .tile *, .tiles li, .picker * { transition: none !important; } .tile:hover, .tile:hover .figure, .tile:hover .art strong { transform: none; } .tile:hover::after, .title b::after { animation: none; } }
 /* The sign-in page fills the window and carries its own title, so the site header is hidden there. */
 body:has(.login) > header { display: none; }
 main:has(.login) { max-width: none; padding: 0; }
 /* The sign-in card stays light over the picture in both themes. */
-.login { color-scheme: light; --ink: #14202e; --bg: #fff; --card: #fff; --field: #b4bec9; color: var(--ink); position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #9e2800; }
+.login { color-scheme: light; --main: #14202e; --ink: #14202e; --bg: #fff; --card: #fff; --field: #b4bec9; color: var(--ink); position: relative; display: grid; align-items: center; justify-items: end; min-height: 100vh; min-height: 100dvh; padding: 32px 7vw; overflow: hidden; background: #9e2800; }
 /* Sized by width, so the judoka stay clear of the card in tall windows; the wall colour fills any gap above. */
 .login .scene { position: absolute; left: -3vw; bottom: 0; width: 103vw; max-width: none; height: min(58vw, 100%); aspect-ratio: auto; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 70%; background: none; mask-image: linear-gradient(transparent, #000 7%); }
 .login section { position: relative; width: 100%; max-width: 420px; padding: 32px; border: 1px solid rgb(255 255 255 / .7); border-radius: 20px; background: rgb(255 255 255 / .74); backdrop-filter: blur(12px); box-shadow: 0 24px 60px rgb(90 25 5 / .35); }
@@ -191,8 +225,8 @@ main:has(.login) { max-width: none; padding: 0; }
 .login .error { color: #8a2412; font-weight: 600; }
 .login .motion { position: absolute; left: 20px; bottom: 16px; min-height: 40px; font-size: 14px; border: 0; background: rgb(255 255 255 / .74); }
 .password { display: grid; gap: 4px; position: relative; }
-.password input { padding-right: 72px; }
-.password button.link { position: absolute; right: 0; bottom: 0; min-width: 64px; min-height: 50px; }
+.password input { padding-right: 104px; }
+.password button.link { position: absolute; right: 0; bottom: 0; min-width: 64px; padding: 0 12px; min-height: 50px; }
 @media (max-width: 1100px), (max-aspect-ratio: 4/3) {
   .login { --band: clamp(262px, 50vw, 55vh); align-items: start; justify-items: center; padding: calc(var(--band) - 14px) 16px 72px; background: #d99a3a; }
   .login .scene { left: 0; top: 0; bottom: auto; width: 100%; height: var(--band); object-position: 12% 60%; mask-image: none; }
@@ -200,7 +234,8 @@ main:has(.login) { max-width: none; padding: 0; }
   .login .logo { width: 72px; height: 72px; margin-bottom: 14px; }
   .login h1 { font-size: 30px; }
 }
-@media (max-width: 960px) { .picker { padding: 18px; gap: 18px; } .picker .weights button { font-size: 17px; } .picker .levels button { flex-direction: column; gap: 3px; font-size: 14px; } .picker .levels button { min-height: 54px; padding: 10px 2px 4px; } .levels button[data-level]:not([data-level=""])::before { position: absolute; left: calc(50% - 10px); top: 5px; width: 20px; height: 4px; border-radius: 2px; } .picker .sides button { min-height: 54px; } .weights small { font-size: 13px; } }
+@media (max-width: 1200px) { .picker:lang(ka) fieldset button { gap: 3px; padding-inline: 0; font-size: 12.500px; } }
+@media (max-width: 960px) { .picker { padding: 18px; gap: 18px; } .picker .weights button { font-size: 17px; } .picker .levels button { flex-direction: column; gap: 3px; font-size: 14px; } .picker .levels button { min-height: 54px; padding: 10px 2px 4px; } .levels button[data-level]:not([data-level=""])::before { position: absolute; left: calc(50% - 10px); top: 5px; width: 20px; height: 4px; border-radius: 2px; } .picker .sides button { min-height: 54px; } .weights small { font-size: 13px; } .picker:lang(ka) :is(.levels, .weights) button { font-size: 12px; } .title:lang(es) { font-size: 6.2vw; } }
 @media (max-width: 640px) {
   main { padding: 20px 16px; } header { padding: 12px 16px; }
   .filters { grid-template-columns: 1fr 1fr; }
@@ -210,9 +245,13 @@ main:has(.login) { max-width: none; padding: 0; }
   td { padding: 1px 0; border: 0; }
   .home { --side: 16px; }
   /* The three beams overlap on a narrow screen, so each is fainter. */
-  .hall { --beam: light-dark(rgb(255 255 255 / .75), rgb(130 185 255 / .1)); }
+  .hall { --beam: light-dark(rgb(255 255 255 / .75), oklch(.775 calc(.116 * var(--k)) var(--h) / .1)); }
   .hall::before, .hall i { top: 62%; }
-  .brush { top: 18px; height: 46px; }
+  .brush { top: 22px; height: 38px; }
+  .title { font-size: 30px; } .title:lang(ka) { font-size: 20px; } .title:lang(es) { font-size: 26px; } .title b { -webkit-text-stroke-width: 1px; } .title b::before { content: none; }
+  /* Longer words need more room: three levels above two. */
+  .levels:is(:lang(es), :lang(ka)) > div { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); } .levels:is(:lang(es), :lang(ka)) button { grid-column: span 2; } .levels:is(:lang(es), :lang(ka)) button:nth-child(n+4) { grid-column: span 3; }
+  .picker .weights:is(:lang(es), :lang(ka)) button:first-child { font-size: 13px; }
   .hero { padding-block: 24px 22px; }
   .picker { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 16px; }
   .picker .levels button { font-size: 13px; }
@@ -223,9 +262,28 @@ main:has(.login) { max-width: none; padding: 0; }
   .tile { height: 346px; }
   .art { height: 158px; } .art strong { font-size: 42px; left: 12px; top: 36px; } .art strong small { display: block; margin: 3px 0 0 3px; font-size: 14px; } .art > span { left: 12px; bottom: 12px; font-size: 14px; } .art .figure { height: 118px; right: -16px; } .art .photo { height: 132px; right: -18px; }
   .plate { padding: 10px 10px 0; } .plate h2 { font-size: 16px; } .plate .record { padding: 8px 8px 0; line-height: 1.35; } .record b { display: block; } .record b::after { content: none; }
-  nav { gap: 6px 14px; width: 100%; } .theme { margin-left: auto; } nav a, nav button.link { min-height: 44px; display: flex; align-items: center; }
+  nav { gap: 4px 12px; width: 100%; font-size: 15px; } nav button.link { font-size: 15px; } header { position: relative; } .theme { position: absolute; right: 16px; top: 9px; } .brand { padding-right: 56px; } nav a, nav button.link { min-height: 44px; display: flex; align-items: center; }
   .theme { padding: 4px 6px; } .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bouts a { grid-template-columns: 7.5em 1fr; }
 }
+/* Settings */
+.choices { display: grid; gap: 28px; margin-top: 24px; }
+.choices fieldset { min-width: 0; margin: 0; padding: 20px; border: 1px solid var(--rim); border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); }
+.choices legend { float: left; width: 100%; padding: 0; margin: 0 0 14px; font-size: 19px; font-weight: 700; } .choices legend + div { clear: both; }
+.choices fieldset > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.choices label { position: relative; gap: 0; overflow: hidden; border: 2px solid var(--field); border-radius: 10px; background: var(--well); color: var(--ink); cursor: pointer; transition: border-color .2s; }
+.choices label:hover { border-color: var(--bright); }
+.choices label:has(:checked) { border-color: var(--accent); }
+.choices label:has(:focus-visible) { outline: 3px solid #7aa7e8; outline-offset: 2px; }
+.choices input { position: absolute; opacity: 0; inset: 0; min-height: 0; }
+.choices b { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 8px 14px; font-size: 17px; font-weight: 600; line-height: 1.25; }
+.choices b::after { content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--field); border-radius: 50%; }
+.choices :checked ~ b { background: var(--accent); color: var(--on-accent); }
+.choices :checked ~ b::after { border-color: var(--on-accent); background: radial-gradient(var(--on-accent) 42%, #0000 46%); }
+/* A small copy of the hall in the colours of each theme. */
+.preview { display: flex; align-items: end; justify-content: center; gap: 8px; height: 118px; padding: 0 12px 14px; background: linear-gradient(100deg, var(--main), var(--bright) 60%, var(--spark)) 14px 16px / 74px 10px no-repeat, conic-gradient(from 160deg at 50% -10%, #0000, var(--beam) 20deg, #0000 40deg), radial-gradient(70% 80% at 0 30%, var(--glow-1), #0000), radial-gradient(60% 80% at 100% 70%, var(--warm), #0000), linear-gradient(var(--sky), var(--bg)); }
+.preview i { width: 40px; height: 54px; border: 1px solid var(--rim); background: var(--main); clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 84%, 50% 100%, 0 84%); }
+.preview i:nth-child(2) { background: var(--bright); height: 64px; } .preview i:nth-child(3) { background: var(--spark); }
+@media (max-width: 640px) { .choices fieldset { padding: 16px; } .choices fieldset > div { grid-template-columns: 1fr 1fr; } .choices b { font-size: 15px; padding: 8px 10px; } .preview { height: 92px; } .preview i { width: 34px; height: 42px; } .preview i:nth-child(2) { height: 50px; } }
 /* Solid colours for people who ask their device for less transparency. */
-@media (prefers-reduced-transparency: reduce) { header, .picker, .table, .bouts a { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
+@media (prefers-reduced-transparency: reduce) { header, .picker, .table, .bouts a, .choices fieldset { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }

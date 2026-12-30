@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useWords } from "../words-context";
 
 /** A rendered uchi mata on a loop, in full HD, with a smaller file for phones. It stays on the still picture when animations are turned off. */
 export function Scene() {
+  const w = useWords();
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -18,7 +20,7 @@ export function Scene() {
         <source src="/throw-small.mp4" type="video/mp4" media="(max-width: 700px)" />
         <source src="/throw.mp4" type="video/mp4" />
       </video>
-      <button type="button" className="motion" onClick={toggle}>{playing ? "Pause motion" : "Play motion"}</button>
+      <button type="button" className="motion" onClick={toggle}>{playing ? w.pauseMotion : w.playMotion}</button>
     </>
   );
 }

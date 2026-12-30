@@ -9,7 +9,7 @@ const COOKIE = "vbf_session";
 const DAYS = 14;
 const derive = promisify(scrypt) as (p: string, s: Buffer, n: number) => Promise<Buffer>;
 
-export type User = { id: number; name: string; email: string; role: "admin" | "viewer" };
+export type User = { id: number; name: string; email: string; role: "admin" | "viewer"; language: string | null; mode: string | null; palette: string | null };
 export const hashToken = (t: string) => createHash("sha256").update(t).digest("hex");
 export const newToken = () => randomBytes(32).toString("base64url");
 
@@ -44,7 +44,7 @@ export const currentUser = cache(async (): Promise<User | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   const [user] = await sql<User[]>`
-    select u.id, u.name, u.email, u.role from sessions s join users u on u.id = s.user_id
+    select u.id, u.name, u.email, u.role, u.language, u.mode, u.palette from sessions s join users u on u.id = s.user_id
     where s.token_hash = ${hashToken(token)} and s.expires_at > now() and u.active`;
   return user ?? null;
 });

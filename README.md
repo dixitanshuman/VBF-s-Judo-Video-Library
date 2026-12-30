@@ -16,6 +16,10 @@ The opening page shows one tile per athlete with `current = true`. Name, state, 
 
 Photos are WebP files with a transparent background, 480 x 480 px, named by roster ID (`JD001.webp`). Put them in a `photos` folder beside `upload_clips.py`; the next run uploads new and changed ones. They are kept in the private bucket and shown only to signed-in people. Athletes without one get a drawn figure. Never commit photos.
 
-## Settings
+## Languages and themes
+
+Each person picks a language, a theme and a brightness on `/settings`; the choice is saved in `users`. All text is in `lib/words.ts`, one list per language, and the build fails if a list misses an entry. Add new text there, never in a page. New rounds, levels or events also need an entry there, or they show as recorded. Athletes' names, state codes and match notes are not translated. Theme colours are at the top of `app/globals.css`, theme names in `lib/theme.ts`.
+
+## Environment settings
 
 Set in Vercel, then redeploy: `DATABASE_URL`, `R2_BUCKET`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`. `R2_ENDPOINT` overrides the storage address, for testing or a jurisdiction-specific bucket. `db/schema.sql` creates an empty database.

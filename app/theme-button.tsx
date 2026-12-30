@@ -1,14 +1,16 @@
 "use client";
-import { THEME_COOKIE, type Theme } from "@/lib/theme";
+import { savePref } from "./settings/save";
+import { useWords } from "./words-context";
 
 /** A judogi that changes between the two contest colours: white for the light theme, blue for the dark one. */
 export function ThemeButton() {
+  const w = useWords();
   function change() {
     const root = document.documentElement;
     const now = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next: Theme = now === "dark" ? "light" : "dark";
+    const next = now === "dark" ? "light" : "dark";
     root.dataset.theme = next;
-    document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    savePref("mode", next).catch(() => {});
   }
   return (
     <button type="button" className="theme" onClick={change}>
@@ -17,8 +19,8 @@ export function ThemeButton() {
         <path className="line" d="M17 3l14 22M31 3 24 14M12 20l1-6M36 20l-1-6" />
         <path className="belt" d="M12 27h24v4.500H12zM22 29l-4 10 3 1 3-8 3 8 3-1-4-10z" />
       </svg>
-      <span className="on-light">Blue judogi<small>Dark theme</small></span>
-      <span className="on-dark">White judogi<small>Light theme</small></span>
+      <span className="on-light">{w.blueJudogi}<small>{w.darkTheme}</small></span>
+      <span className="on-dark">{w.whiteJudogi}<small>{w.lightTheme}</small></span>
     </button>
   );
 }

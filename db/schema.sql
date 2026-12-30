@@ -48,6 +48,10 @@ create table users (
   role text not null default 'viewer' check (role in ('admin', 'viewer')),
   password_hash text not null,
   active boolean not null default true,
+  -- Chosen on the settings page; empty until then. lib/prefs.ts holds the allowed values.
+  language text,
+  mode text,
+  palette text,
   created_at timestamptz not null default now()
 );
 -- The library has exactly one admin; everyone else is a viewer.

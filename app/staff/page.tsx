@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { hashToken, newToken, requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { words } from "@/lib/prefs";
 import { ActionForm, type State } from "../form";
 
 async function link(userId: number | null): Promise<State> {
@@ -9,7 +10,7 @@ async function link(userId: number | null): Promise<State> {
   await sql`delete from invites where expires_at < now() or user_id = ${userId}`;
   await sql`insert into invites values (${hashToken(token)}, 'viewer', ${userId}, now() + interval '7 days')`;
   const host = (await headers()).get("host");
-  return { label: "Send this link privately. It works once, for 7 days.", secret: `https://${host}/invite/${token}` };
+  return { label: (await words()).linkReady, secret: `https://${host}/invite/${token}` };
 }
 
 // There is one admin. Everyone invited can only watch and download.
@@ -40,33 +41,34 @@ async function uploadKey(): Promise<State> {
   const token = newToken();
   await sql`insert into upload_keys (token_hash, user_id) values (${hashToken(token)}, ${me.id})
     on conflict (user_id) do update set token_hash = excluded.token_hash, created_at = now()`;
-  return { label: "Paste this into the upload window. It is shown only once.", secret: token };
+  return { label: (await words()).keyReady, secret: token };
 }
 
 export default async function Staff() {
   const me = await requireAdmin();
+  const w = await words();
   const users = await sql`select id, name, email, role, active from users order by active desc, name`;
   return (
     <>
-      <h1>Staff</h1>
+      <h1>{w.staff}</h1>
       <div className="table"><table>
-        <thead><tr><th>Name</th><th>Email</th><th>Access</th><th>Password</th><th>Status</th></tr></thead>
+        <thead><tr>{[w.name, w.email, w.access, w.password, w.status].map((t) => <th key={t}>{t}</th>)}</tr></thead>
         <tbody>{users.map((u) => (
           <tr key={u.id}>
-            <td>{u.name}</td><td>{u.email}</td><td>{u.role === "admin" ? "Admin" : "Viewer"}</td>
-            <td><ActionForm action={reset.bind(null, u.id)} button="New password link" /></td>
-            <td>{u.id === me.id ? "You" : (
-              <form action={setActive.bind(null, u.id, !u.active)}><button>{u.active ? "Turn off access" : "Restore access"}</button></form>
+            <td>{u.name}</td><td>{u.email}</td><td>{u.role === "admin" ? w.admin : w.viewer}</td>
+            <td><ActionForm action={reset.bind(null, u.id)} button={w.newPassword} /></td>
+            <td>{u.id === me.id ? w.you : (
+              <form action={setActive.bind(null, u.id, !u.active)}><button>{u.active ? w.turnOff : w.restore}</button></form>
             )}</td>
           </tr>
         ))}</tbody>
       </table></div>
-      <h2>Invite staff</h2>
-      <p className="muted">They can watch and download matches. Only you can see this page.</p>
-      <ActionForm action={invite} button="Create invitation link" />
-      <h2>Upload key</h2>
-      <p className="muted">The upload script asks for this key once. A new key replaces your old one.</p>
-      <ActionForm action={uploadKey} button="Create upload key" />
+      <h2>{w.invite}</h2>
+      <p className="muted">{w.inviteHelp}</p>
+      <ActionForm action={invite} button={w.createInvite} />
+      <h2>{w.uploadKey}</h2>
+      <p className="muted">{w.uploadHelp}</p>
+      <ActionForm action={uploadKey} button={w.createKey} />
     </>
   );
 }
