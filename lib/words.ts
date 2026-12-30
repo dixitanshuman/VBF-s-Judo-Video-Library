@@ -5,7 +5,7 @@ import type { Language } from "./text";
 const en = {
   site: "VBF x Judo Video Library", skip: "Skip to the page",
   judoka: "Judoka", matches: "Matches", staff: "Staff", settings: "Settings", signOut: "Sign out",
-  blueJudogi: "Blue judogi", whiteJudogi: "White judogi", darkTheme: "Dark theme", lightTheme: "Light theme",
+  darkTheme: "Dark theme", lightTheme: "Light theme",
   lead: "Pick an athlete to watch their matches.",
   gender: "Gender", all: "All", women: "Women", men: "Men", level: "Level", weightKg: "Weight class, kg", name: "Name", kg: "kg",
   ofAll: "{n} of {all} judoka", nJudoka: "{n} judoka", clear: "Clear filters", noJudoka: "No judoka fit these filters. Try another weight class or level.", everyone: "Show everyone",
@@ -37,7 +37,7 @@ export type Words = typeof en;
 const hi: Words = {
   site: "VBF x जूडो वीडियो लाइब्रेरी", skip: "सीधे पेज पर जाएँ",
   judoka: "जूडोका", matches: "मुकाबले", staff: "स्टाफ़", settings: "सेटिंग्स", signOut: "साइन आउट",
-  blueJudogi: "नीली जूडोगी", whiteJudogi: "सफ़ेद जूडोगी", darkTheme: "डार्क थीम", lightTheme: "लाइट थीम",
+  darkTheme: "डार्क थीम", lightTheme: "लाइट थीम",
   lead: "मुकाबले देखने के लिए खिलाड़ी चुनें।",
   gender: "वर्ग", all: "सभी", women: "महिला", men: "पुरुष", level: "स्तर", weightKg: "भार वर्ग, किग्रा", name: "नाम", kg: "किग्रा",
   ofAll: "{all} में से {n} जूडोका", nJudoka: "{n} जूडोका", clear: "फ़िल्टर हटाएँ", noJudoka: "इन फ़िल्टर से कोई जूडोका नहीं मिला। कोई दूसरा भार वर्ग या स्तर चुनें।", everyone: "सभी को दिखाएँ",
@@ -68,7 +68,7 @@ const hi: Words = {
 const gu: Words = {
   site: "VBF x જુડો વીડિયો લાઇબ્રેરી", skip: "સીધા પેજ પર જાઓ",
   judoka: "જુડોકા", matches: "મુકાબલા", staff: "સ્ટાફ", settings: "સેટિંગ્સ", signOut: "સાઇન આઉટ",
-  blueJudogi: "વાદળી જુડોગી", whiteJudogi: "સફેદ જુડોગી", darkTheme: "ડાર્ક થીમ", lightTheme: "લાઇટ થીમ",
+  darkTheme: "ડાર્ક થીમ", lightTheme: "લાઇટ થીમ",
   lead: "મુકાબલા જોવા માટે ખેલાડી પસંદ કરો.",
   gender: "વર્ગ", all: "બધા", women: "મહિલા", men: "પુરુષ", level: "સ્તર", weightKg: "વજન વર્ગ, કિગ્રા", name: "નામ", kg: "કિગ્રા",
   ofAll: "{all} માંથી {n} જુડોકા", nJudoka: "{n} જુડોકા", clear: "ફિલ્ટર દૂર કરો", noJudoka: "આ ફિલ્ટરમાં કોઈ જુડોકા મળ્યા નથી. બીજો વજન વર્ગ કે સ્તર પસંદ કરો.", everyone: "બધાને બતાવો",
@@ -99,7 +99,7 @@ const gu: Words = {
 const ja: Words = {
   site: "VBF x 柔道ビデオライブラリー", skip: "本文へ移動",
   judoka: "柔道家", matches: "試合", staff: "スタッフ", settings: "設定", signOut: "ログアウト",
-  blueJudogi: "青の柔道着", whiteJudogi: "白の柔道着", darkTheme: "ダークテーマ", lightTheme: "ライトテーマ",
+  darkTheme: "ダークテーマ", lightTheme: "ライトテーマ",
   lead: "選手を選ぶと、試合を見られます。",
   gender: "性別", all: "すべて", women: "女子", men: "男子", level: "年代", weightKg: "階級（kg）", name: "名前", kg: "kg",
   ofAll: "{all}人中{n}人", nJudoka: "{n}人", clear: "絞り込みを解除", noJudoka: "条件に合う選手がいません。別の階級や年代を選んでください。", everyone: "全員を表示",
@@ -130,7 +130,7 @@ const ja: Words = {
 const es: Words = {
   site: "VBF x Videoteca de Judo", skip: "Ir al contenido",
   judoka: "Judokas", matches: "Combates", staff: "Personal", settings: "Ajustes", signOut: "Cerrar sesión",
-  blueJudogi: "Judogi azul", whiteJudogi: "Judogi blanco", darkTheme: "Tema oscuro", lightTheme: "Tema claro",
+  darkTheme: "Tema oscuro", lightTheme: "Tema claro",
   lead: "Elige un judoka para ver sus combates.",
   gender: "Género", all: "Todos", women: "Mujeres", men: "Hombres", level: "Categoría", weightKg: "Peso, kg", name: "Nombre", kg: "kg",
   ofAll: "{n} de {all} judokas", nJudoka: "{n} judokas", clear: "Quitar filtros", noJudoka: "Ningún judoka coincide con estos filtros. Prueba otro peso u otra categoría.", everyone: "Ver a todos",
@@ -161,7 +161,7 @@ const es: Words = {
 const ka: Words = {
   site: "VBF x ძიუდოს ვიდეობიბლიოთეკა", skip: "გვერდის შიგთავსზე გადასვლა",
   judoka: "ძიუდოისტები", matches: "შეხვედრები", staff: "პერსონალი", settings: "პარამეტრები", signOut: "გასვლა",
-  blueJudogi: "ლურჯი ძიუდოგი", whiteJudogi: "თეთრი ძიუდოგი", darkTheme: "მუქი თემა", lightTheme: "ღია თემა",
+  darkTheme: "მუქი თემა", lightTheme: "ღია თემა",
   lead: "აირჩიეთ სპორტსმენი მისი შეხვედრების სანახავად.",
   gender: "სქესი", all: "ყველა", women: "ქალები", men: "კაცები", level: "ასაკი", weightKg: "წონა, კგ", name: "სახელი", kg: "კგ",
   ofAll: "{n} ძიუდოისტი {all}-დან", nJudoka: "{n} ძიუდოისტი", clear: "ფილტრების მოხსნა", noJudoka: "ამ ფილტრებით ძიუდოისტი ვერ მოიძებნა. სცადეთ სხვა წონა ან ასაკი.", everyone: "ყველას ჩვენება",

@@ -44,7 +44,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(-
 .hall::before { width: 3600px; height: 1500px; margin-left: -1800px; background: linear-gradient(#0000, var(--joint) 24%); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 1.500H240M120 0V120M0 121.500H240M1.500 120V240' stroke='%23000' stroke-width='4' fill='none'/%3E%3Cpath d='M0 0H120V120H0zM0 120H240V240H0z' fill-opacity='.22'/%3E%3C/svg%3E"); }
 .hall i { width: 1648px; height: 928px; margin: 136px 0 0 -824px; transform-origin: 50% -136px; background: radial-gradient(closest-side, var(--pool), #0000); }
 body:has(.login) .hall { display: none; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
+header { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 24px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
 nav, .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: italic 800 18px var(--display); font-stretch: 108%; color: var(--ink); text-decoration: none; }
 main { max-width: 1040px; margin: 0 auto; padding: 24px; }
@@ -85,16 +85,18 @@ nav a:hover { text-decoration: underline; }
 nav a[aria-current] { box-shadow: 0 3px var(--accent); }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 9; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
 .skip:focus { top: 8px; }
-.theme { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 12px 4px 8px; background: var(--card); font-size: 14px; line-height: 1.2; text-align: left; }
-.theme small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-/* The button wears the colour you would change into. */
-.theme .gi { fill: light-dark(#2a62c9, #fff); stroke: light-dark(#14387e, #8fa3c4); stroke-width: 1.5; stroke-linejoin: round; }
-.theme .line { fill: none; stroke: light-dark(#14387e, #8fa3c4); stroke-width: 1.5; }
-.theme .belt { fill: #11161f; }
+/* The light and dark switch stays quiet until it is pointed at. */
+.theme { position: relative; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); transition: color .2s, background .2s; }
+.theme:hover { background: var(--well); color: var(--ink); }
+.theme path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+:root[data-theme="dark"] .theme .gi { fill: color-mix(in srgb, currentColor 32%, #0000); }
+.theme span { position: absolute; z-index: 2; right: 0; top: calc(100% + 4px); padding: 5px 10px; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.3; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.theme:is(:hover, :focus-visible) span { opacity: 1; }
 .on-dark { display: none; }
 :root[data-theme="dark"] .on-dark { display: block; }
 :root[data-theme="dark"] .on-light { display: none; }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme .gi { fill: color-mix(in srgb, currentColor 32%, #0000); }
   :root:not([data-theme]) .on-dark { display: block; }
   :root:not([data-theme]) .on-light { display: none; }
 }
@@ -262,8 +264,7 @@ main:has(.login) { max-width: none; padding: 0; }
   .tile { height: 346px; }
   .art { height: 158px; } .art strong { font-size: 42px; left: 12px; top: 36px; } .art strong small { display: block; margin: 3px 0 0 3px; font-size: 14px; } .art > span { left: 12px; bottom: 12px; font-size: 14px; } .art .figure { height: 118px; right: -16px; } .art .photo { height: 132px; right: -18px; }
   .plate { padding: 10px 10px 0; } .plate h2 { font-size: 16px; } .plate .record { padding: 8px 8px 0; line-height: 1.35; } .record b { display: block; } .record b::after { content: none; }
-  nav { gap: 4px 12px; width: 100%; font-size: 15px; } nav button.link { font-size: 15px; } header { position: relative; } .theme { position: absolute; right: 16px; top: 9px; } .brand { padding-right: 56px; } nav a, nav button.link { min-height: 44px; display: flex; align-items: center; }
-  .theme { padding: 4px 6px; } .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  nav { gap: 4px 18px; width: 100%; } .theme { position: absolute; right: 16px; top: 9px; } .brand { padding-right: 56px; } nav a { min-height: 44px; display: flex; align-items: center; }
   .bouts a { grid-template-columns: 7.5em 1fr; }
 }
 /* Settings */
@@ -280,10 +281,12 @@ main:has(.login) { max-width: none; padding: 0; }
 .choices b::after { content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--field); border-radius: 50%; }
 .choices :checked ~ b { background: var(--accent); color: var(--on-accent); }
 .choices :checked ~ b::after { border-color: var(--on-accent); background: radial-gradient(var(--on-accent) 42%, #0000 46%); }
+.account { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding: 20px; border: 1px solid var(--rim); border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); }
+.account p { margin: 0; min-width: 0; overflow-wrap: anywhere; } .account button { flex: none; }
 /* A small copy of the hall in the colours of each theme. */
 .preview { display: flex; align-items: end; justify-content: center; gap: 8px; height: 118px; padding: 0 12px 14px; background: linear-gradient(100deg, var(--main), var(--bright) 60%, var(--spark)) 14px 16px / 74px 10px no-repeat, conic-gradient(from 160deg at 50% -10%, #0000, var(--beam) 20deg, #0000 40deg), radial-gradient(70% 80% at 0 30%, var(--glow-1), #0000), radial-gradient(60% 80% at 100% 70%, var(--warm), #0000), linear-gradient(var(--sky), var(--bg)); }
 .preview i { width: 40px; height: 54px; border: 1px solid var(--rim); background: var(--main); clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 84%, 50% 100%, 0 84%); }
 .preview i:nth-child(2) { background: var(--bright); height: 64px; } .preview i:nth-child(3) { background: var(--spark); }
 @media (max-width: 640px) { .choices fieldset { padding: 16px; } .choices fieldset > div { grid-template-columns: 1fr 1fr; } .choices b { font-size: 15px; padding: 8px 10px; } .preview { height: 92px; } .preview i { width: 34px; height: 42px; } .preview i:nth-child(2) { height: 50px; } }
 /* Solid colours for people who ask their device for less transparency. */
-@media (prefers-reduced-transparency: reduce) { header, .picker, .table, .bouts a, .choices fieldset { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
+@media (prefers-reduced-transparency: reduce) { header, .picker, .table, .bouts a, .choices fieldset, .account { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
