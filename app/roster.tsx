@@ -15,13 +15,16 @@ const GENDERS = [["", "All"], ["Female", "Women"], ["Male", "Men"]];
 const heaviest = (w: string) => Math.abs(Number(w)) + (w.startsWith("+") ? 0.5 : 0);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Leans a tile towards the pointer. */
+/** Leans a tile towards the pointer and moves the shine on its glass there. */
 function lean(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== "mouse" || calm()) return;
   const box = e.currentTarget.getBoundingClientRect();
+  const [x, y] = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
   const tile = e.currentTarget.firstElementChild as HTMLElement;
-  tile.style.setProperty("--ry", `${((e.clientX - box.left) / box.width - 0.5) * 6}deg`);
-  tile.style.setProperty("--rx", `${(0.5 - (e.clientY - box.top) / box.height) * 5}deg`);
+  tile.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+  tile.style.setProperty("--rx", `${(0.5 - y) * 9}deg`);
+  tile.style.setProperty("--mx", `${x * 100}%`);
+  tile.style.setProperty("--my", `${y * 100}%`);
 }
 function settle(e: PointerEvent<HTMLElement>) {
   (e.currentTarget.firstElementChild as HTMLElement).removeAttribute("style");
@@ -95,7 +98,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
                 <h2>{j.name}</h2>
                 <div className="record">
                   <div className="bar" aria-hidden="true">{Array.from({ length: j.won + j.lost }, (_, i) => <i key={i} className={i < j.won ? "win" : ""} />)}</div>
-                  {j.matches === 0 ? "No matches yet" : <><b>{j.matches} {j.matches === 1 ? "match" : "matches"}</b>, {j.won} won, {j.lost} lost</>}
+                  {j.matches === 0 ? "No matches yet" : <><b>{j.matches} {j.matches === 1 ? "match" : "matches"}</b> <span>{j.won} won, {j.lost} lost</span></>}
                 </div>
               </div>
             </Link>
