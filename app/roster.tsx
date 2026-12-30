@@ -88,7 +88,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
             {Object.values(picked).some(Boolean) && <button type="button" className="link" onClick={() => pick(NOTHING)}>Clear filters</button>}</p>
         </div>
       </div>
-      {shown.length === 0 ? <p className="none">No judoka fit these filters.</p> : (
+      {shown.length === 0 ? <p className="none">No judoka fit these filters. Try another weight class or level, or <button type="button" className="link" onClick={() => pick(NOTHING)}>show everyone</button>.</p> : (
         <ul className="tiles">{shown.map((j) => (
           <li key={j.id} data-level={j.level} style={{ viewTransitionName: `judoka-${j.id}` }} onPointerMove={lean} onPointerLeave={settle}>
             <Link href={`/athlete/${j.id}`} className={j.matches ? "tile" : "tile quiet"}>

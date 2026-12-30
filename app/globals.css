@@ -2,7 +2,7 @@
   color-scheme: light dark;
   /* Judogi blue, under the lights of a competition hall. */
   --bg: light-dark(#eaf0fa, #081433); --card: light-dark(#fff, #10204a); --line: light-dark(#d3deef, #29407d);
-  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#506088, #a8b9e2); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#1c4fb5, #a5c4ff); --lost: light-dark(#a3341f, #ffab94);
+  --ink: light-dark(#0d1f47, #f0f5ff); --muted: light-dark(#465680, #a8b9e2); --field: light-dark(#a7b6d3, #4d66a8); --blue: light-dark(#1c4fb5, #a5c4ff); --lost: light-dark(#a3341f, #ffab94);
   --accent: light-dark(#1747a6, #f2f6ff); --on-accent: light-dark(#fff, #0d1f47);
   --glass: light-dark(rgb(255 255 255 / .55), rgb(28 54 120 / .38)); --rim: light-dark(rgb(255 255 255 / .95), rgb(160 195 255 / .34)); --well: light-dark(rgb(38 88 190 / .09), rgb(120 160 255 / .13));
   --beam: light-dark(rgb(255 255 255 / .95), rgb(120 165 255 / .2));
@@ -33,9 +33,10 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent)
 .stack { display: grid; gap: 16px; max-width: 380px; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
 .filters label > * { width: 100%; }
-.table { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.table { overflow-x: auto; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--rim); border-radius: 14px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+tr :nth-child(2) { white-space: nowrap; }
 th { font-size: 14px; font-weight: 600; color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
 td button.main { background: var(--card); border-color: var(--field); color: var(--ink); }
@@ -49,6 +50,9 @@ dd { margin: 0; }
 .secret { margin-top: 12px; padding: 14px; background: var(--card); border: 1px solid var(--blue); border-radius: 8px; overflow-wrap: anywhere; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; }
+nav a[aria-current] { box-shadow: 0 3px var(--accent); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 9; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 8px; }
 .theme { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 12px 4px 8px; background: var(--card); font-size: 14px; line-height: 1.2; text-align: left; }
 .theme small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 /* The button wears the colour you would change into. */
@@ -70,17 +74,18 @@ main:has(.home) { max-width: none; padding: 0; }
 .mat { padding: 0 var(--side) 64px; }
 
 /* Each level is a colour of glass: --tint above, the denser --base behind the text, --hue for its edge and glow. */
-[data-level="Sub-Junior"] { --hue: light-dark(#14a071, #3df0ac); --tint: light-dark(rgb(20 160 113 / .88), rgb(18 190 130 / .55)); --base: light-dark(rgb(8 98 68 / .92), rgb(6 92 66 / .72)); --on: #fff; }
-[data-level="Cadet"] { --hue: light-dark(#e6552d, #ff7a4d); --tint: light-dark(rgb(232 84 42 / .9), rgb(255 88 38 / .66)); --base: light-dark(rgb(166 46 12 / .92), rgb(150 40 12 / .74)); --on: #fff; }
-[data-level="Junior"] { --hue: light-dark(#e09a10, #ffd257); --tint: light-dark(rgb(250 190 48 / .88), rgb(255 190 40 / .62)); --base: light-dark(rgb(236 164 24 / .9), rgb(140 92 4 / .74)); --on: light-dark(#271800, #fff); }
-[data-level="Senior"] { --hue: light-dark(#326be8, #6ea0ff); --tint: light-dark(rgb(48 106 236 / .88), rgb(56 118 255 / .62)); --base: light-dark(rgb(20 60 160 / .92), rgb(22 62 170 / .72)); --on: #fff; }
+[data-level="Sub-Junior"] { --hue: light-dark(#14a071, #3df0ac); --tint: light-dark(rgb(6 118 80 / .94), rgb(18 190 130 / .55)); --base: light-dark(rgb(8 98 68 / .92), rgb(6 92 66 / .72)); --on: #fff; }
+[data-level="Cadet"] { --hue: light-dark(#e6552d, #ff7a4d); --tint: light-dark(rgb(196 55 16 / .96), rgb(255 88 38 / .66)); --base: light-dark(rgb(166 46 12 / .92), rgb(150 40 12 / .74)); --on: #fff; }
+[data-level="Junior"] { --hue: light-dark(#e09a10, #ffd257); --tint: light-dark(rgb(250 190 48 / .88), rgb(178 118 6 / .66)); --base: light-dark(rgb(236 164 24 / .9), rgb(140 92 4 / .74)); --on: light-dark(#271800, #fff); }
+[data-level="Senior"] { --hue: light-dark(#326be8, #6ea0ff); --tint: light-dark(rgb(36 90 220 / .92), rgb(56 118 255 / .62)); --base: light-dark(rgb(20 60 160 / .92), rgb(22 62 170 / .72)); --on: #fff; }
 /* Three gender and five level choices make eight equal columns, so every edge below lines up. */
 .picker { display: grid; grid-template-columns: 3fr 5fr; gap: 20px 24px; padding: 24px; margin-bottom: 28px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--rim); border-radius: 14px; box-shadow: 0 18px 44px light-dark(rgb(30 66 140 / .14), rgb(0 0 0 / .35)), inset 0 1px 0 var(--rim); }
 .picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .picker legend, .picker label { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .picker label { margin: 0; gap: 8px; }
-.picker fieldset > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+.picker fieldset > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 .picker fieldset button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px; border: 0; border-radius: 4px; background: var(--well); color: var(--ink); font: 600 16px var(--display), sans-serif; transition: background .2s, color .2s; }
+.picker fieldset button:active { scale: .96; }
 .picker fieldset button:hover { background: var(--line); }
 .picker fieldset button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .picker small { font: 500 14px system-ui, sans-serif; opacity: .8; }
@@ -114,8 +119,9 @@ main:has(.home) { max-width: none; padding: 0; }
 .tile:hover::after { animation: run 1.8s linear infinite; }
 @keyframes run { to { --run: 360deg; } }
 /* The shine on the glass: a fixed streak, and a spot that follows the pointer. */
-.tile::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, -60%), rgb(255 255 255 / .42), #0000), linear-gradient(118deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 27%, #0000 27.300%, #0000 36%, rgb(255 255 255 / .1) 36.300%, #0000 48%); }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, -60%), rgb(255 255 255 / .42), #0000), linear-gradient(118deg, rgb(255 255 255 / .07), rgb(255 255 255 / .05) 27%, #0000 27.300%, #0000 36%, rgb(255 255 255 / .1) 36.300%, #0000 48%); }
 .tile:focus-visible { outline: none; }
+.tiles li:active .tile { scale: .97; }
 .art { position: relative; flex: none; height: 216px; }
 .art strong { position: absolute; left: 18px; top: 28px; font: 700 54px/1 var(--display), sans-serif; font-stretch: 75%; letter-spacing: -.02em; text-shadow: 0 0 22px color-mix(in srgb, var(--hue) 90%, transparent); }
 .art strong small { font: 500 16px/1 system-ui, sans-serif; letter-spacing: 0; }
@@ -144,7 +150,7 @@ main:has(.home) { max-width: none; padding: 0; }
 .athlete p { margin: 0; }
 ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 .bouts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.bouts a { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 2px 16px; align-items: center; min-height: 52px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); text-decoration: none; }
+.bouts a { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 2px 16px; align-items: center; min-height: 52px; padding: 10px 16px; border: 1px solid var(--rim); border-radius: 10px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); color: var(--ink); text-decoration: none; }
 .bouts a:hover { border-color: var(--blue); }
 .bouts small { font-size: 14px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .tile, .tile *, .tiles li, .picker * { transition: none !important; } .tile:hover .figure { transform: none; } .tile:hover::after { animation: none; } }
@@ -190,7 +196,8 @@ main:has(.login) { max-width: none; padding: 0; }
   .hero { padding-block: 24px 22px; }
   .picker { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; margin-bottom: 16px; }
   .picker .levels button { font-size: 13px; }
-  .picker .weights > div { grid-auto-columns: minmax(52px, 1fr); overflow-x: auto; margin-right: -16px; padding-right: 16px; }
+  .picker .weights > div { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .picker .weights button { height: 78px; font-size: 16px; } .weights i { bottom: 32px; height: calc(var(--share) * 22px); } .weights small { bottom: calc(35px + var(--share) * 22px); }
   .find { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; } .find p { gap: 0; flex-direction: column; align-items: end; justify-content: center; line-height: 1.2; } .find b { font-size: 20px; } .find button.link { min-height: 28px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
   .tile { height: 346px; }
@@ -201,4 +208,4 @@ main:has(.login) { max-width: none; padding: 0; }
   .bouts a { grid-template-columns: 7.5em 1fr; }
 }
 /* Solid colours for people who ask their device for less transparency. */
-@media (prefers-reduced-transparency: reduce) { header, .picker { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
+@media (prefers-reduced-transparency: reduce) { header, .picker, .table, .bouts a { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
