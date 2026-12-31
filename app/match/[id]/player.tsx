@@ -29,10 +29,12 @@ const tubeApi = () => (api ??= new Promise<TubeApi>((ready, fail) => {
   document.head.append(script);
 }));
 
-type Props = { id: number; clip: boolean; youtube: { id: string; start: number; end: number | null } | null; children: ReactNode };
+type Props = { id: number; clip: boolean; youtube: { id: string; start: number; end: number | null } | null; children: ReactNode; pager: ReactNode };
+/** Going to the next match keeps the lights as they were. */
+let lightsWereOff = false;
 
 /** The theatre: a screen, the house lights and one remote that works for our own clips and for YouTube. Times are counted from the start of the match. */
-export function Theatre({ id, clip, youtube, children }: Props) {
+export function Theatre({ id, clip, youtube, children, pager }: Props) {
   const w = useWords();
   const stage = useRef<HTMLElement>(null), video = useRef<HTMLVideoElement>(null), frame = useRef<HTMLIFrameElement>(null), glow = useRef<HTMLCanvasElement>(null);
   const tube = useRef<Tube>(null);
@@ -42,8 +44,9 @@ export function Theatre({ id, clip, youtube, children }: Props) {
   const [playing, setPlaying] = useState(false), [begun, setBegun] = useState(false);
   const [time, setTime] = useState(0), [length, setLength] = useState(0);
   const [speed, setSpeed] = useState(1), [error, setError] = useState("");
-  const [dark, setDark] = useState(false), [full, setFull] = useState(false), [canFull, setCanFull] = useState(false);
+  const [dark, setDark] = useState(() => lightsWereOff), [full, setFull] = useState(false), [canFull, setCanFull] = useState(false);
   const [idle, setIdle] = useState(false), [presses, setPresses] = useState(0);
+  useEffect(() => { lightsWereOff = dark; }, [dark]);
   const from = youtube?.start ?? 0;
 
   async function load() {
@@ -210,6 +213,7 @@ export function Theatre({ id, clip, youtube, children }: Props) {
             {canFull && <button type="button" onClick={press(fullScreen)} aria-label={full ? w.exitFull : w.fullScreen} title={full ? w.exitFull : w.fullScreen}><Icon name={full ? "small" : "full"} /></button>}
           </div>
         </div>
+        {pager}
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { clock, sql, type Match } from "@/lib/db";
+import { sql, type Match } from "@/lib/db";
 import { words } from "@/lib/prefs";
 import { storageReady } from "@/lib/r2";
 import { fill, term } from "@/lib/text";
@@ -16,13 +16,10 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
     select m.*, e.name as event, a.name as athlete, a.state
     from matches m join events e on e.id = m.event_id join athletes a on a.id = m.athlete_id where m.id = ${id}`;
   if (!m) notFound();
-  const others = await sql<Match[]>`select id, round, opponent, result from matches
-    where athlete_id = ${m.athlete_id} and event_id = ${m.event_id} order by contest_no nulls last, id`;
-  const youtube = m.youtube_id && `https://www.youtube.com/watch?v=${m.youtube_id}&t=${m.youtube_start ?? 0}s`;
-  const facts: [string, string | number | null][] = [
-    [w.event, term(w, m.event)], [w.time, clock(m.contest_seconds)],
-    [w.contest, m.contest_no], [w.mat, m.mat], [w.note, m.note],
-  ];
+  // The same order as on the athlete's shelves.
+  const all = await sql<Match[]>`select m.id, m.round, m.opponent from matches m join events e on e.id = m.event_id
+    where m.athlete_id = ${m.athlete_id} order by e.year desc, e.name, m.contest_no nulls last, m.youtube_start, m.id`;
+  const at = all.findIndex((o) => o.id === m.id);
   const clip = Boolean(m.video_key && storageReady);
   const title = (
     <>
@@ -31,25 +28,11 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
       <p className="muted">{term(w, m.round)}, {m.weight_class} {w.kg} {m.result && <b className={`result ${m.result === "Won" ? "won" : "lost"}`}>{term(w, m.result)}</b>}</p>
     </>
   );
-  return (
-    <>
-      {clip || m.youtube_id
-        ? <Theatre key={m.id} id={m.id} clip={clip} youtube={m.youtube_id ? { id: m.youtube_id, start: m.youtube_start ?? 0, end: m.youtube_end } : null}>{title}</Theatre>
-        : <div className="programme">{title}<p>{w.noVideoYet}</p></div>}
-      <div className="programme">
-        <p className="row links">
-          {clip && <a className="button" href={`/api/play/${m.id}?download=1`}>{w.downloadClip}</a>}
-          {youtube && <a className="button plain" href={youtube} target="_blank" rel="noreferrer">{w.openYoutube}</a>}
-        </p>
-        <dl className="facts">{facts.filter(([, v]) => v !== null && v !== "").map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <h2>{fill(w.atEvent, { name: m.athlete })}</h2>
-        <ul className="others">{others.map((o) => (
-          <li key={o.id}><Link href={`/match/${o.id}`} aria-current={o.id === m.id ? "true" : undefined}>
-            <span><b>{term(w, o.round)}</b> {o.opponent}</span>
-            {o.result && <b className={`result ${o.result === "Won" ? "won" : "lost"}`}>{term(w, o.result)}</b>}
-          </Link></li>
-        ))}</ul>
-      </div>
-    </>
-  );
+  const turn = (o: Match | undefined, label: string, rel: "prev" | "next") => o
+    ? <Link href={`/match/${o.id}`} rel={rel}><b>{label}</b><span>{term(w, o.round)}, {o.opponent}</span></Link>
+    : <span className="end" />;
+  const pager = all.length > 1 && <div className="pager" role="group" aria-label={w.matches}>{turn(all[at - 1], w.previousMatch, "prev")}{turn(all[at + 1], w.nextMatch, "next")}</div>;
+  return clip || m.youtube_id
+    ? <Theatre key={m.id} id={m.id} clip={clip} youtube={m.youtube_id ? { id: m.youtube_id, start: m.youtube_start ?? 0, end: m.youtube_end } : null} pager={pager}>{title}</Theatre>
+    : <>{title}<p>{w.noVideoYet}</p>{pager}</>;
 }
