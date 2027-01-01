@@ -29,6 +29,26 @@ const tubeApi = () => (api ??= new Promise<TubeApi>((ready, fail) => {
   document.head.append(script);
 }));
 
+/** A film reel that saves our own clip. Pressed, the reel spins and the arrow becomes a tick. */
+function Save({ id }: { id: number }) {
+  const w = useWords();
+  const [saved, setSaved] = useState(0);
+  useEffect(() => {
+    if (!saved) return;
+    const timer = setTimeout(() => setSaved(0), 2600);
+    return () => clearTimeout(timer);
+  }, [saved]);
+  return (
+    <a className="save" href={`/api/play/${id}?download=1`} aria-label={w.download} title={w.download} data-saved={saved > 0} onClick={() => setSaved((n) => n + 1)}>
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <g className="spool"><circle cx="22" cy="22" r="19" /><circle cx="22" cy="22" r="15.500" className="holes" /></g>
+        <path className="arrow" d="M22 13v13M16.500 21l5.500 5.500 5.500-5.500" /><path className="tray" d="M15.500 31h13" />
+        <path className="tick" d="M14.500 22.500l5.500 5.500 10-11" pathLength="1" />
+      </svg>
+    </a>
+  );
+}
+
 type Props = { id: number; clip: boolean; youtube: { id: string; start: number; end: number | null } | null; children: ReactNode; pager: ReactNode };
 /** Going to the next match keeps the lights as they were. */
 let lightsWereOff = false;
@@ -177,7 +197,7 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
       <div className="veil" onClick={() => setDark(false)} />
       <section className="stage" ref={stage} onPointerMove={wake} aria-label={w.video}>
         <i className="curtain" /><i className="curtain right" />
-        <div className="bill">{children}</div>
+        <div className="bill">{children}{clip && <Save id={id} />}</div>
         <div className="screen" data-playing={playing}>
           <canvas className="glow" ref={glow} width={32} height={18} aria-hidden="true" />
           {clip ? <>

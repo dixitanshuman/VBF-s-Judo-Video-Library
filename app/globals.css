@@ -403,8 +403,8 @@ main:has(.theatre) { max-width: none; padding: 0; }
 [data-clip="true"] .curtain { animation: open 1.5s .15s cubic-bezier(.6, 0, .2, 1) backwards; }
 @keyframes open { from { width: 50.500%; z-index: 3; } 99% { z-index: 3; } }
 [data-dark="true"] .curtain { opacity: 0; }
-.bill { width: var(--screen); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 20px; transition: opacity 1s; }
-.bill > * { margin: 0; } .bill h1 { grid-column: 1 / -1; grid-row: 2; font-size: clamp(20px, var(--screen) * .034, 28px); line-height: 1.15; } .bill .up a { color: var(--ink); }
+.bill { width: var(--screen); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 20px; transition: opacity 1s; }
+.bill > * { margin: 0; } .bill h1 { grid-column: 1 / 3; grid-row: 2; font-size: clamp(20px, var(--screen) * .034, 28px); line-height: 1.15; } .bill .up a { color: var(--ink); }
 .bill .muted { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .bill .result { align-self: center; font-size: 16px; box-shadow: none; }
 [data-dark="true"] .bill { opacity: 0; pointer-events: none; }
 .screen { position: relative; width: var(--screen); aspect-ratio: 16 / 9; }
@@ -431,6 +431,15 @@ main:has(.theatre) { max-width: none; padding: 0; }
 .reel input { appearance: none; width: 100%; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: linear-gradient(var(--bright), var(--bright)) 0 50% / var(--at) 6px no-repeat, linear-gradient(rgb(255 255 255 / .24), rgb(255 255 255 / .24)) 0 50% / 100% 6px no-repeat; cursor: pointer; }
 .reel input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .6); } .reel input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
 .led { position: absolute; left: 50%; top: 5px; width: 22px; height: 4px; margin-left: -11px; border-radius: 2px; background: #5a1512; animation: led .45s; } @keyframes led { from, 40% { background: #ff4a3a; box-shadow: 0 0 12px 2px #ff4a3a; } }
+/* The download button: a quiet film reel beside the title. */
+.save { grid-column: 3; grid-row: 1 / 3; display: block; width: 44px; height: 44px; border-radius: 50%; color: #f4f6fb; transition: background .2s; }
+.save svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.spool { transform-origin: 22px 22px; opacity: .6; transition: rotate .9s cubic-bezier(.3, .9, .3, 1), opacity .2s; } .spool circle { stroke-width: 1.4; } .spool .holes { stroke-width: 2.6; stroke-dasharray: .1 8.016; }
+.save .arrow { transition: opacity .2s, translate .3s; } .save .tick { stroke: #2fe39a; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+@media (hover: hover) { .save:hover { background: rgb(255 255 255 / .12); } .save:hover .spool { rotate: 120deg; opacity: 1; } .save:hover .arrow { animation: drop .9s ease-in-out infinite; } }
+@keyframes drop { 0% { translate: 0 -4px; opacity: 0; } 35%, 70% { translate: 0; opacity: 1; } 100% { translate: 0 4px; opacity: 0; } }
+.save:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.save[data-saved="true"] .spool { rotate: 1turn; opacity: 1; } .save[data-saved="true"] :is(.arrow, .tray) { opacity: 0; animation: none; } .save[data-saved="true"] .tick { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s .45s; }
 /* The only things below the remote: the athlete's match before this one and the one after it. */
 .pager { width: min(100% - 32px, 860px); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pager a { position: relative; display: grid; align-content: center; min-height: 52px; padding: 5px 20px 5px 46px; border: 1px solid rgb(255 255 255 / .2); border-radius: 14px; background: rgb(12 14 22 / .72); color: #f4f6fb; font-size: 14px; line-height: 1.3; text-decoration: none; transition: background .2s, border-color .2s; } .pager b { font-size: 16px; } .pager span { color: #c0c8da; }
@@ -447,12 +456,12 @@ main:has(.theatre) { max-width: none; padding: 0; }
 [data-idle="true"] .remote:focus-within:has(:focus-visible) { opacity: 1; translate: none; }
 @media (max-width: 860px), (max-height: 480px) { .remote .bulb { width: 46px; padding: 0; display: grid; } .bulb span { display: none; } .remote { gap: 6px 12px; padding-inline: 16px; } .speeds { gap: 4px; } .remote .speeds button { font-size: 14px; } }
 @media (max-width: 640px) {
-  .stage { --screen: 100%; gap: 12px; padding: 0 0 20px; } .stage { min-height: calc(100svh - 61px - 66px); } .bill { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 4px; } .bill h1 { grid-row: auto; font-size: 22px; } .pager { width: calc(100% - 16px); gap: 8px; } .pager a { min-height: 54px; padding: 4px 8px 4px 34px; } .pager b { font-size: 15px; } .pager span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pager a::before { left: 15px; } .pager a[rel="next"] { padding: 4px 34px 4px 8px; } .pager a[rel="next"]::before { right: 15px; }
+  .stage { --screen: 100%; gap: 12px; padding: 0 0 20px; } .stage { min-height: calc(100svh - 61px - 66px); } .bill { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr) auto; gap: 4px; } .bill .up { grid-column: 1 / -1; } .save { grid-column: 2; grid-row: 3; margin-block: -7px !important; } .bill h1 { grid-column: 1 / -1; grid-row: auto; font-size: 22px; } .pager { width: calc(100% - 16px); gap: 8px; } .pager a { min-height: 54px; padding: 4px 8px 4px 34px; } .pager b { font-size: 15px; } .pager span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pager a::before { left: 15px; } .pager a[rel="next"] { padding: 4px 34px 4px 8px; } .pager a[rel="next"]::before { right: 15px; }
   .screen :is(video, iframe) { border-radius: 0; }
   /* Two rows of keys: moving through the match, then the speeds. */
   .remote { width: calc(100% - 16px); grid-template-columns: minmax(0, 1fr) auto; gap: 8px 4px; padding: 10px 8px 12px; border-radius: 24px; }
   .keys { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; gap: 4px; } .keys button { width: 100%; max-width: 64px; } .keys button.go, .keys button.go:hover:not(:disabled) { width: 54px; height: 54px; }
   .house { gap: 4px; } .house button, .remote .bulb { width: 43px; } .speeds { grid-column: 1 / -1; grid-row: 3; } .remote .speeds button { height: 46px; }
 }
-@media (max-height: 480px) { .stage { --screen: min(100% - 32px, (100svh - 24px) * 16 / 9); } .bill { grid-template-columns: 1fr; } .remote { padding: 2px 14px 8px; } .reel input { height: 36px; min-height: 36px; } .keys button.go, .keys button.go:hover:not(:disabled) { width: 50px; height: 46px; border-radius: 23px; } .keys button { width: 42px; } .keys { gap: 5px; } .stage:fullscreen { --screen: min(100vw, (100vh - 108px) * 16 / 9); } [data-clip="true"] .stage:fullscreen .remote { bottom: 6px; } }
-@media (prefers-reduced-motion: reduce) { .curtain, .led, .stage::before { animation: none !important; } .veil, .stage::before, .curtain, .bill, .glow, .remote { transition: none !important; } }
+@media (max-height: 480px) { .stage { --screen: min(100% - 32px, (100svh - 24px) * 16 / 9); } .remote { padding: 2px 14px 8px; } .reel input { height: 36px; min-height: 36px; } .keys button.go, .keys button.go:hover:not(:disabled) { width: 50px; height: 46px; border-radius: 23px; } .keys button { width: 42px; } .keys { gap: 5px; } .stage:fullscreen { --screen: min(100vw, (100vh - 108px) * 16 / 9); } [data-clip="true"] .stage:fullscreen .remote { bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { .curtain, .led, .stage::before { animation: none !important; } .save * { animation: none !important; transition: none !important; } .veil, .stage::before, .curtain, .bill, .glow, .remote { transition: none !important; } }
