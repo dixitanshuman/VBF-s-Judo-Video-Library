@@ -197,7 +197,7 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
       <div className="veil" onClick={() => setDark(false)} />
       <section className="stage" ref={stage} onPointerMove={wake} aria-label={w.video}>
         <i className="curtain" /><i className="curtain right" />
-        <div className="bill">{children}{clip && <Save id={id} />}</div>
+        <div className="bill">{children}</div>
         <div className="screen" data-playing={playing}>
           <canvas className="glow" ref={glow} width={32} height={18} aria-hidden="true" />
           {clip ? <>
@@ -216,6 +216,7 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
               <input type="range" min={0} max={length || 1} step="any" value={Math.min(time, length || 1)} disabled={off} aria-label={w.position} aria-valuetext={`${clock(time)} / ${clock(length)}`}
                 style={{ "--at": `${length ? (Math.min(time, length) / length) * 100 : 0}%` } as CSSProperties} onChange={(e) => seek(+e.target.value)} />
               <span>{clock(length)}</span>
+              {clip && <Save id={id} />}
             </div>
             <div className="keys">
               <button type="button" disabled={off} onClick={press(() => seek(now() - 5))} aria-label={w.back5} title={w.back5}><Icon name="back" /><b>5</b></button>
