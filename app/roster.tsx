@@ -3,13 +3,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
-import { count as number, fill, term } from "@/lib/text";
+import { fill, term } from "@/lib/text";
 import { Picker } from "./picker";
 import { useWords } from "./words-context";
 
 export type Judoka = {
   id: number; name: string; state: string; gender: "Female" | "Male"; level: string; weight: string; photo: string | null;
-  matches: number; won: number; lost: number;
 };
 /** Several levels and weight classes can be picked together. An empty list means all of them. */
 type Picked = { gender: string; level: string[]; weight: string[]; name: string };
@@ -27,9 +26,8 @@ function lean(e: PointerEvent<HTMLElement>) {
   const box = e.currentTarget.getBoundingClientRect();
   const [x, y] = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
   const tile = e.currentTarget.firstElementChild as HTMLElement;
-  tile.style.setProperty("--ry", `${(x - 0.5) * 44}deg`);
-  tile.style.setProperty("--rx", `${(0.5 - y) * 26}deg`);
-  tile.style.setProperty("--dx", `${(0.5 - x) * 26}px`);
+  tile.style.setProperty("--ry", `${(x - 0.5) * 16}deg`);
+  tile.style.setProperty("--rx", `${(0.5 - y) * 22}deg`);
   tile.style.setProperty("--mx", `${x * 100}%`);
   tile.style.setProperty("--my", `${y * 100}%`);
 }
@@ -105,16 +103,10 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
       {shown.length === 0 ? <p className="none">{w.noJudoka} <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.everyone}</button></p> : (
         <ul className="tiles">{shown.map((j) => (
           <li key={j.id} data-level={j.level} style={{ viewTransitionName: `judoka-${j.id}` }} onPointerMove={lean} onPointerLeave={settle}>
-            <Link href={`/athlete/${j.id}`} className={j.matches ? "tile" : "tile quiet"}>
-              <div className="art"><strong>{j.weight}<small> {w.kg}</small></strong><span>{j.state}</span><Portrait id={j.id} photo={j.photo} /></div>
-              <div className="plate">
-                <p>{term(w, j.level)}</p>
-                <h2>{j.name}</h2>
-                <div className="record">
-                  <div className="bar" aria-hidden="true">{Array.from({ length: j.won + j.lost }, (_, i) => <i key={i} className={i < j.won ? "win" : ""} />)}</div>
-                  {j.matches === 0 ? w.noMatches : <><b>{number(w.nMatches, j.matches)}</b> <span>{number(w.nWon, j.won)}, {number(w.nLost, j.lost)}</span></>}
-                </div>
-              </div>
+            <Link href={`/athlete/${j.id}`} className="tile">
+              <span className="pic"><Portrait id={j.id} photo={j.photo} /></span>
+              <div><h2>{j.name}</h2><p>{[term(w, j.level), j.state].filter(Boolean).join(", ")}</p></div>
+              <strong>{j.weight}<small>{w.kg}</small></strong>
             </Link>
           </li>
         ))}</ul>
