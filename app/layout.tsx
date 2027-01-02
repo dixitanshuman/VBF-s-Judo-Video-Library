@@ -4,6 +4,7 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { prefs, words } from "@/lib/prefs";
 import logo from "./login/vbf-logo.png";
+import { KEEP_OFFER } from "./settings/keep-offer";
 import { NavLink } from "./nav-link";
 import { ThemeButton } from "./theme-button";
 import { WordsProvider } from "./words-context";
@@ -11,7 +12,7 @@ import "./globals.css";
 
 // "cover" lets the bottom menu sit clear of the bar that phones draw at the foot of the screen.
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
-export const generateMetadata = async () => ({ title: (await words()).site });
+export const generateMetadata = async () => ({ title: (await words()).site, icons: { icon: "/app/icon-192.png", apple: "/app/icon-512.png" } });
 // Saira draws the Latin letters and numbers. The others each cover one more script, and a browser downloads one only when the page uses it.
 const latin = Saira({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--latin", adjustFontFallback: false });
 const hindi = Anek_Devanagari({ subsets: ["devanagari"], axes: ["wdth"], variable: "--hindi", preload: false, adjustFontFallback: false });
@@ -27,6 +28,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   // Without data-theme the page follows the device's light or dark setting.
   return (
     <html lang={language} data-theme={mode === "auto" ? undefined : mode} data-palette={palette} className={fonts}>
+      <head><script dangerouslySetInnerHTML={{ __html: KEEP_OFFER }} /></head>
       <body><WordsProvider words={w}>
         <div className="hall" aria-hidden="true"><i /></div>
         <a href="#main" className="skip">{w.skip}</a>

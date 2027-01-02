@@ -4,7 +4,7 @@ import type { Language } from "./text";
 // People's names, state codes and match notes are shown as they were recorded.
 const en = {
   site: "VBF x Judo Video Library", skip: "Skip to the page",
-  judoka: "Judoka", matches: "Matches", staff: "Staff", settings: "Settings", signOut: "Sign out",
+  judoka: "Judoka", matches: "Matches", staff: "Staff", settings: "Settings", signOut: "Sign out", app: "The app", appLead: "Keep the library on your home screen and open it like any other app.", appMenu: "To install it, open your browser's menu (⋮) and choose “Add to Home screen” or “Install app”.", appDone: "Installed. You will find it on your home screen.", install: "Install",
   darkTheme: "Dark theme", lightTheme: "Light theme",
   lead: "Pick an athlete to watch their matches.",
   several: "pick one or more",
@@ -41,7 +41,7 @@ export type Words = typeof en;
 
 const hi: Words = {
   site: "VBF x जूडो वीडियो लाइब्रेरी", skip: "सीधे पेज पर जाएँ",
-  judoka: "जूडोका", matches: "मुकाबले", staff: "स्टाफ़", settings: "सेटिंग्स", signOut: "साइन आउट",
+  judoka: "जूडोका", matches: "मुकाबले", staff: "स्टाफ़", settings: "सेटिंग्स", signOut: "साइन आउट", app: "ऐप", appLead: "लाइब्रेरी को होम स्क्रीन पर रखें और किसी भी ऐप की तरह खोलें।", appMenu: "इंस्टॉल करने के लिए ब्राउज़र का मेनू (⋮) खोलें और “होम स्क्रीन पर जोड़ें” या “ऐप इंस्टॉल करें” चुनें।", appDone: "इंस्टॉल हो गया। यह आपकी होम स्क्रीन पर मिलेगा।", install: "इंस्टॉल करें",
   darkTheme: "डार्क थीम", lightTheme: "लाइट थीम",
   lead: "मुकाबले देखने के लिए खिलाड़ी चुनें।",
   several: "एक या ज़्यादा चुनें",
@@ -77,7 +77,7 @@ const hi: Words = {
 
 const gu: Words = {
   site: "VBF x જુડો વીડિયો લાઇબ્રેરી", skip: "સીધા પેજ પર જાઓ",
-  judoka: "જુડોકા", matches: "મુકાબલા", staff: "સ્ટાફ", settings: "સેટિંગ્સ", signOut: "સાઇન આઉટ",
+  judoka: "જુડોકા", matches: "મુકાબલા", staff: "સ્ટાફ", settings: "સેટિંગ્સ", signOut: "સાઇન આઉટ", app: "ઍપ", appLead: "લાઇબ્રેરીને હોમ સ્ક્રીન પર રાખો અને બીજી ઍપની જેમ ખોલો.", appMenu: "ઇન્સ્ટૉલ કરવા બ્રાઉઝરનું મેનૂ (⋮) ખોલો અને “હોમ સ્ક્રીન પર ઉમેરો” અથવા “ઍપ ઇન્સ્ટૉલ કરો” પસંદ કરો.", appDone: "ઇન્સ્ટૉલ થઈ ગઈ. તે તમારી હોમ સ્ક્રીન પર મળશે.", install: "ઇન્સ્ટૉલ કરો",
   darkTheme: "ડાર્ક થીમ", lightTheme: "લાઇટ થીમ",
   lead: "મુકાબલા જોવા માટે ખેલાડી પસંદ કરો.",
   several: "એક કે વધુ પસંદ કરો",
@@ -113,7 +113,7 @@ const gu: Words = {
 
 const ja: Words = {
   site: "VBF x 柔道ビデオライブラリー", skip: "本文へ移動",
-  judoka: "柔道家", matches: "試合", staff: "スタッフ", settings: "設定", signOut: "ログアウト",
+  judoka: "柔道家", matches: "試合", staff: "スタッフ", settings: "設定", signOut: "ログアウト", app: "アプリ", appLead: "ホーム画面に追加すると、ほかのアプリと同じように開けます。", appMenu: "インストールするには、ブラウザのメニュー（⋮）を開き、「ホーム画面に追加」または「アプリをインストール」を選んでください。", appDone: "インストールしました。ホーム画面から開けます。", install: "インストール",
   darkTheme: "ダークテーマ", lightTheme: "ライトテーマ",
   lead: "選手を選ぶと、試合を見られます。",
   several: "複数選べます",
@@ -149,7 +149,7 @@ const ja: Words = {
 
 const es: Words = {
   site: "VBF x Videoteca de Judo", skip: "Ir al contenido",
-  judoka: "Judokas", matches: "Combates", staff: "Personal", settings: "Ajustes", signOut: "Cerrar sesión",
+  judoka: "Judokas", matches: "Combates", staff: "Personal", settings: "Ajustes", signOut: "Cerrar sesión", app: "La aplicación", appLead: "Ten la videoteca en tu pantalla de inicio y ábrela como cualquier otra aplicación.", appMenu: "Para instalarla, abre el menú del navegador (⋮) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».", appDone: "Instalada. La encontrarás en tu pantalla de inicio.", install: "Instalar",
   darkTheme: "Tema oscuro", lightTheme: "Tema claro",
   lead: "Elige un judoka para ver sus combates.",
   several: "elige una o varias",
@@ -185,7 +185,7 @@ const es: Words = {
 
 const ka: Words = {
   site: "VBF x ძიუდოს ვიდეობიბლიოთეკა", skip: "გვერდის შიგთავსზე გადასვლა",
-  judoka: "ძიუდოისტები", matches: "შეხვედრები", staff: "პერსონალი", settings: "პარამეტრები", signOut: "გასვლა",
+  judoka: "ძიუდოისტები", matches: "შეხვედრები", staff: "პერსონალი", settings: "პარამეტრები", signOut: "გასვლა", app: "აპი", appLead: "დაამატეთ ბიბლიოთეკა მთავარ ეკრანზე და გახსენით, როგორც ნებისმიერი აპი.", appMenu: "დასაყენებლად გახსენით ბრაუზერის მენიუ (⋮) და აირჩიეთ „მთავარ ეკრანზე დამატება“ ან „აპის დაყენება“.", appDone: "დაყენებულია. იპოვით მთავარ ეკრანზე.", install: "დაყენება",
   darkTheme: "მუქი თემა", lightTheme: "ღია თემა",
   lead: "აირჩიეთ სპორტსმენი მისი შეხვედრების სანახავად.",
   several: "აირჩიეთ ერთი ან მეტი",

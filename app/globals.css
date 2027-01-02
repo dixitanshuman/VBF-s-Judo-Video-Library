@@ -348,6 +348,7 @@ main:has(.login) { max-width: none; padding: 0; }
 .choices :checked ~ b { background: var(--accent); color: var(--on-accent); }
 .choices :checked ~ b::after { border-color: var(--on-accent); background: radial-gradient(var(--on-accent) 42%, #0000 46%); }
 .account { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding: 20px; border: 1px solid var(--rim); border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); }
+.install img { flex: none; border-radius: 15px; box-shadow: 0 4px 12px rgb(0 0 0 / .3); } .install p { flex: 1; } .install + .account { margin-top: 16px; }
 .account p { margin: 0; min-width: 0; overflow-wrap: anywhere; } .account button { flex: none; }
 /* On a phone the athlete's page is tighter. The shelf itself is with the records of the competitions page, below. */
 @media (max-width: 640px) {
@@ -359,7 +360,8 @@ main:has(.login) { max-width: none; padding: 0; }
 .preview { display: flex; align-items: end; justify-content: center; gap: 8px; height: 118px; padding: 0 12px 14px; background: linear-gradient(100deg, var(--main), var(--bright) 60%, var(--spark)) 14px 16px / 74px 10px no-repeat, conic-gradient(from 160deg at 50% -10%, #0000, var(--beam) 20deg, #0000 40deg), radial-gradient(70% 80% at 0 30%, var(--glow-1), #0000), radial-gradient(60% 80% at 100% 70%, var(--warm), #0000), linear-gradient(var(--sky), var(--bg)); }
 .preview i { width: 40px; height: 54px; border: 1px solid var(--rim); background: var(--main); clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 84%, 50% 100%, 0 84%); }
 .preview i:nth-child(2) { background: var(--bright); height: 64px; } .preview i:nth-child(3) { background: var(--spark); }
-@media (max-width: 640px) { .choices fieldset { padding: 16px; } .choices fieldset > div { grid-template-columns: 1fr 1fr; } .choices b { min-height: 56px; font-size: 16px; padding: 8px 10px; } .preview { height: 92px; } .preview i { width: 34px; height: 42px; } .preview i:nth-child(2) { height: 50px; } }
+@media (max-width: 640px) { .install { flex-wrap: wrap; } .install p { flex-basis: 60%; } .install button { width: 100%; } .choices:lang(ka) b { font-size: 14px !important; }
+  .choices fieldset { padding: 16px; } .choices fieldset > div { grid-template-columns: 1fr 1fr; } .choices b { min-height: 56px; font-size: 16px; padding: 8px 10px; } .preview { height: 92px; } .preview i { width: 34px; height: 42px; } .preview i:nth-child(2) { height: 50px; } }
 /* Solid colours for people who ask their device for less transparency. */
 @media (prefers-reduced-transparency: reduce) { header::before, .picker, .table, .choices fieldset, .account { background: var(--card); } .tile { background: linear-gradient(var(--tint), var(--base)), var(--card); } }
 
