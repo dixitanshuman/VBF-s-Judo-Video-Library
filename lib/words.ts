@@ -193,7 +193,7 @@ const ka: Words = {
   ofAll: "{n} ძიუდოისტი {all}-დან", nJudoka: "{n} ძიუდოისტი", clear: "ფილტრების მოხსნა", noJudoka: "ამ ფილტრებით ძიუდოისტი ვერ მოიძებნა. სცადეთ სხვა წონა ან ასაკი.", everyone: "ყველას ჩვენება",
   nMatches: "{n} შეხვედრა|{n} შეხვედრა", nWon: "{n} მოგება|{n} მოგება", nLost: "{n} წაგება|{n} წაგება",
   "Sub-Junior": "სუბიუნიორი", Cadet: "კადეტი", Junior: "იუნიორი", Senior: "სენიორი",
-  Won: "მოგება", Lost: "წაგება", Final: "ფინალი", "Semi-final": "ნახევარფინალი", "Quarter-final": "მეოთხედფინალი", Bronze: "ბრინჯაო", Repechage: "რეპეშაჟი", roundN: "რაუნდი {n}",
+  Won: "მოგება", Lost: "წაგება", Final: "ფინალი", "Semi-final": "ნახევარ\u00adფინალი", "Quarter-final": "მეოთხედ\u00adფინალი", Bronze: "ბრინჯაო", Repechage: "რეპეშაჟი", roundN: "რაუნდი {n}",
   "Khelo India Youth Games": "ხელო ინდიის ახალგაზრდული თამაშები", "Sub Junior Nationals": "სუბიუნიორთა ეროვნული ჩემპიონატი",
   competitions: "ტურნირები", competitionLead: "აირჩიეთ ტურნირი და ნახეთ, როგორ იბრძოლეს ჩვენმა ძიუდოისტებმა.", matchesOfAll: "{n} შეხვედრა {all}-დან", showMatches: "შეხვედრების ჩვენება ({n})", athleteOrOpponent: "სპორტსმენი ან მეტოქე", gold: "ოქრო", silver: "ვერცხლი", bronze: "ბრინჯაო",
   allJudoka: "ყველა ძიუდოისტი", noneAdded: "{name}: შეხვედრები ჯერ არ დამატებულა.", savedClip: "შენახული ვიდეო", noVideo: "ვიდეო ჯერ არ არის",

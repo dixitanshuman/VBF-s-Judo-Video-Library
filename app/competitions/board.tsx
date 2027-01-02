@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
 import { count as number, fill, term } from "@/lib/text";
+import { columns } from "../athlete/[id]/shelf";
 import { Picker } from "../picker";
 import { heaviest, Portrait } from "../roster";
 import { useWords } from "../words-context";
@@ -110,7 +111,7 @@ export function Board({ competitions, bouts }: { competitions: Competition[]; bo
                         {best && <span className="medals"><span data-medal={best}><i aria-hidden="true" />{w[best]}</span></span>}</span>
                     </Link>
                     {/* Every bout is a record in its sleeve, the same as on the athlete's own shelf. */}
-                    <div className="rail"><ol className="way" style={{ "--n": own.length } as CSSProperties}>{own.map((b) => (
+                    <div className="rail"><ol className="way" style={{ "--n": own.length, "--cols": columns(own.length) } as CSSProperties}>{own.map((b) => (
                       <li key={b.id} data-medal={b.medal}><Link href={`/match/${b.id}`}>
                         <span className="disc" aria-hidden="true"><i>{b.weight}</i></span>
                         <span className="front">
