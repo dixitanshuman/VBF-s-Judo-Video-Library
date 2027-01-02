@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.vijayibharat.judolibrary",
+      "sha256_cert_fingerprints": ["F8:80:A1:28:54:B3:87:BC:BD:93:34:D6:DC:97:2B:9A:1B:88:11:87:F1:81:79:25:36:4E:6F:E8:F0:C5:59:3F"]
+    }
+  }
+]

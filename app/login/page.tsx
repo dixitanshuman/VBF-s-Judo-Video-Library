@@ -11,7 +11,7 @@ import logo from "./vbf-logo.png";
 
 const display = Archivo({ subsets: ["latin"], weight: "800" });
 
-async function signIn(_: State, form: FormData): Promise<State> {
+async function signIn(widget: boolean, _: State, form: FormData): Promise<State> {
   "use server";
   const w = await words();
   const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
@@ -27,11 +27,12 @@ async function signIn(_: State, form: FormData): Promise<State> {
     return { error: w.wrong };
   }
   await startSession(user.id);
-  redirect("/");
+  redirect(widget ? "/settings?widget=1" : "/");
 }
 
-export default async function Login() {
-  if (await currentUser()) redirect("/");
+export default async function Login({ searchParams }: { searchParams: Promise<{ widget?: string }> }) {
+  const widget = (await searchParams).widget === "1";
+  if (await currentUser()) redirect(widget ? "/settings?widget=1" : "/");
   const w = await words();
   return (
     <div className="login">
@@ -40,7 +41,7 @@ export default async function Login() {
         <img className="logo" src={logo.src} width={104} height={104} alt="Vijayi Bharat Gujarat" />
         <h1 className={display.className}>{w.site}</h1>
         <p>{w.signInLead}</p>
-        <ActionForm action={signIn} button={w.signIn} className="stack"><Fields /></ActionForm>
+        <ActionForm action={signIn.bind(null, widget)} button={w.signIn} className="stack"><Fields /></ActionForm>
         <p className="muted">{w.needAccount}</p>
       </section>
     </div>

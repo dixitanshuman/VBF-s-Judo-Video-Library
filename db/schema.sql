@@ -73,6 +73,13 @@ create table upload_keys (
   user_id int not null unique references users on delete cascade,
   created_at timestamptz not null default now()
 );
+-- Keys for the Android home screen widget. They can only read the list of matches.
+create table widget_keys (
+  token_hash text primary key,
+  user_id int not null references users on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index on widget_keys (user_id);
 create table login_failures (
   email text not null,
   ip text not null,

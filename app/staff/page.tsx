@@ -31,7 +31,10 @@ async function setActive(userId: number, active: boolean) {
   const me = await requireAdmin();
   if (me.id === userId) return;
   await sql`update users set active = ${active} where id = ${userId}`;
-  if (!active) await sql`delete from sessions where user_id = ${userId}`;
+  if (!active) {
+    await sql`delete from sessions where user_id = ${userId}`;
+    await sql`delete from widget_keys where user_id = ${userId}`;
+  }
   revalidatePath("/staff");
 }
 

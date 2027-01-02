@@ -19,6 +19,7 @@ async function accept(token: string, _: State, form: FormData): Promise<State> {
       if (invite.user_id) {
         await tx`update users set password_hash = ${hash} where id = ${invite.user_id}`;
         await tx`delete from sessions where user_id = ${invite.user_id}`;
+        await tx`delete from widget_keys where user_id = ${invite.user_id}`;
         return invite.user_id as number;
       }
       const [user] = await tx`insert into users (email, name, role, password_hash)
