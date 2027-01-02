@@ -31,6 +31,14 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       {widget && <Widget connect={connectWidget} />}
       <Choices now={await prefs()} />
       <Install />
+      {/* Only the admin sees the Android app until it has been tried on a real phone. */}
+      {user.role === "admin" && (
+        <section className="account install">
+          <img src="/app/icon-192.png" width={64} height={64} alt="" />
+          <p><b>{w.android}</b><br />{w.androidLead}</p>
+          <a className="button main" href="/app/vbf-judo-1.0.apk" download>{w.androidGet}</a>
+        </section>
+      )}
       <form action={signOut} className="account"><p><b>{user.name}</b><br />{user.email}</p><button>{w.signOut}</button></form>
     </>
   );

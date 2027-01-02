@@ -4,7 +4,7 @@ import type { Language } from "./text";
 // People's names, state codes and match notes are shown as they were recorded.
 const en = {
   site: "VBF x Judo Video Library", skip: "Skip to the page",
-  judoka: "Judoka", matches: "Matches", staff: "Staff", settings: "Settings", signOut: "Sign out", app: "The app", widget: "Home screen widget", widgetLead: "Connect it to your account to see the matches on your home screen. Anyone who sees the screen can read the names and results.", widgetConnect: "Connect the widget", widgetOpen: "Open the widget", appLead: "Keep the library on your home screen and open it like any other app.", appMenu: "To install it, open your browser's menu (⋮) and choose “Add to Home screen” or “Install app”.", appDone: "Installed. You will find it on your home screen.", install: "Install",
+  judoka: "Judoka", matches: "Matches", staff: "Staff", settings: "Settings", signOut: "Sign out", app: "The app", android: "Android app with the widget", androidLead: "Android will ask you to allow installs from your browser. If you already added the library from Chrome, remove that icon afterwards.", androidGet: "Download the Android app", widget: "Home screen widget", widgetLead: "Connect it to your account to see the matches on your home screen. Anyone who sees the screen can read the names and results.", widgetConnect: "Connect the widget", widgetOpen: "Open the widget", appLead: "Keep the library on your home screen and open it like any other app.", appMenu: "To install it, open your browser's menu (⋮) and choose “Add to Home screen” or “Install app”.", appDone: "Installed. You will find it on your home screen.", install: "Install",
   darkTheme: "Dark theme", lightTheme: "Light theme",
   lead: "Pick an athlete to watch their matches.",
   several: "pick one or more",
@@ -41,7 +41,7 @@ export type Words = typeof en;
 
 const hi: Words = {
   site: "VBF x जूडो वीडियो लाइब्रेरी", skip: "सीधे पेज पर जाएँ",
-  judoka: "जूडोका", matches: "मुकाबले", staff: "स्टाफ़", settings: "सेटिंग्स", signOut: "साइन आउट", app: "ऐप", widget: "होम स्क्रीन विजेट", widgetLead: "होम स्क्रीन पर मुकाबले देखने के लिए इसे अपने खाते से जोड़ें। स्क्रीन देखने वाला कोई भी व्यक्ति नाम और नतीजे पढ़ सकता है।", widgetConnect: "विजेट जोड़ें", widgetOpen: "विजेट खोलें", appLead: "लाइब्रेरी को होम स्क्रीन पर रखें और किसी भी ऐप की तरह खोलें।", appMenu: "इंस्टॉल करने के लिए ब्राउज़र का मेनू (⋮) खोलें और “होम स्क्रीन पर जोड़ें” या “ऐप इंस्टॉल करें” चुनें।", appDone: "इंस्टॉल हो गया। यह आपकी होम स्क्रीन पर मिलेगा।", install: "इंस्टॉल करें",
+  judoka: "जूडोका", matches: "मुकाबले", staff: "स्टाफ़", settings: "सेटिंग्स", signOut: "साइन आउट", app: "ऐप", android: "विजेट वाला Android ऐप", androidLead: "Android आपसे ब्राउज़र से इंस्टॉल करने की अनुमति माँगेगा। अगर आपने लाइब्रेरी पहले Chrome से जोड़ी थी, तो बाद में वह आइकन हटा दें।", androidGet: "Android ऐप डाउनलोड करें", widget: "होम स्क्रीन विजेट", widgetLead: "होम स्क्रीन पर मुकाबले देखने के लिए इसे अपने खाते से जोड़ें। स्क्रीन देखने वाला कोई भी व्यक्ति नाम और नतीजे पढ़ सकता है।", widgetConnect: "विजेट जोड़ें", widgetOpen: "विजेट खोलें", appLead: "लाइब्रेरी को होम स्क्रीन पर रखें और किसी भी ऐप की तरह खोलें।", appMenu: "इंस्टॉल करने के लिए ब्राउज़र का मेनू (⋮) खोलें और “होम स्क्रीन पर जोड़ें” या “ऐप इंस्टॉल करें” चुनें।", appDone: "इंस्टॉल हो गया। यह आपकी होम स्क्रीन पर मिलेगा।", install: "इंस्टॉल करें",
   darkTheme: "डार्क थीम", lightTheme: "लाइट थीम",
   lead: "मुकाबले देखने के लिए खिलाड़ी चुनें।",
   several: "एक या ज़्यादा चुनें",
@@ -77,7 +77,7 @@ const hi: Words = {
 
 const gu: Words = {
   site: "VBF x જુડો વીડિયો લાઇબ્રેરી", skip: "સીધા પેજ પર જાઓ",
-  judoka: "જુડોકા", matches: "મુકાબલા", staff: "સ્ટાફ", settings: "સેટિંગ્સ", signOut: "સાઇન આઉટ", app: "ઍપ", widget: "હોમ સ્ક્રીન વિજેટ", widgetLead: "હોમ સ્ક્રીન પર મુકાબલા જોવા માટે તેને તમારા ખાતા સાથે જોડો. સ્ક્રીન જોનાર કોઈ પણ વ્યક્તિ નામ અને પરિણામ વાંચી શકે છે.", widgetConnect: "વિજેટ જોડો", widgetOpen: "વિજેટ ખોલો", appLead: "લાઇબ્રેરીને હોમ સ્ક્રીન પર રાખો અને બીજી ઍપની જેમ ખોલો.", appMenu: "ઇન્સ્ટૉલ કરવા બ્રાઉઝરનું મેનૂ (⋮) ખોલો અને “હોમ સ્ક્રીન પર ઉમેરો” અથવા “ઍપ ઇન્સ્ટૉલ કરો” પસંદ કરો.", appDone: "ઇન્સ્ટૉલ થઈ ગઈ. તે તમારી હોમ સ્ક્રીન પર મળશે.", install: "ઇન્સ્ટૉલ કરો",
+  judoka: "જુડોકા", matches: "મુકાબલા", staff: "સ્ટાફ", settings: "સેટિંગ્સ", signOut: "સાઇન આઉટ", app: "ઍપ", android: "વિજેટવાળી Android ઍપ", androidLead: "Android બ્રાઉઝરમાંથી ઇન્સ્ટૉલ કરવાની પરવાનગી માગશે. જો તમે લાઇબ્રેરી પહેલાં Chrome માંથી ઉમેરી હોય, તો પછીથી તે આઇકન કાઢી નાખો.", androidGet: "Android ઍપ ડાઉનલોડ કરો", widget: "હોમ સ્ક્રીન વિજેટ", widgetLead: "હોમ સ્ક્રીન પર મુકાબલા જોવા માટે તેને તમારા ખાતા સાથે જોડો. સ્ક્રીન જોનાર કોઈ પણ વ્યક્તિ નામ અને પરિણામ વાંચી શકે છે.", widgetConnect: "વિજેટ જોડો", widgetOpen: "વિજેટ ખોલો", appLead: "લાઇબ્રેરીને હોમ સ્ક્રીન પર રાખો અને બીજી ઍપની જેમ ખોલો.", appMenu: "ઇન્સ્ટૉલ કરવા બ્રાઉઝરનું મેનૂ (⋮) ખોલો અને “હોમ સ્ક્રીન પર ઉમેરો” અથવા “ઍપ ઇન્સ્ટૉલ કરો” પસંદ કરો.", appDone: "ઇન્સ્ટૉલ થઈ ગઈ. તે તમારી હોમ સ્ક્રીન પર મળશે.", install: "ઇન્સ્ટૉલ કરો",
   darkTheme: "ડાર્ક થીમ", lightTheme: "લાઇટ થીમ",
   lead: "મુકાબલા જોવા માટે ખેલાડી પસંદ કરો.",
   several: "એક કે વધુ પસંદ કરો",
@@ -113,7 +113,7 @@ const gu: Words = {
 
 const ja: Words = {
   site: "VBF x 柔道ビデオライブラリー", skip: "本文へ移動",
-  judoka: "柔道家", matches: "試合", staff: "スタッフ", settings: "設定", signOut: "ログアウト", app: "アプリ", widget: "ホーム画面ウィジェット", widgetLead: "アカウントと接続すると、ホーム画面で試合を確認できます。画面を見た人は、名前と結果を読むことができます。", widgetConnect: "ウィジェットを接続", widgetOpen: "ウィジェットを開く", appLead: "ホーム画面に追加すると、ほかのアプリと同じように開けます。", appMenu: "インストールするには、ブラウザのメニュー（⋮）を開き、「ホーム画面に追加」または「アプリをインストール」を選んでください。", appDone: "インストールしました。ホーム画面から開けます。", install: "インストール",
+  judoka: "柔道家", matches: "試合", staff: "スタッフ", settings: "設定", signOut: "ログアウト", app: "アプリ", android: "ウィジェット付きAndroidアプリ", androidLead: "Androidから、ブラウザからのインストールを許可するか確認されます。Chromeから追加したアイコンがある場合は、あとで削除してください。", androidGet: "Androidアプリをダウンロード", widget: "ホーム画面ウィジェット", widgetLead: "アカウントと接続すると、ホーム画面で試合を確認できます。画面を見た人は、名前と結果を読むことができます。", widgetConnect: "ウィジェットを接続", widgetOpen: "ウィジェットを開く", appLead: "ホーム画面に追加すると、ほかのアプリと同じように開けます。", appMenu: "インストールするには、ブラウザのメニュー（⋮）を開き、「ホーム画面に追加」または「アプリをインストール」を選んでください。", appDone: "インストールしました。ホーム画面から開けます。", install: "インストール",
   darkTheme: "ダークテーマ", lightTheme: "ライトテーマ",
   lead: "選手を選ぶと、試合を見られます。",
   several: "複数選べます",
@@ -149,7 +149,7 @@ const ja: Words = {
 
 const es: Words = {
   site: "VBF x Videoteca de Judo", skip: "Ir al contenido",
-  judoka: "Judokas", matches: "Combates", staff: "Personal", settings: "Ajustes", signOut: "Cerrar sesión", app: "La aplicación", widget: "Widget de la pantalla de inicio", widgetLead: "Conéctalo a tu cuenta para ver los combates en la pantalla de inicio. Quien vea la pantalla podrá leer los nombres y los resultados.", widgetConnect: "Conectar el widget", widgetOpen: "Abrir el widget", appLead: "Ten la videoteca en tu pantalla de inicio y ábrela como cualquier otra aplicación.", appMenu: "Para instalarla, abre el menú del navegador (⋮) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».", appDone: "Instalada. La encontrarás en tu pantalla de inicio.", install: "Instalar",
+  judoka: "Judokas", matches: "Combates", staff: "Personal", settings: "Ajustes", signOut: "Cerrar sesión", app: "La aplicación", android: "Aplicación de Android con el widget", androidLead: "Android te pedirá permiso para instalar desde el navegador. Si ya añadiste la videoteca desde Chrome, elimina después ese icono.", androidGet: "Descargar la aplicación", widget: "Widget de la pantalla de inicio", widgetLead: "Conéctalo a tu cuenta para ver los combates en la pantalla de inicio. Quien vea la pantalla podrá leer los nombres y los resultados.", widgetConnect: "Conectar el widget", widgetOpen: "Abrir el widget", appLead: "Ten la videoteca en tu pantalla de inicio y ábrela como cualquier otra aplicación.", appMenu: "Para instalarla, abre el menú del navegador (⋮) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».", appDone: "Instalada. La encontrarás en tu pantalla de inicio.", install: "Instalar",
   darkTheme: "Tema oscuro", lightTheme: "Tema claro",
   lead: "Elige un judoka para ver sus combates.",
   several: "elige una o varias",
@@ -185,7 +185,7 @@ const es: Words = {
 
 const ka: Words = {
   site: "VBF x ძიუდოს ვიდეობიბლიოთეკა", skip: "გვერდის შიგთავსზე გადასვლა",
-  judoka: "ძიუდოისტები", matches: "შეხვედრები", staff: "პერსონალი", settings: "პარამეტრები", signOut: "გასვლა", app: "აპი", widget: "მთავარი ეკრანის ვიჯეტი", widgetLead: "დააკავშირეთ თქვენს ანგარიშთან, რომ შეხვედრები მთავარ ეკრანზე ნახოთ. ვინც ეკრანს დაინახავს, სახელებსა და შედეგებს წაიკითხავს.", widgetConnect: "ვიჯეტის დაკავშირება", widgetOpen: "ვიჯეტის გახსნა", appLead: "დაამატეთ ბიბლიოთეკა მთავარ ეკრანზე და გახსენით, როგორც ნებისმიერი აპი.", appMenu: "დასაყენებლად გახსენით ბრაუზერის მენიუ (⋮) და აირჩიეთ „მთავარ ეკრანზე დამატება“ ან „აპის დაყენება“.", appDone: "დაყენებულია. იპოვით მთავარ ეკრანზე.", install: "დაყენება",
+  judoka: "ძიუდოისტები", matches: "შეხვედრები", staff: "პერსონალი", settings: "პარამეტრები", signOut: "გასვლა", app: "აპი", android: "Android-ის აპი ვიჯეტით", androidLead: "Android მოგთხოვთ ბრაუზერიდან დაყენების ნებართვას. თუ ბიბლიოთეკა Chrome-იდან უკვე დაამატეთ, ის ხატულა შემდეგ წაშალეთ.", androidGet: "Android-ის აპის ჩამოტვირთვა", widget: "მთავარი ეკრანის ვიჯეტი", widgetLead: "დააკავშირეთ თქვენს ანგარიშთან, რომ შეხვედრები მთავარ ეკრანზე ნახოთ. ვინც ეკრანს დაინახავს, სახელებსა და შედეგებს წაიკითხავს.", widgetConnect: "ვიჯეტის დაკავშირება", widgetOpen: "ვიჯეტის გახსნა", appLead: "დაამატეთ ბიბლიოთეკა მთავარ ეკრანზე და გახსენით, როგორც ნებისმიერი აპი.", appMenu: "დასაყენებლად გახსენით ბრაუზერის მენიუ (⋮) და აირჩიეთ „მთავარ ეკრანზე დამატება“ ან „აპის დაყენება“.", appDone: "დაყენებულია. იპოვით მთავარ ეკრანზე.", install: "დაყენება",
   darkTheme: "მუქი თემა", lightTheme: "ღია თემა",
   lead: "აირჩიეთ სპორტსმენი მისი შეხვედრების სანახავად.",
   several: "აირჩიეთ ერთი ან მეტი",

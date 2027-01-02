@@ -7,4 +7,7 @@ const headers = [
 ];
 export default {
   redirects: async () => [{ source: "/people", destination: "/staff", permanent: false }],
-  poweredByHeader: false, headers: async () => [{ source: "/:path*", headers }] };
+  poweredByHeader: false, headers: async () => [
+    { source: "/:path*", headers },
+    { source: "/app/:file.apk", headers: [{ key: "Content-Type", value: "application/vnd.android.package-archive" }] },
+  ] };
