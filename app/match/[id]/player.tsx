@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Liquid } from "./liquid";
 import { useWords } from "../../words-context";
 
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -29,7 +30,7 @@ const tubeApi = () => (api ??= new Promise<TubeApi>((ready, fail) => {
   document.head.append(script);
 }));
 
-/** A film reel that saves our own clip. Pressed, the reel spins and the arrow becomes a tick. */
+/** A drop of liquid metal that saves our own clip. Pressed, it ripples and turns green, and the arrow becomes a tick. */
 function Save({ id }: { id: number }) {
   const w = useWords();
   const [saved, setSaved] = useState(0);
@@ -40,8 +41,8 @@ function Save({ id }: { id: number }) {
   }, [saved]);
   return (
     <a className="save" href={`/api/play/${id}?download=1`} aria-label={w.download} title={w.download} data-saved={saved > 0} onClick={() => setSaved((n) => n + 1)}>
+      <Liquid />
       <svg viewBox="0 0 44 44" aria-hidden="true">
-        <g className="spool"><circle cx="22" cy="22" r="19" /><circle cx="22" cy="22" r="15.500" className="holes" /></g>
         <path className="arrow" d="M22 13v13M16.500 21l5.500 5.500 5.500-5.500" /><path className="tray" d="M15.500 31h13" />
         <path className="tick" d="M14.500 22.500l5.500 5.500 10-11" pathLength="1" />
       </svg>
