@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import { count as number, fill, term } from "@/lib/text";
+import { Picker } from "./picker";
 import { useWords } from "./words-context";
 
 export type Judoka = {
@@ -15,7 +16,7 @@ type Picked = { gender: string; level: string[]; weight: string[]; name: string 
 const NOTHING: Picked = { gender: "", level: [], weight: [], name: "" };
 const LEVELS = ["Sub-Junior", "Cadet", "Junior", "Senior"];
 const GENDERS = [["", "all"], ["Female", "women"], ["Male", "men"]] as const;
-const heaviest = (w: string) => Math.abs(Number(w)) + (w.startsWith("+") ? 0.5 : 0);
+export const heaviest = (w: string) => Math.abs(Number(w)) + (w.startsWith("+") ? 0.5 : 0);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** On a phone the moving tiles would fly over the filter panel and the menu, so they change without moving. */
 const phone = () => matchMedia("(max-width: 640px)").matches;
@@ -66,30 +67,7 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
   const toggle = (key: "level" | "weight", value: string) =>
     pick({ [key]: picked[key].includes(value) ? picked[key].filter((v) => v !== value) : [...picked[key], value] });
 
-  // On a phone the filters are a panel that slides up from the bottom. On wider screens they are always in the page.
-  const [open, setOpen] = useState(false);
-  const mat = useRef<HTMLDivElement>(null), opener = useRef<HTMLButtonElement>(null), sheet = useRef<HTMLDivElement>(null);
-  function openFilters() {
-    flushSync(() => setOpen(true));
-    sheet.current?.focus();
-  }
-  function closeFilters() {
-    flushSync(() => setOpen(false));
-    opener.current?.focus({ preventScroll: true });
-    // A shorter list could leave the page scrolled past its end, so go back to the first tile.
-    if (mat.current && mat.current.getBoundingClientRect().top < 0) mat.current.scrollIntoView();
-  }
-  /** Keeps the Tab key inside the open panel, and closes it on Escape. */
-  function keys(e: KeyboardEvent<HTMLDivElement>) {
-    if (!open) return;
-    if (e.key === "Escape") closeFilters();
-    if (e.key !== "Tab") return;
-    const all = [...e.currentTarget.querySelectorAll("button")].filter((b) => b.offsetParent);
-    const [first, last] = [all[0], all[all.length - 1]];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet.current)) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-
+  const mat = useRef<HTMLDivElement>(null);
   const search = picked.name.trim().toLowerCase();
   const fits = (j: Judoka, skip?: keyof Picked) =>
     (!picked.gender || j.gender === picked.gender) &&
@@ -104,39 +82,26 @@ export function Roster({ judoka }: { judoka: Judoka[] }) {
 
   return (
     <div className="mat" ref={mat}>
-      {open && <div className="scrim" onClick={closeFilters} />}
-      <div className="picker">
-        <div className="sheet" ref={sheet} tabIndex={-1} data-open={open} onKeyDown={keys} {...(open && { role: "dialog", "aria-modal": true, "aria-label": w.filters })}>
-          <div className="sheet-top"><strong>{w.filters}</strong><button type="button" onClick={closeFilters} aria-label={w.close}>✕</button></div>
-          <fieldset className="sides"><legend>{w.gender}</legend><div>{GENDERS.map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={picked.gender === value} onClick={() => pick({ gender: value })}>{w[label]}</button>
-          ))}</div></fieldset>
-          <fieldset className="levels"><legend>{w.level} <small>{w.several}</small></legend><div>{["", ...LEVELS].map((l) => (
-            <button key={l} type="button" data-level={l} aria-pressed={l ? picked.level.includes(l) : !picked.level.length} onClick={() => (l ? toggle("level", l) : pick({ level: [] }))}>
-              {term(w, l) || w.all}<small aria-label={fill(w.nJudoka, { n: count("level", l) })}>{count("level", l)}</small>
+      <Picker mat={mat} chosen={chosen} clear={() => pick(NOTHING)} done={fill(w.showN, { n: shown.length })} tally={[w.ofAll, shown.length, judoka.length]}
+        search={{ id: "judoka-name", label: w.name, placeholder: w.searchName, value: picked.name, change: (name) => pick({ name }) }}>
+        <fieldset className="sides"><legend>{w.gender}</legend><div>{GENDERS.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={picked.gender === value} onClick={() => pick({ gender: value })}>{w[label]}</button>
+        ))}</div></fieldset>
+        <fieldset className="levels"><legend>{w.level} <small>{w.several}</small></legend><div>{["", ...LEVELS].map((l) => (
+          <button key={l} type="button" data-level={l} aria-pressed={l ? picked.level.includes(l) : !picked.level.length} onClick={() => (l ? toggle("level", l) : pick({ level: [] }))}>
+            {term(w, l) || w.all}<small aria-label={fill(w.nJudoka, { n: count("level", l) })}>{count("level", l)}</small>
+          </button>
+        ))}</div></fieldset>
+        <fieldset className="weights"><legend>{w.weightKg} <small>{w.several}</small></legend><div>
+          <button type="button" aria-pressed={!picked.weight.length} onClick={() => pick({ weight: [] })}><span>{w.all}</span></button>
+          {weights.map(({ kg, n }) => (
+            <button key={kg} type="button" data-empty={n === 0} aria-pressed={picked.weight.includes(kg)} style={{ "--share": n / most } as CSSProperties}
+              onClick={() => toggle("weight", kg)}>
+              <i /><small aria-label={fill(w.nJudoka, { n })}>{n}</small><span>{kg}</span>
             </button>
-          ))}</div></fieldset>
-          <fieldset className="weights"><legend>{w.weightKg} <small>{w.several}</small></legend><div>
-            <button type="button" aria-pressed={!picked.weight.length} onClick={() => pick({ weight: [] })}><span>{w.all}</span></button>
-            {weights.map(({ kg, n }) => (
-              <button key={kg} type="button" data-empty={n === 0} aria-pressed={picked.weight.includes(kg)} style={{ "--share": n / most } as CSSProperties}
-                onClick={() => toggle("weight", kg)}>
-                <i /><small aria-label={fill(w.nJudoka, { n })}>{n}</small><span>{kg}</span>
-              </button>
-            ))}
-          </div></fieldset>
-          <div className="sheet-end">
-            <button type="button" onClick={() => pick(NOTHING)} disabled={!chosen && !picked.name}>{w.clear}</button>
-            <button type="button" className="main" onClick={closeFilters}>{fill(w.showN, { n: shown.length })}</button>
-          </div>
-        </div>
-        <div className="find">
-          <label><span>{w.name}</span><input id="judoka-name" type="search" enterKeyHint="search" autoComplete="off" placeholder={w.searchName} value={picked.name} onChange={(e) => pick({ name: e.target.value })} /></label>
-          <button type="button" className="opener" ref={opener} onClick={openFilters} aria-expanded={open}>{w.filters}{chosen > 0 && <b>{chosen}</b>}</button>
-          <p role="status"><span>{w.ofAll.split(/(\{\w+\})/).map((t) => (t === "{n}" ? <b key={t}>{shown.length}</b> : t === "{all}" ? judoka.length : t))}</span>
-            {(chosen > 0 || picked.name) && <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.clear}</button>}</p>
-        </div>
-      </div>
+          ))}
+        </div></fieldset>
+      </Picker>
       {shown.length === 0 ? <p className="none">{w.noJudoka} <button type="button" className="link" onClick={() => pick(NOTHING)}>{w.everyone}</button></p> : (
         <ul className="tiles">{shown.map((j) => (
           <li key={j.id} data-level={j.level} style={{ viewTransitionName: `judoka-${j.id}` }} onPointerMove={lean} onPointerLeave={settle}>

@@ -34,6 +34,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           <Link href="/" className="brand"><img src={logo.src} width={40} height={40} alt="" />{w.site}</Link>
           {user && <nav>
             <NavLink href="/" paths={["/", "/athlete", "/match", "/matches"]} icon="judoka">{w.judoka}</NavLink>
+            <NavLink href="/competitions" paths={["/competitions"]} icon="cup">{w.competitions}</NavLink>
             {user.role === "admin" && <NavLink href="/staff" paths={["/staff"]} icon="staff">{w.staff}</NavLink>}
             <NavLink href="/settings" paths={["/settings"]} icon="settings">{w.settings}</NavLink>
           </nav>}

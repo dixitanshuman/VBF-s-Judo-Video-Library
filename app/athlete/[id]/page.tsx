@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { clock, sql, type Match } from "@/lib/db";
+import { clock, medal, sql, type Match } from "@/lib/db";
 import { words } from "@/lib/prefs";
 import { count, fill, term } from "@/lib/text";
 import { Portrait } from "../../roster";
@@ -22,7 +22,7 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
     id: m.id, round: term(w, m.round), opponent: m.opponent, result: term(w, m.result), weight: m.weight_class, time: clock(m.contest_seconds),
     outcome: m.result === "Won" ? "won" : m.result === "Lost" ? "lost" : "",
     // The sleeve takes the colour of the medal that the bout decided.
-    medal: m.round === "Final" ? (m.result === "Won" ? "gold" : m.result === "Lost" ? "silver" : "") : m.round === "Bronze" && m.result === "Won" ? "bronze" : "",
+    medal: medal(m),
   });
   const tally = (of: Match[]) => [count(w.nMatches, of.length), ...(["Won", "Lost"] as const).map((r) => count(r === "Won" ? w.nWon : w.nLost, of.filter((m) => m.result === r).length))].join(", ");
   return (

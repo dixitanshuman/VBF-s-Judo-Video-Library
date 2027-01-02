@@ -12,3 +12,7 @@ export type Match = {
 
 export const clock = (s: number | null) =>
   s == null ? "" : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+
+/** The medal that a bout decided, if it did. */
+export const medal = (m: Pick<Match, "round" | "result">) =>
+  m.round === "Final" ? (m.result === "Won" ? "gold" : m.result === "Lost" ? "silver" : "") : m.round === "Bronze" && m.result === "Won" ? "bronze" : "";
