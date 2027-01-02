@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Liquid } from "./liquid";
+import { Turntable } from "./turntable";
 import { useWords } from "../../words-context";
 
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -60,6 +61,8 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
   const stage = useRef<HTMLElement>(null), video = useRef<HTMLVideoElement>(null), frame = useRef<HTMLIFrameElement>(null), glow = useRef<HTMLCanvasElement>(null);
   const tube = useRef<Tube>(null);
   const lastLoad = useRef(0), sleep = useRef(0);
+  /** While the record is held: the moment to show next, if the match was playing, and when YouTube was last asked to jump. */
+  const held = useRef<{ want: number; resume: boolean; asked: number } | null>(null);
   const [src, setSrc] = useState("");
   const [state, setState] = useState<"loading" | "ready" | "plain">("loading");
   const [playing, setPlaying] = useState(false), [begun, setBegun] = useState(false);
@@ -120,7 +123,7 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
     // The match is a short part of a day-long stream, so stop at its end and go back to its start.
     const tick = setInterval(() => {
       const t = tube.current?.getCurrentTime();
-      if (t === undefined) return;
+      if (t === undefined || held.current) return;
       if (youtube.end && t >= youtube.end) { tube.current!.pauseVideo(); tube.current!.seekTo(from, true); setTime(0); }
       else setTime(Math.max(0, t - from));
     }, 200);
@@ -139,6 +142,21 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
     else if (playing) tube.current?.pauseVideo(); else tube.current?.playVideo();
   };
   const step = (s: number) => { video.current?.pause(); seek(now() + s); };
+  const drag = (t: number) => {
+    const v = video.current;
+    if (!held.current) { held.current = { want: t, resume: playing, asked: 0 }; if (v) v.pause(); else tube.current?.pauseVideo(); }
+    const h = held.current;
+    h.want = t; setTime(t);
+    // One jump at a time, or the picture would stand still until the hand stops. The next one starts when this one is shown.
+    if (v) { if (!v.seeking) v.currentTime = t; }
+    else if (Date.now() - h.asked > 250) { h.asked = Date.now(); tube.current?.seekTo(from + t, true); }
+  };
+  const drop = (t: number) => {
+    const resume = held.current?.resume;
+    held.current = null;
+    seek(t);
+    if (resume) { if (video.current) video.current.play().catch(() => {}); else tube.current?.playVideo(); }
+  };
   const pick = (s: number) => {
     setSpeed(s);
     if (video.current) video.current.defaultPlaybackRate = video.current.playbackRate = s; else tube.current?.setPlaybackRate(s);
@@ -203,8 +221,8 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
           <canvas className="glow" ref={glow} width={32} height={18} aria-hidden="true" />
           {clip ? <>
             <video ref={video} playsInline preload="metadata" onError={onError} onClick={() => { if (!(full && idle)) toggle(); wake(); }}
-              onPlay={() => { setPlaying(true); setBegun(true); }} onPause={() => setPlaying(false)} onSeeked={() => { const v = video.current!; glow.current?.getContext("2d")?.drawImage(v, 0, 0, 32, 18); }}
-              onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} onDurationChange={(e) => setLength(e.currentTarget.duration || 0)} />
+              onPlay={() => { setPlaying(true); setBegun(true); }} onPause={() => setPlaying(false)} onSeeked={() => { const v = video.current!; glow.current?.getContext("2d")?.drawImage(v, 0, 0, 32, 18); const h = held.current; if (h && Math.abs(h.want - v.currentTime) > 0.02) v.currentTime = h.want; }}
+              onTimeUpdate={(e) => { if (!held.current) setTime(e.currentTarget.currentTime); }} onDurationChange={(e) => setLength(e.currentTarget.duration || 0)} />
             {!begun && length > 0 && <button type="button" className="begin" onClick={press(toggle)} aria-label={w.play}><Icon name="play" /></button>}
           </> : src && <iframe key={src} ref={frame} title={w.onYoutube} src={src} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen />}
         </div>
@@ -212,6 +230,7 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
         <div className="remote" role="group" aria-label={w.controls}>
           <i className="led" key={presses} />
           {state !== "plain" && <>
+            <Turntable playing={playing} off={off} time={time} length={length} speed={speed} label={playing ? w.pause : w.play} hint={w.turnRecord} now={now} toggle={press(toggle)} drag={drag} drop={drop} />
             <div className="reel">
               <span>{clock(time)}</span>
               <input type="range" min={0} max={length || 1} step="any" value={Math.min(time, length || 1)} disabled={off} aria-label={w.position} aria-valuetext={`${clock(time)} / ${clock(length)}`}
@@ -222,12 +241,11 @@ export function Theatre({ id, clip, youtube, children, pager }: Props) {
             <div className="keys">
               <button type="button" disabled={off} onClick={press(() => seek(now() - 5))} aria-label={w.back5} title={w.back5}><Icon name="back" /><b>5</b></button>
               {clip && <button type="button" disabled={off} onClick={press(() => step(-0.04))} aria-label={w.previousFrame} title={w.previousFrame}><Icon name="previous" /></button>}
-              <button type="button" className="go" disabled={off} onClick={press(toggle)} aria-label={playing ? w.pause : w.play} title={playing ? w.pause : w.play}><Icon name={playing ? "pause" : "play"} /></button>
               {clip && <button type="button" disabled={off} onClick={press(() => step(0.04))} aria-label={w.nextFrame} title={w.nextFrame}><Icon name="next" /></button>}
               <button type="button" disabled={off} onClick={press(() => seek(now() + 5))} aria-label={w.forward5} title={w.forward5}><Icon name="forward" /><b>5</b></button>
             </div>
             <div className="speeds" role="group" aria-label={w.speed}>
-              {SPEEDS.map((s) => <button key={s} type="button" disabled={off} aria-pressed={speed === s} onClick={press(() => pick(s))}>{s}×</button>)}
+              {SPEEDS.map((s) => <button key={s} type="button" disabled={off} aria-pressed={speed === s} onClick={press(() => pick(s))}>{s}<span>×</span></button>)}
             </div>
           </>}
           <div className="house">
