@@ -3,9 +3,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
 import { count as number, fill, term } from "@/lib/text";
-import { columns } from "../athlete/[id]/shelf";
 import { Picker } from "../picker";
 import { heaviest, Portrait } from "../roster";
+import { Spines } from "../spines";
 import { useWords } from "../words-context";
 
 export type Competition = { slug: string; name: string; year: number };
@@ -110,16 +110,11 @@ export function Board({ competitions, bouts }: { competitions: Competition[]; bo
                       <span><b>{a.athlete}</b><span>{[...new Set(own.map((b) => `${b.weight} ${w.kg}`)), term(w, a.level), a.state].filter(Boolean).join(", ")}</span>
                         {best && <span className="medals"><span data-medal={best}><i aria-hidden="true" />{w[best]}</span></span>}</span>
                     </Link>
-                    {/* Every bout is a record in its sleeve, the same as on the athlete's own shelf. */}
-                    <div className="rail"><ol className="way" style={{ "--n": own.length, "--cols": columns(own.length) } as CSSProperties}>{own.map((b) => (
-                      <li key={b.id} data-medal={b.medal}><Link href={`/match/${b.id}`}>
-                        <span className="disc" aria-hidden="true"><i>{b.weight}</i></span>
-                        <span className="front">
-                          <span className="end">{b.result && <b className={`result ${b.result === "Won" ? "won" : "lost"}`}>{term(w, b.result)}</b>}{b.time && <span className="clock"><span className="unseen">{w.time}: </span>{b.time}</span>}</span>
-                          <strong>{term(w, b.round)}</strong><span>{b.opponent}</span>
-                        </span>
-                      </Link></li>
-                    ))}</ol></div>
+                    {/* The same records as on the athlete's own shelf. */}
+                    <Spines bouts={own.map((b) => ({
+                      id: b.id, round: term(w, b.round), opponent: b.opponent, result: term(w, b.result), outcome: b.result === "Won" ? "won" : b.result === "Lost" ? "lost" : "",
+                      medal: b.medal, weight: b.weight, time: b.time,
+                    }))} />
                   </li>
                 );
               })}</ul>

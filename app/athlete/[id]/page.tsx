@@ -5,7 +5,7 @@ import { clock, medal, sql, type Match } from "@/lib/db";
 import { words } from "@/lib/prefs";
 import { count, fill, term } from "@/lib/text";
 import { Portrait } from "../../roster";
-import { Shelf, type Bout } from "./shelf";
+import { Spines, type Spine } from "../../spines";
 
 export default async function Athlete({ params }: { params: Promise<{ id: string }> }) {
   await requireUser();
@@ -18,10 +18,10 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
     select m.*, e.name as event from matches m join events e on e.id = m.event_id
     where m.athlete_id = ${id} order by e.year desc, e.name, m.contest_no nulls last, m.youtube_start, m.id`;
   const events = [...new Set(matches.map((m) => m.event))];
-  const bout = (m: Match): Bout => ({
+  const bout = (m: Match): Spine => ({
     id: m.id, round: term(w, m.round), opponent: m.opponent, result: term(w, m.result), weight: m.weight_class, time: clock(m.contest_seconds),
     outcome: m.result === "Won" ? "won" : m.result === "Lost" ? "lost" : "",
-    // The sleeve takes the colour of the medal that the bout decided.
+    // The record takes the colour of the medal that the bout decided.
     medal: medal(m),
   });
   const tally = (of: Match[]) => [count(w.nMatches, of.length), ...(["Won", "Lost"] as const).map((r) => count(r === "Won" ? w.nWon : w.nLost, of.filter((m) => m.result === r).length))].join(", ");
@@ -37,12 +37,11 @@ export default async function Athlete({ params }: { params: Promise<{ id: string
         </div>
       </div>
       {matches.length === 0 && <div className="cabinet"><p className="empty">{fill(w.noneAdded, { name: a.name })}</p></div>}
-      {matches.length > 0 && <p className="touch-only">{w.shelfHint}</p>}
       {events.map((event, i) => {
         const bouts = matches.filter((m) => m.event === event);
         return (
           <section key={event} aria-labelledby={`event-${i}`}>
-            <div className="cabinet"><Shelf bouts={bouts.map(bout)} /></div>
+            <div className="cabinet"><Spines bouts={bouts.map(bout)} /></div>
             <h2 id={`event-${i}`} className="plaque">{term(w, event)}<small>{tally(bouts)}</small></h2>
           </section>
         );

@@ -79,7 +79,6 @@ td.num { font-variant-numeric: tabular-nums; }
 .up a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .up a::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2px 2px; rotate: 45deg; }
 .up { margin: -8px 0 8px; }
 .button.plain { background: var(--well); color: var(--ink); box-shadow: inset 0 0 0 1px var(--field); }
-.touch-only { display: none; } @media (hover: none) { .touch-only { display: block; color: var(--muted); } }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 6px; background: var(--main); color: #fff; font-weight: 600; text-decoration: none; }
 dt { color: var(--muted); }
 dd { margin: 0; }
@@ -206,50 +205,33 @@ main:has(.career) { max-width: 1240px; }
 .athlete .figure { position: absolute; left: 50%; bottom: 14px; height: 160px; width: auto; transform: translateX(-50%); } .athlete .photo { height: 178px; mask-image: linear-gradient(#000 80%, #0000); }
 .athlete h1 { font-size: clamp(30px, 4.6vw, 60px); font-weight: 900; font-stretch: 118%; line-height: 1.08; margin-bottom: 8px; overflow-wrap: anywhere; }
 .athlete p { margin: 0; font-size: 18px; }
-/* A cabinet of records. Its boards are painted once per row, so any number of bouts gets a shelf. */
-.cabinet { --row: 296px; container-type: inline-size; position: relative; padding: 0 18px; overflow-x: clip; border: 1px solid var(--rim); border-bottom: 0; border-radius: 16px 16px 4px 4px; background: radial-gradient(70% 90% at 50% 0, var(--beam), #0000), linear-gradient(light-dark(rgb(255 255 255 / .5), rgb(0 0 0 / .34)), light-dark(rgb(255 255 255 / .28), rgb(0 0 0 / .5))); box-shadow: inset 0 22px 40px -22px light-dark(rgb(20 40 90 / .4), #000), inset 16px 0 26px -20px light-dark(rgb(20 40 90 / .5), #000), inset -16px 0 26px -20px light-dark(rgb(20 40 90 / .5), #000), 0 26px 50px light-dark(rgb(30 50 100 / .2), rgb(0 0 0 / .4)); }
+/* A cabinet of records.  */
+.cabinet { position: relative; padding: 34px 30px 0; overflow-x: clip; border: 1px solid var(--rim); border-bottom: 0; border-radius: 16px 16px 4px 4px; background: radial-gradient(70% 90% at 50% 0, var(--beam), #0000), linear-gradient(light-dark(rgb(255 255 255 / .5), rgb(0 0 0 / .34)), light-dark(rgb(255 255 255 / .28), rgb(0 0 0 / .5))); box-shadow: inset 0 22px 40px -22px light-dark(rgb(20 40 90 / .4), #000), inset 16px 0 26px -20px light-dark(rgb(20 40 90 / .5), #000), inset -16px 0 26px -20px light-dark(rgb(20 40 90 / .5), #000), 0 26px 50px light-dark(rgb(30 50 100 / .2), rgb(0 0 0 / .4)); }
 .career section { margin-bottom: 44px; }
-.shelf { --size: 208px; list-style: none; margin: 0 -18px; padding: 0 18px; display: grid; --pitch: min(var(--size) + 30px, (100cqw - 30px - var(--size)) / var(--gaps)); grid-auto-flow: column; grid-auto-columns: var(--pitch); grid-template-rows: var(--row); justify-content: center; padding-right: calc(18px + var(--size) - var(--pitch));
-  background: linear-gradient(#0000 calc(var(--row) - 44px), light-dark(rgb(20 40 90 / .2), rgb(0 0 0 / .55)) calc(var(--row) - 26px), color-mix(in oklab, var(--bright) 80%, #fff) calc(var(--row) - 26px) calc(var(--row) - 24px), color-mix(in oklab, var(--main) 72%, var(--bg)) calc(var(--row) - 24px), color-mix(in oklab, var(--main) 38%, #000) calc(var(--row) - 5px), #0000 calc(var(--row) - 5px)) 0 0 / 100% var(--row); }
-.shelf li { position: relative; padding-top: 62px; }
-.shelf a { position: relative; display: block; width: var(--size); height: var(--size); perspective: 900px; color: #fff; text-decoration: none; }
-.shelf a:focus-visible { outline: none; } .shelf a:focus-visible .sleeve { outline: 3px solid var(--ink); outline-offset: 4px; }
-/* Every sleeve has the same design in the theme's colour. A bout that decided a medal is gold, silver or bronze. */
-:is(.shelf li, .way li, .single) { --a: var(--main); --b: color-mix(in oklab, var(--main) 55%, #000); --c: var(--bright); }
-:is(.shelf li, .way li, .single)[data-medal="gold"] { --a: #a87400; --b: #5d3c00; --c: #ffd257; }
-:is(.shelf li, .way li, .single)[data-medal="silver"] { --a: #66707f; --b: #343b47; --c: #dfe6f0; }
-:is(.shelf li, .way li, .single)[data-medal="bronze"] { --a: #a2562a; --b: #572809; --c: #f0a578; }
-.sleeve { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
-.front, .back { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 16px; border-radius: 4px; backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), inset 7px 0 8px -6px rgb(255 255 255 / .4), 0 10px 20px rgb(0 0 0 / .35); }
+/* Every cover has the same design in the theme's colour. A bout that decided a medal is gold, silver or bronze. */
+:is(.spines li, .single) { --a: var(--main); --b: color-mix(in oklab, var(--main) 55%, #000); --c: var(--bright); }
+:is(.spines li, .single)[data-medal="gold"] { --a: #a87400; --b: #5d3c00; --c: #ffd257; }
+:is(.spines li, .single)[data-medal="silver"] { --a: #66707f; --b: #343b47; --c: #dfe6f0; }
+:is(.spines li, .single)[data-medal="bronze"] { --a: #a2562a; --b: #572809; --c: #f0a578; }
+.front { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), inset 7px 0 8px -6px rgb(255 255 255 / .4), 0 10px 20px rgb(0 0 0 / .35); }
 .front { background: linear-gradient(112deg, rgb(255 255 255 / .2), #0000 30% 62%, rgb(255 255 255 / .1)), linear-gradient(#0000 var(--from, 35%), var(--b) var(--to, 78%)), var(--art), linear-gradient(150deg, var(--a), var(--b)); }
-:is(.shelf li, .way li, .single) { --line-c: color-mix(in srgb, var(--c) 62%, #0000); --art: repeating-radial-gradient(circle at 84% 22%, var(--line-c) 0 3px, #0000 3px 15px); }
+:is(.spines li, .single) { --line-c: color-mix(in srgb, var(--c) 62%, #0000); --art: repeating-radial-gradient(circle at 84% 22%, var(--line-c) 0 3px, #0000 3px 15px); }
 /* Won and lost: green and red, with a tick or a cross for people who don't see the difference. */
 .result { align-self: start; display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 4px; background: #e8ecf5; color: #10131c; font: italic 900 19px/1.15 var(--display); font-stretch: 108%; box-shadow: 0 4px 12px rgb(0 0 0 / .35); }
 .result.won { background: #2fe39a; color: #00301d; } .result.lost { background: #ff5b4a; color: #2b0400; }
 .result.won::before { content: "\2713" / ""; } .result.lost::before { content: "\2715" / ""; }
-/* On a full shelf the words stay in the part of the cover that the next one leaves free. */
 .front > * { max-width: calc(var(--pitch) - 24px); } .front .result { font-size: min(19px, var(--pitch) * .15); }
-.front strong { margin-top: auto; font: italic 900 min(29px, var(--pitch) * .155)/1.02 var(--display); font-stretch: 112%; text-wrap: balance; } .shelf:lang(ka) .front strong { font-size: 17.500px; line-height: 1.2; } .shelf:is(:lang(hi), :lang(gu)) .front strong { line-height: 1.2; }
-.shelf .clock { display: none; } .front > span { margin-top: 6px; font-size: 14px; line-height: 1.25; }
-.back { transform: rotateY(180deg); padding: 10px 13px 9px; background: linear-gradient(250deg, rgb(255 255 255 / .12), #0000 40%), linear-gradient(150deg, var(--a), var(--b) 60%); font-size: 14px; line-height: 1.3; }
-.back small { font-size: 14px; font-weight: 600; } .back strong { margin: 0 0 5px; font-size: 16px; line-height: 1.12; }
-.score { display: grid; gap: 9px; margin-top: auto; padding-top: 9px; border-top: 1px solid rgb(255 255 255 / .3); } .score .result { justify-self: start; }
-.score > span { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .score > span b { font: italic 900 30px/1 var(--display); }
-.back em { margin-top: 9px; font: italic 800 15px var(--display); } .back em::after { content: " \25B8" / ""; font-style: normal; }
+.front strong { margin-top: auto; font: italic 900 min(29px, var(--pitch) * .155)/1.02 var(--display); font-stretch: 112%; text-wrap: balance; }
 /* The record: grooves, a sweep of light and a paper label. */
 .disc { position: absolute; inset: 5px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; transform: translateX(26px); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
 .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, #0000 0 8%, rgb(255 255 255 / .3) 13%, #0000 19% 57%, rgb(255 255 255 / .24) 63%, #0000 69%), repeating-radial-gradient(circle, #0b0c10 0 1.5px, #23252c 1.5px 3px); }
 .disc i { position: relative; display: grid; place-items: center; width: 38%; height: 38%; padding-bottom: 14%; border-radius: 50%; background: radial-gradient(circle, #0b0c10 0 4px, #0000 4.5px), radial-gradient(circle, #0000 60%, rgb(0 0 0 / .3) 61% 64%, #0000 65%), var(--c); color: #10131c; font: italic 900 14px var(--display); }
-:is(.shelf li.out, .shelf li:has(:focus-visible)) { z-index: 3; }
-:is(.shelf li.out, .shelf li:has(:focus-visible)) .sleeve { transform: translateY(-26px) rotateY(180deg) scale(1.06); }
-:is(.shelf li.out, .shelf li:has(:focus-visible)) .disc { transform: translate(48%, -26px); } :is(.shelf li.out, .shelf li:has(:focus-visible)) .disc::before { animation: none; } :is(.shelf li.out, .shelf li:has(:focus-visible)) .disc i { animation: spin 1.8s linear infinite; }
-@media (hover: hover) { .shelf li:hover { z-index: 4; } .shelf li:hover .sleeve { transform: translateY(-26px) rotateY(180deg) scale(1.06); } .shelf li:hover .disc { transform: translate(48%, -26px); } .shelf li:hover .disc i { animation: spin 1.8s linear infinite; } }
 @keyframes spin { to { rotate: 360deg; } }
 /* The name of the competition, on a plate under its shelf. */
 .plaque { position: relative; z-index: 1; width: fit-content; max-width: calc(100% - 24px); margin: -5px auto 0; padding: 10px 26px 11px; border-radius: 3px 3px 10px 10px; background: linear-gradient(100deg, var(--main), color-mix(in oklab, var(--main) 72%, var(--bright))); color: #fff; font: italic 800 20px/1.25 var(--display); text-align: center; box-shadow: 0 12px 26px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .4); }
 .plaque small { display: block; font: 500 14px/1.4 var(--display); }
 .empty { margin: 0; padding: 70px 20px; text-align: center; font-size: 18px; }
-@media (prefers-reduced-motion: reduce) { .tile, .tile *, .tiles li, .picker * { transition: none !important; } .tile:hover, .tile:hover .figure { transform: none; } .tile:hover::after, .title b::after, :is(.shelf, .way, .single) .disc i { animation: none !important; } .sleeve, .disc, .sheet, .theme { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tile, .tile *, .tiles li, .picker * { transition: none !important; } .tile:hover, .tile:hover .figure { transform: none; } .tile:hover::after, .title b::after, :is(.spines, .single) .disc i { animation: none !important; } .disc, .sheet, .theme { transition: none !important; } }
 /* The sign-in page fills the window and carries its own title, so the site header is hidden there. */
 body:has(.login) > header { display: none; }
 main:has(.login) { max-width: none; padding: 0; }
@@ -350,10 +332,10 @@ main:has(.login) { max-width: none; padding: 0; }
 .account { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding: 20px; border: 1px solid var(--rim); border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); }
 .install img { flex: none; border-radius: 15px; box-shadow: 0 4px 12px rgb(0 0 0 / .3); } .install p { flex: 1; } .install + .account { margin-top: 16px; }
 .account p { margin: 0; min-width: 0; overflow-wrap: anywhere; } .account button { flex: none; }
-/* On a phone the athlete's page is tighter. The shelf itself is with the records of the competitions page, below. */
+/* On a phone the athlete's page is tighter.  */
 @media (max-width: 640px) {
   .athlete { gap: 16px; margin-bottom: 20px; } .athlete .pic { width: 112px; height: 144px; } .athlete .figure { height: 104px; bottom: 10px; } .athlete .photo { height: 118px; } .athlete p { font-size: 16px; } .athlete h1 { font-size: 26px; }
-  .cabinet { margin: 0 -16px; padding: 0; border-inline: 0; border-radius: 0; overflow: hidden; background-clip: border-box; }
+  .cabinet { margin: 0 -16px; padding: 12px 12px 0; border-inline: 0; border-radius: 0; overflow: hidden; background-clip: border-box; }
   .career section { margin-bottom: 26px; }
 }
 /* A small copy of the hall in the colours of each theme. */
@@ -489,19 +471,40 @@ main:has(.events) { max-width: 1400px; } .events h1 { font-size: clamp(30px, 4vw
 .events .picker { grid-template-columns: 1fr 1fr; } @media (min-width: 641px) { .events .weights > div { grid-auto-columns: minmax(0, 170px); } } .find input { text-overflow: ellipsis; }
 .event { margin-bottom: 36px; } .event h2 { margin: 0 0 12px; font: italic 800 24px/1.25 var(--display); font-stretch: 108%; }
 /* One lane per athlete: who it is, then the way through the rounds. */
-.lanes, .way { list-style: none; margin: 0; padding: 0; } .lanes { display: grid; gap: 14px; }
+.lanes, .spines { list-style: none; margin: 0; padding: 0; } .lanes { display: grid; gap: 14px; }
 .lanes > li { display: grid; grid-template-columns: 290px minmax(0, 1fr); align-items: center; gap: 20px; padding: 12px 18px 12px 12px; border: 1px solid var(--rim); border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); }
 .who { display: flex; align-items: center; gap: 14px; min-width: 0; color: var(--ink); text-decoration: none; } .who > span:last-child { min-width: 0; } .who b { display: block; font-size: 19px; line-height: 1.2; } .who b + span { display: block; color: var(--muted); font-size: 15px; } .who:hover b { text-decoration: underline; } .who .medals { margin-top: 5px; }
 .who .pic { position: relative; flex: none; width: 82px; height: 104px; overflow: hidden; mask: var(--shape) 0 0 / 100% 100%; background: linear-gradient(var(--tint) 30%, var(--base) 75%); } .who .figure { position: absolute; left: 50%; bottom: 7px; height: 78px; width: auto; transform: translateX(-50%); } .who .photo { height: 87px; mask-image: linear-gradient(#000 80%, #0000); }
-/* The bouts are records in their sleeves. They shrink a little so that one competition stays on one row. */
-.rail { container-type: inline-size; min-width: 0; }
-.way { --peek: 24px; --gap: 14px; --size: clamp(148px, (100cqw - (var(--n) - 1) * var(--gap)) / var(--n) - var(--peek), 172px); --pitch: var(--size); --from: 18%; --to: 48%; display: flex; flex-wrap: wrap; gap: var(--gap); }
-.way li { position: relative; flex: none; width: calc(var(--size) + var(--peek)); } .way a { position: relative; display: block; width: var(--size); height: var(--size); border-radius: 4px; color: #fff; text-decoration: none; }
-.way .disc { inset: 4px; transform: translateX(calc(var(--peek) + 3px)); } .way .front { padding: 11px 10px; transition: transform .4s; } .way .front strong { font-size: 20px; line-height: 1.08; } .way:is(:lang(hi), :lang(gu)) .front strong { line-height: 1.25; } .way:lang(ka) .front strong { font-size: 13px; font-stretch: 100%; font-weight: 800; line-height: 1.2; } .way:lang(es) .front strong { font-size: 18px; line-height: 1.02; }
-.way .front > span:last-child { margin-top: 4px; line-height: 1.22; } .way .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 2px; width: 100%; max-width: none; margin: 0; }
-.way .result { align-self: center; gap: 5px; padding: 4px 8px 4px 6px; font-size: 15px; box-shadow: none; } .clock { padding: 3px 5px; border-radius: 4px; background: rgb(0 0 0 / .68); font: italic 800 15px/1.25 var(--display); } .way:lang(ka) .result { font-size: 13px; } .way:lang(es) .result { gap: 4px; padding-inline: 5px 6px; font-size: 14px; }
-.way a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; } .way li:has(:focus-visible) { z-index: 3; } .way li:has(:focus-visible) .disc { transform: translateX(44%); }
-@media (hover: hover) { .way li:hover { z-index: 4; } .way li:hover .front { transform: translateY(-4px); } .way li:hover .disc { transform: translate(44%, -4px); } .way li:hover .disc i { animation: spin 1.8s linear infinite; } }
+/* The bouts are records on a shelf, seen from the side. The open one shows its cover, with the record half out. --rest is how many stay closed. */
+.rail { container-type: inline-size; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding-bottom: 12px; margin-bottom: -12px; }
+.spines { --tall: 160px; --cover: 176px; --peek: 76px; --gap: 6px; --thin: 30px; --thick: 50px; --side: clamp(var(--thin), (100cqw - var(--cover) - var(--peek)) / var(--rest) - var(--gap), var(--thick)); --pitch: var(--cover); --from: 18%; --to: 52%; --move: .42s cubic-bezier(.3, .8, .3, 1); display: flex; gap: var(--gap); }
+.spines li { position: relative; flex: none; width: var(--side); height: var(--tall); transition: width var(--move); } .spines li.out { width: calc(var(--cover) + var(--peek)); } .spines a { position: absolute; inset: 0; color: #fff; text-decoration: none; }
+.cover { position: absolute; inset: 0 auto 0 0; width: var(--side); overflow: hidden; border-radius: 4px; background: linear-gradient(90deg, rgb(255 255 255 / .36) 0 2px, #0000 5px calc(100% - 8px), rgb(0 0 0 / .32)), linear-gradient(var(--a), var(--b)); box-shadow: 0 5px 11px rgb(0 0 0 / .34); transition: width var(--move); } .out .cover { width: var(--cover); }
+.spine { position: absolute; inset: 0 auto 0 0; width: var(--side); padding: 9px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; transition: opacity .2s .12s; } .out .spine { opacity: 0; transition-delay: 0s; }
+.spine strong { min-height: 0; writing-mode: vertical-rl; rotate: 180deg; font: italic 800 17px/1.1 var(--display); font-stretch: 92%; white-space: nowrap; } .spine .result { flex: none; align-self: center; width: 24px; height: 24px; justify-content: center; padding: 0; font-size: 16px; line-height: 1; box-shadow: none; }
+/* Japanese is written downwards anyway, so it stands upright. */
+.spines:lang(ja) .spine { justify-content: flex-start; } .spines:lang(ja) .spine strong { rotate: none; font-style: normal; text-orientation: upright; letter-spacing: 0; } .spines:is(:lang(hi), :lang(gu), :lang(ka)) .spine strong { font-size: 15px; font-stretch: 85%; line-height: 1.3; } .spines:lang(es) .spine strong { font-size: 15px; font-stretch: 85%; }
+.spines .front { inset: 0 auto 0 0; width: var(--cover); padding: 11px 12px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); opacity: 0; transition: opacity .2s; } .out .front { opacity: 1; transition-delay: .08s; }
+.spines .front strong { font-size: 21px; line-height: 1.08; } .spines .front > span:last-child { margin-top: 4px; padding-right: 30px; line-height: 1.22; } .spines .end { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; max-width: none; margin: 0; } .spines .front .result { align-self: center; gap: 5px; padding: 4px 8px 4px 6px; font-size: 15px; box-shadow: none; }
+.spines:is(:lang(hi), :lang(gu)) .front strong { line-height: 1.25; } .spines:lang(ka) .front strong { font-size: 15px; font-stretch: 100%; line-height: 1.2; } .spines:lang(es) .front strong { font-size: 19px; }
+.spines .front::after { content: "\25B6\FE0E" / ""; position: absolute; right: 9px; bottom: 9px; display: grid; place-items: center; width: 24px; height: 24px; padding-left: 2px; border-radius: 50%; background: #fff; color: var(--b); font: 11px/1 sans-serif; }
+.spines .disc { --wide: calc(var(--tall) - 10px); inset: 5px 0 auto auto; width: var(--wide); height: var(--wide); transform: translateX(-20px); opacity: 0; filter: none; transition: transform var(--move), opacity .15s; } .spines .out .disc { transform: none; opacity: 1; transition: transform .6s .1s cubic-bezier(.3, 1.2, .5, 1), opacity .15s .1s; } .spines .disc i { place-items: center end; padding: 0 5px 0 0; font-size: 13px; }
+.spines a:focus-visible { outline: none; } .spines a:focus-visible .cover { outline: 3px solid #fff; outline-offset: -3px; } .spines a:focus-visible .disc i { animation: spin 1.8s linear infinite; }
+@media (hover: hover) { .spines li.out:hover .disc i { animation: spin 1.8s linear infinite; } .spines li.out:hover .cover { filter: brightness(1.08); } }
+/* The long Georgian names of the rounds break into two lines. */
+.spines:lang(ka) .spine strong { max-height: calc(var(--tall) - 36px); white-space: normal; line-height: 1.15; }
+@media (max-width: 345px) { .spines.spines .front { padding-block: 6px; } .spines.spines .front strong { font-size: 15px; } }
+/* On the athlete's own page they are larger and stand on a board. */
+:not(.cabinet) > .rail .disc i { font-size: 0; } .cabinet .spines { --tall: 208px; --cover: 220px; --peek: 100px; --gap: 7px; --thick: 60px; justify-content: safe center; } .cabinet .rail { padding-bottom: 0; margin: 0; } .cabinet .front { padding: 14px 15px; } .cabinet .front strong { font-size: 26px; } .cabinet .spine strong { font-size: 20px; } .cabinet .front .result { font-size: 18px; } .cabinet .front > span:last-child { font-size: 16px; }
+.cabinet:has(.spines)::after { content: ""; display: block; position: relative; height: 21px; margin-inline: -30px; background: linear-gradient(color-mix(in oklab, var(--bright) 80%, #fff) 0 2px, color-mix(in oklab, var(--main) 72%, var(--bg)) 2px, color-mix(in oklab, var(--main) 38%, #000)); }
+@media (max-width: 640px) {
+  .spines, .cabinet .spines { --tall: 112px; --peek: 24px; --gap: 4px; --thin: 26px; --thick: 42px; --cover: clamp(138px, 100cqw - var(--peek) - var(--rest) * 40px, 200px); justify-content: start; } .rail { scrollbar-width: none; }
+  .spines .spine { padding: 6px 0; gap: 4px; } .spines .spine .result { width: 19px; height: 19px; font-size: 14px; } .spines .spine strong { font-size: 13px !important; font-stretch: 80%; letter-spacing: -.01em; } .spines .front { padding: 8px 9px; } .spines .front strong { font-size: 18px; } .spines:lang(ka) .front strong { font-size: 14px; } .spines .front > span:last-child { margin-top: 2px; line-height: 1.15; } .spines .front .result { padding-block: 2px; font-size: 14px; } .spines .clock { padding-block: 1px; }
+  .spines .front > span:last-child { padding-right: 22px; font-size: 13px; letter-spacing: -.01em; } .spines .front::after { right: 7px; bottom: 8px; width: 20px; height: 20px; font-size: 9px; } .spines:is(:lang(es), :lang(hi), :lang(gu)) .front strong { font-size: 16px; line-height: 1.1; }
+  .spines:lang(ka) .spine strong { font-size: 12px !important; line-height: 1.05; }
+  .cabinet:has(.spines)::after { height: 10px; margin-inline: -12px; }
+}
+.clock { padding: 3px 5px; border-radius: 4px; background: rgb(0 0 0 / .68); font: italic 800 15px/1.25 var(--display); }
 @media (max-width: 860px) { .lanes > li { grid-template-columns: 1fr; gap: 12px; } }
 @media (max-width: 640px) {
   nav { grid-auto-columns: minmax(max-content, 1fr); } nav:lang(ka):has(a:nth-child(4)) { padding-inline: 2px; } nav:lang(ka):has(a:nth-child(4)) a { font-size: 12.500px; }
@@ -510,23 +513,6 @@ main:has(.events) { max-width: 1400px; } .events h1 { font-size: clamp(30px, 4vw
   .events .picker { display: contents; } .event { margin-bottom: 26px; } .event h2 { font-size: 20px; }
   .lanes > li { padding: 12px; } .who .pic { width: 66px; height: 84px; } .who .figure { height: 62px; } .who .photo { height: 70px; }
   .lanes { gap: 10px; } .lanes > li { gap: 8px; padding: 10px; } .who .pic { width: 46px; height: 58px; } .who .figure { height: 43px; bottom: 4px; } .who .photo { height: 49px; } .who .medals { margin-top: 2px; } .who > span:last-child { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; } .who b, .who b + span { grid-column: 1; } .who .medals { grid-column: 2; grid-row: 1 / 3; }
-  /* Records on a phone: small covers that fit next to each other, so nothing has to be swiped. The opponent stands below the cover. */
-  :is(.shelf, .way) { --size: 100%; --pitch: 100px; --peek: 7px; display: grid; grid-template: none; grid-auto-flow: row; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-columns: auto; justify-content: stretch; gap: 12px 6px; margin: 0; padding: 0; background: none; } :is(.shelf, .way):lang(ka) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  :is(.shelf, .way) li { width: auto; padding: 0 var(--peek) 0 0; } :is(.shelf, .way) a { display: block; width: 100%; height: auto; min-height: 44px; perspective: none; color: var(--ink); }
-  :is(.shelf, .way) .disc { inset: 3px 0 auto 3px; width: calc(100% - 6px); height: auto; aspect-ratio: 1; transform: translateX(calc(var(--peek) + 2px)) !important; filter: none; } :is(.shelf, .way) .disc i { display: none; }
-  .shelf .sleeve { position: static; transform: none !important; transition: none; }
-  .shelf .back { inset: auto; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); transform: none; }
-  :is(.shelf, .way) .front { position: relative; inset: auto; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); align-items: end; aspect-ratio: 1; padding: 6px; overflow: visible; color: #fff; transform: none !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), inset 4px 0 5px -4px rgb(255 255 255 / .4), 0 4px 9px rgb(0 0 0 / .3); --from: 10%; --to: 40%; }
-  :is(.shelf, .way) .front strong { max-width: none; margin: 0; font-size: 14px !important; font-stretch: 90%; line-height: 1.05; overflow-wrap: anywhere; text-wrap: wrap; } :is(.shelf, .way):is(:lang(hi), :lang(gu), :lang(ka)) .front strong { font-size: 13px !important; line-height: 1.15; } :is(.shelf, .way):is(:lang(hi), :lang(gu)) .front strong { font-size: 12px !important; letter-spacing: -.02em; }
-  /* A tick or a cross and the time. The words are still there for screen readers. */
-  :is(.shelf, .way) .front .result { flex: none; width: 19px; height: 20px; justify-content: center; padding: 0; overflow: hidden; gap: 0; font-size: 0 !important; box-shadow: none; } :is(.shelf, .way) .result::before { font-size: 14px; line-height: 1; } .way .end { flex-wrap: nowrap; }
-  :is(.shelf, .way) .clock { padding: 1px 3px; font-size: 13px; letter-spacing: -.02em; line-height: 18px; } .shelf .clock { position: absolute; right: 6px; top: 6px; display: block; margin: 0; }
-  :is(.shelf, .way) .front > span:last-child { position: absolute; left: 0; top: calc(100% + 5px); width: calc(100% + var(--peek) + 4px); max-width: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: break-word; }
-  :is(.shelf, .way) a { padding-bottom: 38px; } .rail { margin: 0; } .career .touch-only { display: none; }
-  /* Every row of the shelf stands on its own board. */
-  .shelf { gap: 14px 0; padding: 14px 8px 8px; } .shelf li { padding: 0 9px 0 4px; } .shelf .front > span:last-child { top: calc(100% + 15px); } .shelf a { padding-bottom: 48px; }
-  .shelf li:last-child::before { right: -100vw !important; } .shelf li::before { content: ""; position: absolute; z-index: 1; left: -8px; right: -8px; bottom: 38px; height: 10px; background: linear-gradient(color-mix(in oklab, var(--bright) 80%, #fff) 0 2px, color-mix(in oklab, var(--main) 72%, var(--bg)) 2px, color-mix(in oklab, var(--main) 38%, #000)); }
 }
-@media (max-width: 345px) { :is(.shelf, .way) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .ticket, .ticket .stub, .way .front { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ticket, .ticket .stub, .spines *, .spines li { transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .lanes > li { background: var(--card); } }
