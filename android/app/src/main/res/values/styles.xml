@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hall">#0a2566</color>
+    <style name="App" parent="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <style name="App.Launch" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

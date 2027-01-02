@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VBF Judo</string>
+    <string name="host" translatable="false">vbf-judo-library.vercel.app</string>
+    <string name="site" translatable="false">https://vbf-judo-library.vercel.app/</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://vbf-judo-library.vercel.app\"}}]</string>
+    <string name="widget_name">Turntable</string>
+    <string name="widget_about">A match on the record player. Play opens it.</string>
+    <string name="connect_title">Connect</string>
+    <string name="connect_text">Tap to show your matches here</string>
+    <string name="empty_title">No matches</string>
+    <string name="empty_text">New matches appear here</string>
+    <string name="connected">The widget is connected</string>
+    <string name="open_match">Open match</string>
+    <string name="previous">Previous match</string>
+    <string name="next">Next match</string>
+</resources>

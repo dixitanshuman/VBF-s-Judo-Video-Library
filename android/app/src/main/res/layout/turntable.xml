@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turntable.java draws the picture. The clear areas above it take the taps, so their weights must match LEFT and KEYS there. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/picture" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:baselineAligned="false">
+        <FrameLayout android:id="@+id/record" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="50" android:background="@drawable/press" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="50" android:orientation="vertical">
+            <FrameLayout android:id="@+id/words" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="66" />
+            <LinearLayout android:id="@+id/keys" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="34" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/previous" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/press" android:contentDescription="@string/previous" />
+                <FrameLayout android:id="@+id/play" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/press" android:contentDescription="@string/open_match" />
+                <FrameLayout android:id="@+id/next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/press" android:contentDescription="@string/next" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

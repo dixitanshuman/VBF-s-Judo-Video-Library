@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The picture is drawn for web apps, whose visible circle is larger, so it is set in a little here. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/hall" />
+    <foreground><inset android:drawable="@drawable/icon_full" android:inset="8.5%" /></foreground>
+</adaptive-icon>
